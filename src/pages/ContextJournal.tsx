@@ -14,7 +14,7 @@ export default function ContextJournal() {
       <div className="cfj-topline"><Link to="/journal">← Journal</Link><span>An idea & a book</span></div>
       <div className="cfj-hero-grid">
         <div><p className="cfj-label">Introducing Context-first Computing</p><h1>Picking up<br/>the thread<span>.</span></h1><p className="cfj-deck">We have become very good at saving the work. Finding our way back into it still asks a great deal of us. This is where the book begins.</p><div className="cfj-byline"><span>Clear Studio</span><time dateTime="2026-11-11">11 November 2026</time><span>4 min read</span></div></div>
-        <figure className="cfj-cover"><img src="/assets/context-first-computing/book-cover.jpg" width="1600" height="2560" alt="Introducing Context-first Computing by Francisco G. Olmedo, with interwoven coral and teal forms on an ivory cover."/><figcaption>A proposal for a new way of designing software<br/>Francisco G. Olmedo</figcaption></figure>
+        <figure className="cfj-cover"><img src="/assets/context-first-computing/book-cover.jpg" width="1600" height="2560" alt="Introducing Context-first Computing by Francisco G. Olmedo, with three overlapping translucent panels on an ivory cover."/><figcaption>A proposal for a new way of designing software<br/>Francisco G. Olmedo</figcaption></figure>
       </div>
     </header>
 
