@@ -28,7 +28,7 @@ export default function ContextFirstComputing() {
           </div>
         </div>
         <figure className="cfc-hero-book">
-          <div className="cfc-book-object"><img src={cover} width="1600" height="2560" alt="Introducing Context-first Computing, by Francisco G. Olmedo. Ivory cover with interwoven coral and teal forms." fetchPriority="high" /></div>
+          <div className="cfc-book-object"><img src={cover} width="1600" height="2560" alt="Introducing Context-first Computing, by Francisco G. Olmedo. Ivory cover with three overlapping translucent panels." fetchPriority="high" /></div>
           <figcaption><span>A proposal by Francisco G. Olmedo</span><span>EPUB & Kindle available now · Print forthcoming</span></figcaption>
         </figure>
       </header>
