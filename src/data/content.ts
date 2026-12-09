@@ -22,7 +22,7 @@ export const projects: Project[] = [
     slug: "prisma",
     title: "PRISMA",
     type: "Software / iPad",
-    status: "Coming soon",
+    status: "Available for iPad",
     description: "A clearer way to plan, understand and make decisions about your money.",
     tone: "prisma",
     size: "wide",
