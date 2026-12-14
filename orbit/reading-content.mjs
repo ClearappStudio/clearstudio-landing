@@ -1,0 +1,77 @@
+import {abridge} from './stories.mjs'
+import {articles,rooms,roomPath,galleryPath} from './catalogue.mjs'
+import {curation} from './curation.mjs'
+import {essays} from './essays.mjs'
+import {icon,boundBook} from './views.mjs'
+
+const paper={
+  bloom:['#fff4e7','#f2d2bb'],arrival:['#fcf5e9','#d7c6a9'],book:['#f5f2e7','#bbd3d4'],
+  prisma:['#f6f7ff','#bfc9ed'],daylight:['#fdf7e9','#f2d8a1'],studio:['#f3f6fc','#c4d6eb']
+}
+const washes=[
+ ['#f9ecd8','#e5b68a'],['#f7f3e8','#acc8d5'],['#f6edf1','#c4b8db'],['#f9ede7','#bfd7cf'],
+ ['#fff0de','#f7a68e'],['#1d2241','#394479'],['#fbf8ef','#d3cfc5'],['#f1f5f6','#b9d1e4']
+]
+export const pad=x=>String(x).padStart(2,'0')
+const photo=(name,alt,cl='')=>'<img draggable="false" alt="'+alt+'" class="'+cl+'" src="work/'+name+(name==='editions'?'.jpg':'.webp')+'">'
+const title=t=>'<h2>'+t+'</h2>'
+const label=t=>'<p class="eyeline">'+t+'</p>'
+const text=body=>'<div class="prose">'+body.map(p=>'<p>'+p+'</p>').join('')+'</div>'
+const italicLast=str=>str.replace(/(\S+)$/, '<em>$1</em>')
+export function getScenes(id,short=false){
+  if(id==='exhibition'){
+    const scenes=rooms.flatMap((room,i)=>{
+      const copy=curation[i]
+      const shared={room:i,art:room.id,alt:room.alt,colour:washes[i],movement:copy.movement}
+      const pair=[{...shared,kind:'room',title:room.name,body:[copy.lead],path:roomPath(room)},
+        {...shared,kind:'notes',title:copy.title,body:copy.body,path:roomPath(room)+'/notes'}]
+      if(copy.pause)pair.push({...shared,kind:'pause',...copy.pause,path:roomPath(room)+'/inside'})
+      return pair
+    })
+    scenes.push({kind:'outro',title:'The journey stays open.',body:['Rooms of Light ends with a direction rather than an answer. From here, the exhibition can be revisited as a sequence of spaces still in conversation.'],path:roomPath(rooms.at(-1))+'/end',colour:['#f3f5ef','#bccfdc']})
+    return scenes
+  }
+  const entry=articles.find(p=>p.id===id), story=essays[id]
+  const root='journal/'+id
+  const head={kind:'cover',title:story.headline,body:[entry.body],art:story.art,label:story.label,date:entry.date}
+  const complete=[head,...story.chapters].map((s,k)=>({...s,topic:story.label,part:k,colour:paper[story.art],path:root+(k?'/part-'+k:''),last:k===story.chapters.length,related:story.related,action:story.action}))
+  if(short)return abridge(complete,story.art)
+  complete[0].path+='/full'
+  return complete
+}
+function coverArt(s){
+  if(s.art==='bloom')return '<div class="prints">'+[1,2,3,4,5].map((j,i)=>photo('bloom-'+j,i===4?'Bloom and four earlier studies in colour and light.':'','print')).join('')+'</div>'
+  if(s.art==='book')return boundBook()
+  if(s.art==='studio')return '<img class="studio-icon" src="art/4-close.webp" alt="">'
+  return photo(s.art,({arrival:'Arrival, the first work in Rooms of Light.'})[s.art]||'', 'cover-image artwork-'+s.art)
+}
+function endlinks(s){
+  return '<nav class="endlinks"><a class="primary" href="#'+s.related+'">'+s.action+'</a><a class="next" href="#journal">All essays</a></nav>'
+}
+function ledger(){
+  return '<div class="ledger"><dl>'+[['In the account','€2,400'],['Upcoming commitments','− €1,400'],['Already set aside','− €600'],['Room for the next decision','€400']].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><p>Concept illustration · Fictional amounts</p></div>'
+}
+export function html(s){
+  if(s.kind==='room')return '<div class="room-copy">'+label(s.movement)+title(s.title)+'<p class="poem">'+s.body[0]+'</p></div>'
+  if(s.kind==='pause')return '<div class="silent-copy">'+label(rooms[s.room].name+' · Inside the work')+title(s.title)+text(s.body)+(s.art==='bloom'?'<a class="next" href="#journal/finding-bloom">Read Finding Bloom</a>':'')+'</div>'
+  if(s.kind==='notes')return '<div class="notes-copy">'+label(rooms[s.room].name+' · About the work')+title(s.title)+text(s.body)+'</div>'
+  if(s.kind==='outro')return '<div class="ending">'+label('Rooms of Light · An open ending')+title(s.title)+text(s.body)+'<nav class="endlinks"><a href="#journal/designing-the-first-digital-exhibition" class="primary">Behind the exhibition</a><a class="next" href="https://clearstudio.app/projects/digital-art-gallery/rooms-of-light/digital-edition" target="_blank" rel="noopener noreferrer">Digital edition</a><a class="next" href="#projects">All projects</a></nav></div>'
+  if(s.kind==='cover')return '<div class="jcover"><div class="jintro">'+label(s.label)+title(italicLast(s.title))+text(s.body)+'<div class="byline">Clear Studio <span>·</span> '+s.date+'</div></div><div class="coverart">'+coverArt(s)+'</div></div>'
+  if(s.kind==='quote')return '<div class="passage">'+title(s.title)+text(s.body)+(s.last?endlinks(s):'')+'</div>'
+  if(s.kind==='plate')return '<div class="spread"><button style="--ratio:'+(s.art==='editions'?1:4/3)+'" class="journal-art" aria-label="Enlarge image">'+photo(s.art,s.alt)+'</button><div class="plate-copy">'+(s.art.startsWith('bloom-')?label(s.art==='bloom-5'?'Bloom · Final work':'Bloom · Study '+s.art.slice(-1)):'')+title(s.title)+text(s.body)+'</div></div>'
+  const prefix=s.kind==='sketch'?'Design sketch · Fictional scenario':s.topic
+  const words=s.kind==='sketch'?'<div class="prose">'+s.body.map((p,j)=>!p?'':'<p>'+(j?'<strong>'+['','Evidence','Decision','Still open'][j]+'</strong>':'')+p+'</p>').join('')+'</div>':text(s.body)
+  return '<div class="essay-body"><div class="essay-title">'+label(prefix)+title(s.title)+(s.kind==='ledger'?text(s.body):'')+'</div>'+(s.kind==='ledger'?ledger():words)+'</div>'
+}
+
+export function painting(r,i){
+  return '<button class="painting" data-room="'+i+'" aria-label="Enlarge '+r.name+'">'+photo(r.id,r.alt)+'</button>'
+}
+export function shell(exhibit,name){
+  const returnTo=exhibit?galleryPath:'journal',parent=exhibit?'Digital Art Gallery':'Journal'
+  const middle=exhibit?'<nav class="miniatures" aria-label="Choose a room">'+rooms.map((r,i)=>'<button data-room="'+i+'" aria-label="'+r.name+'" data-caption="'+r.name+'">'+photo(r.id,'')+'</button>').join('')+'</nav>':'<div class="page-meter"><span></span><input type="range" min="1" step="1" value="1" aria-label="Reading position"><span></span></div>'
+  const edition=exhibit?'':'<button class="edition" type="button"></button>'
+  return '<div class="rail"><div class="strip"><div class="pin"><div class="paper-wash"></div><div class="paintings">'+(exhibit?rooms.map(painting).join(''):'')+'</div><div class="leaves"></div></div></div></div>'+
+    '<div class="reader-head"><a class="parent" href="#'+returnTo+'">'+icon('grid')+parent+'</a><div class="running-name">'+name+'</div><div class="reader-tools">'+edition+'<button class="close" aria-label="Close and return to '+parent+'">'+icon('plus')+'</button></div></div>'+
+    '<div class="reader-foot"><button class="prev">Previous</button>'+middle+'<button class="forward">Continue</button></div><div class="sr announcer" aria-live="polite"></div>'
+}

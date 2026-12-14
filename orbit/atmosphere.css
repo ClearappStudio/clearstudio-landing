@@ -1,0 +1,73 @@
+/* One sky remains behind the entire studio. Soften it as the work comes forward. */
+body{background:transparent}
+#sky{transition:filter .8s var(--ease)}
+#veil{transform:translateX(-2%) scaleX(1.34)}
+@media(orientation:portrait){#veil{transform:translateX(-2%) scaleX(1.25)}}
+@media(max-width:620px) and (orientation:portrait){#veil{transform:translateX(-7%) scaleX(1.76)}}
+.inward #sky{filter:blur(clamp(7px,1vw,18px));scale:1.04}
+.reading #sky{filter:blur(clamp(12px,1.5vw,25px))}
+body.inward #atmosphere:after{background:linear-gradient(114deg,#ffffff17,#fafaff68);opacity:1}
+body.reading #wash{opacity:0!important}
+body.reading #reader{background:transparent}
+.reading .paper-wash{opacity:.36}
+.reading .museum .paper-wash{opacity:.21}
+.reading #sculptures{visibility:hidden;opacity:0}
+body[data-sky=veil] #directory{background:#fffaf6f5}
+body[data-sky=tide] #directory{background:linear-gradient(160deg,#f3f8fffa,#fff4ecf7)}
+body[data-sky=dawn] #directory{background:#f2f8fff7}
+body[data-sky=nocturne]{
+ color-scheme:dark;--ink:#fffaf5;color:var(--ink);
+ --line:#e1e9ff40;--panel:#111a32f7
+}
+body[data-sky=nocturne] #atmosphere{background:#0b132b}
+body.inward[data-sky=nocturne] #atmosphere:after{opacity:1;background:linear-gradient(#050d210d,#0a122d38 60%,#04091c85)}
+body[data-sky=nocturne] #wash{opacity:0!important}
+body[data-sky=nocturne] #reader{color:var(--ink)}
+body[data-sky=nocturne] #reader .paper-wash{opacity:.085}
+body[data-sky=nocturne] .paintings:after{background:linear-gradient(#040a21ad,transparent 25% 72%,#040a21bc),radial-gradient(ellipse,#060e29de,#08102780)}
+body[data-sky=nocturne] :is(#directory,#backdrops){background:var(--panel);border-color:var(--line);color:var(--ink)}
+body[data-sky=nocturne] #directory::backdrop{background:#03091b70}
+body[data-sky=nocturne] :is(#index,#recenter,.plus,.close){background:#ffffff14;border-color:#ffffff61}
+body[data-sky=nocturne] :is(#index:hover,#recenter:hover,a:hover .plus,.close:hover){background:#ffffff38}
+body[data-sky=nocturne] :is(.meta,.rows small){color:#e1e8fa}
+body[data-sky=nocturne] :is(.rows a,#directory-links a,#backdrops a,.ledger dl>div){border-color:var(--line)}
+body[data-sky=nocturne] #directory-links a[aria-current]{color:#a7d6ff}
+body[data-sky=nocturne] .primary{color:#111b32;background:#faf6f0}
+body[data-sky=nocturne] .primary:hover{background:#c9e2ff}
+body[data-sky=nocturne] :is(button,input,a):focus-visible{outline-color:#fff}
+body[data-sky=nocturne] .page-meter input{background:linear-gradient(to right,#fff var(--pos),#fff5 var(--pos)) center/100% 1.5px no-repeat}
+body[data-sky=nocturne] .page-meter input::-webkit-slider-thumb{background:#fff}
+body[data-sky=nocturne] .page-meter input::-moz-range-thumb{background:#fff}
+body[data-sky=nocturne] #steps a{opacity:.82}
+body[data-sky=nocturne] #steps a[aria-current]{opacity:1}
+body[data-sky=nocturne] :is(#index,#sound,#explore,.spotlights){text-shadow:0 1px 5px #040b2290}
+/* The same picker moves to the top bar for sections and reading. */
+#backdrops{max-height:calc(100dvh - 106px);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#backdrops #shuffle{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;min-height:40px;border-top:1px solid #8994ab52;padding-top:8px}
+#shuffle span{width:35px;height:21px;border-radius:22px;background:#8190a46e;display:flex;align-items:center;padding:3px}
+#shuffle span:before{content:"";width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #14233a52;transition:transform .24s}
+#shuffle[aria-checked=true] span{background:#3369a4}
+#shuffle[aria-checked=true] span:before{transform:translateX(14px)}
+.inward #sky-picker{margin:0;position:static}
+.inward #sky-picker:before{display:none}
+.inward #backdrop{font-size:0;gap:0;justify-content:center;width:40px;flex-shrink:0}
+.inward #backdrop svg{width:21px;height:21px}
+.inward #backdrops{left:auto;right:0;top:calc(100% + 6px);bottom:auto;z-index:10;pointer-events:auto}
+.reading #backdrops{width:min(324px,calc(100vw - 2 * var(--rim)));max-height:calc(100dvh - var(--band-top) - 25px)}
+.inward .topnav,.reader-tools{gap:clamp(10px,1.6vw,27px)}
+.inward .topnav #backdrop{margin-inline:-6px}
+.folio .running-name{max-width:calc(100% - 500px)}
+@media(max-width:830px){.folio .running-name{display:none}}
+@media(max-width:560px){
+ .inward .brand span{display:none}
+ .reader-tools{gap:5px}
+ .reader-tools .edition{gap:5px}
+ .reading .reader-head{left:16px;right:16px}
+}
+@media(max-width:355px){.edition:before{display:none}.reader-tools .edition{font-size:.84rem}}
+@media(max-height:490px) and (orientation:landscape){
+ #backdrops{gap:4px 12px;padding:10px 14px}
+ #backdrops img{height:clamp(35px,13vh,66px);margin-bottom:4px}
+}
+
+@media(max-width:355px){.inward #recenter{left:44%}}
