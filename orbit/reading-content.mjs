@@ -41,6 +41,7 @@ export function getScenes(id,short=false){
   return complete
 }
 function coverArt(s){
+  if(s.art==='arrival')return '<div class="exWindows">'+['arrival','open-sky','north'].map(id=>photo(id,rooms.find(r=>r.id===id).name)).join('')+'</div>'
   if(s.art==='bloom')return '<div class="prints">'+[1,2,3,4,5].map((j,i)=>photo('bloom-'+j,i===4?'Bloom and four earlier studies in colour and light.':'','print')).join('')+'</div>'
   if(s.art==='book')return boundBook()
   if(s.art==='studio')return '<img class="studio-icon" src="art/4-close.webp" alt="">'
@@ -74,7 +75,34 @@ function briefPage(s){
     if(s.part===6)return '<div class="finalNote">'+head+copy+'</div>'
   }
 }
+// A walk through the works, then a comparison of the actual editions.
+function printButton(id,caption,alt){
+  return '<button class="journal-art" aria-label="Enlarge '+caption+'">'+photo(id,alt)+'<span>'+caption+'</span></button>'
+}
+function exhibitionEssay(s){
+  const roomPrint=id=>{
+    const room=rooms.find(r=>r.id===id)
+    return printButton(id,room.name,room.alt)
+  }
+  const heading=title(italicLast(s.title))
+  if(s.part===4){
+    const [first,...rest]=s.title.split('. ')
+    const caption=s.short?s.body:rest
+    const screens=[['arrival','macOS'],['arrival-ipad','iPadOS'],['arrival-iphone','iOS']]
+    return '<div class="exEditions">'+title(italicLast(rest.length?first+'.':first))+
+      '<div class="exScreens">'+screens.map(([id,os])=>printButton(id,os,'Arrival composed for '+os)).join('')+'</div>'+text(caption)+'</div>'
+  }
+  if(!s.short)return
+  if(s.part===1)return '<div class="exEntrance">'+roomPrint('arrival')+'<div>'+heading+text(s.body)+'</div></div>'
+  if(s.part===3)return '<div class="exPair">'+heading+'<div>'+roomPrint('open-sky')+roomPrint('north')+'</div>'+text(s.body)+'</div>'
+  if(s.part===7)return '<div class="exExit">'+heading+text(s.body)+'</div>'
+}
 export function html(s){
+  if((s.series||s.briefSeries)==='arrival'&&!s.continued){
+    const spread=exhibitionEssay(s)
+    if(spread)return spread
+  }
+
   if(s.kind==='sketch')return pilot(s)
   if(s.briefSeries&&s.kind==='text'){
     const page=briefPage(s)
@@ -118,8 +146,8 @@ function artwork(key){
   switch(key){
     case 'objects':return [0,1,2].map(n=>'<img alt="" src="art/'+n+'-close.webp">').join('')
     case 'doorway':return photo('arrival','')
-    case 'sequence':return strip(rooms.map(r=>r.id))
-    case 'frames':return '<i></i><i></i><i></i>'
+    case 'sequence':return rooms.map(r=>printButton(r.id,r.name,r.alt)).join('')
+
     case 'proofs':return strip([1,2,3,4,5].map(i=>'bloom-'+i))
     case 'year':return 'JFMAMJJASOND'.split('').map(m=>'<i>'+m+'</i>').join('')
     case 'hours':return '<i>Day</i><i>Week</i><i>Month</i>'
@@ -132,12 +160,16 @@ function artwork(key){
 function feature(s){
   const layout=s.continued?'continuation':sequences[s.series][s.part]
   const art=layout==='desk'&&s.series==='daylight'?'':artwork(layout)
-  const figure=art?'<div aria-hidden="true" class="motif">'+art+'</div>':''
+  const figure=layout==='sequence'?'<div class="motif">'+art+'</div>':art?'<div aria-hidden="true" class="motif">'+art+'</div>':''
   const heading=title(italicLast(s.title))
   const number=pad(s.part)
   const chapter='<div class="chapterNo">'+s.topic+'　 /　 '+number+'</div>'
   const open='<div class="featurePage ch-'+layout+'">'
   if(layout==='desk'&&s.series!=='daylight')return '<div class="bookLeaf">'+photo('book','Introducing Context-first Computing')+'<div>'+chapter+heading+text(s.body)+'</div></div>'
+  if(layout==='frames'){
+    const [intro,...body]=s.body
+    return open+'<div class="featureHead">'+chapter+heading+text([intro])+'</div>'+text(body)+'</div>'
+  }
   if(layout==='thread')return open+chapter+heading+text(s.body)+'</div>'
   if(layout==='continuation')return open+'<div class="chapterNo">'+s.title+'　 /　 '+number+'</div>'+text(s.body)+'</div>'
   if(layout==='opening'&&s.body[0].includes('. ')){
