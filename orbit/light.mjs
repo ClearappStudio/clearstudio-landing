@@ -18,16 +18,9 @@ vec3 world(vec3 p){
 void main() {
   vec3 p=aPos,n=aNormal;
   D=aData;
-  if(kind==0) {
-    p.y+=open*D.x*.105;
-    p.xz=rotate(p.xz,open*D.x*.23);
-    n.xz=rotate(n.xz,open*D.x*.23);
-  } else if (kind==2) {
-    float turn=(D.z-.5)*open*.28;
-    p.xz=rotate(p.xz,turn);
-    n.xz=rotate(n.xz,turn);
-    p.y+=(D.z-.5)*.21*open;
-  } else if (kind==3) {
+  if(kind==0) p+=.021*open*D;
+  if (kind==3) {
+
     p.xy+=.085*open*vec2(cos(D.z),sin(D.z));
   }
   P=p;
@@ -71,41 +64,6 @@ vec3 environment(vec3 r) {
   env*=1.-.71*exp(-sq((r.x+.22*r.y+.9)*16.));
   return env;
 }
-float box(vec2 p, float b, float rad){
-  vec2 q=abs(p)-(b-rad);
-  return length(max(q,0.))+min(max(q.x,q.y),0.)-rad;
-}
-vec3 glass(vec3 n,vec3 r,vec3 v, float nv) {
-  float rad=-box(P.xz,.625,.205);
-  float side=1.-smoothstep(.005,.061,rad);
-  float h=D.y/.114;
-  float lvl=(D.x+1.)*.5;
-  float k=1.-pow(1.-nv,3.);
-  vec3 env=environment(r);
-  vec3 base=mix(vec3(.055,.078,.57),vec3(.026,.27,.94),.5+.45*sin(5.*P.x+3.*P.z+lvl*2.));
-  base=mix(base,vec3(.08,.38,.99),smoothstep(.31,.98,lvl)*.55);
-  vec3 edge=mix(vec3(.015,.018,.235),vec3(.036,.16,.805),smoothstep(-.79,.54,h));
-  edge+=vec3(.04,.40,.81)*pow(abs(h),2.);
-  edge+=vec3(.14,.28,.62)*(.5+.5*cos(P.x*5.-3.*P.z+1.6*D.x));
-  edge*=.34+.85*smoothstep(-.80,.44,h);
-  edge+=vec3(.22,.55,1.)*.96*exp(-sq((h+.62)*12.));
-  edge+=vec3(.40,.92,1.)*.7*exp(-sq((h-.56)*20.));
-  vec3 face=base+vec3(.055,.1,.25)*sat(.55+V.y+.28*V.x);
-  face*=.70+.30*lvl;
-  face+=vec3(.18,.37,.6)*exp(-sq((rad-.07)*31.));
-  float inset=-box(P.xz+vec2(-.105,.18),.625,.205);
-  face=mix(face,vec3(.028,.046,.64)+.25*base,smoothstep(-.012,.013,inset)*(.44+.44*(1.-lvl)));
-  face+=vec3(.075,.42,.8)*exp(-sq(84.*inset))*.65;
-  face+=vec3(.10,.18,.31)*smoothstep(.16,.42,P.x-.5*P.z);
-  vec3 result=mix(face,edge,side);
-  result=mix(result,mix(result,vec3(.005,.0,.20),.77),(1.-smoothstep(.004,.018,rad))*.84);
-  result+=vec3(.21,.57,.97)*exp(-sq((rad-.027)*158.));
-  result+=env*(.10+side*.145+.38*(1.-k));
-  result+=pow(1.-nv,9.)*vec3(.91,.97,1.);
-  result+=vec3(.45,.55,.72)*exp(-sq((V.x-.38*V.y-.49)*12.));
-  result+=.64*exp(-sq((h-.11)*20.))*side*smoothstep(.32,.69,P.z);
-  return result*vec3(.86,.82,.96);
-}
 vec3 metal(vec3 n,vec3 r,vec3 v,float nv) {
   float h=1.6*nv+2.6*V.y-1.6*V.x+1.8*P.z;
   vec3 film=.5+.5*cos(h*1.6+vec3(.3,2.4,4.5));
@@ -119,21 +77,19 @@ vec3 metal(vec3 n,vec3 r,vec3 v,float nv) {
   c+=1.52*lobe(r,vec3(-.71,.56,.45),145.);
   return c*(D.z*.96+.04);
 }
-vec3 paper(vec3 n,vec3 r,float nv) {
-  float t=D.z;
-  float edge=min(min(D.x,1.-D.x),min(D.y,1.-D.y));
-  float light=dot(n,normalize(vec3(.44,.9,.81)));
-  float sheen=pow(1.-nv,3.);
-  vec3 core=mix(vec3(.245,.15,.46),vec3(.53,.43,.885),smoothstep(.0,.97,t));
-  vec3 ivory=mix(vec3(.96,.76,.53),vec3(1.,.976,.93),t);
-  vec3 paper=mix(core,ivory,.45+.38*sin(4.5*D.x+2.35*D.y+1.6*t));
-  float glow=exp(-edge*39.);
-  float ao= (.43+.58*glow)*(.8+.24*t);
-  if(t>.994||t<.001)ao=1.;
-  vec3 c=paper*ao*(.74+.225*light)+vec3(.065,.057,.108)*(.41+.69*t);
-  c+=sheen*vec3(.23,.21,.21)+glow*vec3(.21,.17,.22);
-  c+=lobe(r,vec3(-.6,.7,.42),8.)*.14;
-  return c;
+vec3 enamel(vec3 r,float nv){
+  float t=smoothstep(-.8,.85,P.y+.32*P.x+.35*P.z);
+  vec3 pigment=mix(vec3(.085,.075,.56),vec3(.12,.77,.99),t);
+  float occlusion=.56+.44*smoothstep(.22,.7,length(P));
+  vec3 env=environment(r);
+  return occlusion*(pigment*(.39+.74*env)+.14*env+pow(1.-nv,2.)*.46*env);
+}
+vec3 silk(vec3 r,float nv){
+  float t=.5+.5*sin(4.*P.y+3.*P.z+P.x);
+  vec3 dye=mix(vec3(.56,.28,.66),vec3(1.,.61,.39),t);
+  float line=pow(.5+.5*cos(D.y*100.),6.);
+  vec3 env=environment(r);
+  return dye*(.32+.67*env)+.19*env+(.28*pow(1.-nv,2.)+.07*line+.34*(1.-D.z))*vec3(1.,.81,.55);
 }
 vec3 petals(vec3 n,vec3 r,float nv){
   float t=D.z;
@@ -159,8 +115,8 @@ void main() {
   vec3 r=reflect(-v,n);
   float nv=sat(dot(n,v));
   vec3 c;
-  if(kind==0)c=glass(n,r,v,nv);
-  else if(kind==2)c=paper(n,r,nv);
+  if(kind==0)c=enamel(r,nv);
+  else if(kind==2)c=silk(r,nv);
   else if(kind==3)c=petals(n,r,nv);
   else c=metal(n,r,v,nv);
   c+=.023*(noise(gl_FragCoord.xy)-.5);

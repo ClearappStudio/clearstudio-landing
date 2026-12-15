@@ -30,7 +30,6 @@ h1 em{letter-spacing:-.031em;padding-right:.045em}
 .rows .mark.gallery{border-radius:0}
 .copy.projects:not(.is-detail) .rows{margin-top:3vh}
 .copy.projects:not(.is-detail) .rows a{min-height:clamp(48px,7.35vh,91px)}
-.copy.projects .rows a:nth-child(2){border-bottom:1px solid #14223c36;margin-bottom:1.85vh}
 body.exhibit .copy .kicker{margin-bottom:1.25vh}
 body.exhibit .copy .crumb{margin-bottom:3.2vh}
 .copy.journal .rows a:first-child:before{content:"";display:block;width:40px;height:31px;background:url(work/bloom-5.webp) center/cover;flex-shrink:0;box-shadow:0 3px 10px #283e5f1a}
@@ -70,7 +69,6 @@ body.exhibit .copy .crumb{margin-bottom:3.2vh}
   .mini-art img{height:auto;width:15vw}
   .mini-book img{height:min(14.2vw,7.7vh)}
   .spotlights small{font-size:.8rem;margin-bottom:4px}
-  .copy.projects .rows a:nth-child(2){margin-bottom:.8vh}
 }
 @media (max-height:625px) and (orientation:landscape){
   .center{top:36.4%}

@@ -19,14 +19,35 @@ function mark(p){
   if(p.id==='clear-projects')return '<span class="mark board"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="5" y="7" width="6" height="18" rx="2" opacity=".54"/><rect x="13" y="7" width="6" height="12" rx="2" opacity=".79"/><rect x="21" y="7" width="6" height="8" rx="2"/></svg></span>'
   return '<span class="mark envelope"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="9" width="32" height="24" rx="4"/><path d="M6 12 21 24 36 12"/></svg></span>'
 }
+const groups=[['All','Apps','Methods & Ideas','Digital Art'],['All','Colour','Interface']]
+const active=[0,0]
+function category(n,p){
+  if(n===1)return groups[1].indexOf(p.type)
+  if(p.id==='digital-art-gallery')return 3
+  return ['clear-mail','context-first-computing'].includes(p.id)?2:1
+}
+export function collection(n,item){
+  const cat=catalogs[n]
+  if(!active[n]||item&&category(n,item)!==active[n])return cat
+  return cat.filter(p=>category(n,p)===active[n])
+}
+function filters(n){
+  return '<div class="filters" role="group" aria-label="Filter '+routes[n+1]+'">'+groups[n].map((label,i)=>
+    '<button data-filter="'+i+'" aria-pressed="'+(i===active[n])+'">'+label+'</button>').join('')+'</div>'
+}
+export function filterList(n,panel,choice=active[n]){
+  active[n]=choice
+  panel.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.filter===choice)))
+  panel.querySelectorAll('.rows a').forEach((a,i)=>a.hidden=!!choice&&category(n,catalogs[n][i])!==choice)
+}
 function projectList(){
-  return heading('Projects')+'<nav class="rows projects" aria-label="All projects">'+projects.map(p=>
+  return heading('Projects')+filters(0)+'<nav class="rows projects" aria-label="All projects">'+projects.map(p=>
     '<a href="'+subroute(0,p.id)+'">'+mark(p)+'<span>'+p.name+'</span><small>'+p.type+'</small>'+more+'</a>'
   ).join('')+'</nav>'
 }
 function studyList(){
-  return heading('Studies')+'<nav class="rows studies" aria-label="Colour and interface studies">'+studies.map((p,i)=>
-    '<a data-sample="'+i+'" href="'+subroute(1,p.id)+'"><i style="background:'+p.value+'"></i><span>'+p.name+'</span><small>'+(i<3?p.value:p.type)+'</small>'+more+'</a>'
+  return heading('Studies')+filters(1)+'<nav class="rows studies" aria-label="Colour and interface studies">'+studies.map((p,i)=>
+    '<a data-sample="'+i+'" href="'+(i===0?subroute(1,p.id):studio+'/studies/'+p.id+'" target="_blank" rel="noopener noreferrer')+'"><i style="background:'+p.value+'"></i><span>'+p.name+'</span><small>'+(i<3?p.value:p.type)+'</small>'+(i?'<span class="plus">↗</span>':more)+'</a>'
   ).join('')+'</nav>'
 }
 function journal(){
@@ -35,7 +56,7 @@ function journal(){
   ).join('')+'</nav>'
 }
 function nextItem(n,i,label) {
-  const cat=catalogs[n],dest=cat[(i+1)%cat.length].id
+  const item=catalogs[n][i],cat=collection(n,item),dest=cat[(cat.indexOf(item)+1)%cat.length].id
   return '<a class="next" href="'+subroute(n,dest)+'">'+label+'</a>'
 }
 function project(p,i) {
@@ -43,8 +64,7 @@ function project(p,i) {
   '</p><div class="actions">'+external(p.action,'/projects/'+p.id+(p.id==='prisma'?'/':''))+(p.store?external('App Store',p.store,'next'):p.image==='book'?'<a class="next" href="#journal/introducing-context-first-computing">Read the essay</a>':'')+'</div><div class="other">'+nextItem(0,i,'Next project')+'</div>'
 }
 function study(p,i) {
-  const samples=studies.map((v,k)=>'<a class="swatch" href="'+subroute(1,v.id)+'" aria-label="'+v.name+'" aria-current="'+(i===k)+'"><i style="background:'+v.value+'"></i></a>').join('')
-  return back(1,'All studies')+heading(p.name)+'<p class="meta">'+(i===3?'Interface study':'Colour study · '+p.value)+'</p><p class="body">'+p.body+'</p><nav class="samples" aria-label="Change study">'+samples+'</nav><div class="actions">'+external('Open study','/studies/'+p.id)+'</div>'
+  return back(1,'All studies')+heading(p.name)+'<p class="meta">'+(i===3?'Interface study':'Colour study · '+p.value)+'</p><p class="body">'+p.body+'</p><div class="actions">'+external('Open study','/studies/'+p.id)+'</div>'
 }
 function gallery(){
   return back(0,'All projects')+'<p class="kicker">Digital Art Gallery · Exhibition</p>'+heading('Rooms of <em>Light</em>')+'<p class="body">Eight studies on light, space and the quiet transformations between them.</p><div class="actions"><a class="primary" href="#'+showPath+'/arrival">Enter exhibition</a><a href="#journal/designing-the-first-digital-exhibition" class="next">Behind the exhibition</a></div>'

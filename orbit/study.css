@@ -1,0 +1,95 @@
+.filters{display:flex;align-items:center;gap:.3em;font-size:clamp(13px,1.05vw,19px);margin:2.5vh 0 1.8vh}
+.filters button{padding:.52em .95em;border:1px solid transparent;border-radius:4em;white-space:nowrap;transition:background .28s}
+.filters button:hover{background:#ffffff36}
+.filters button[aria-pressed=true]{background:#ffffff57;border-color:currentColor}
+[data-sky=nocturne] .filters button[aria-pressed=true]{background:#ffffff1a}
+#focus .filters+.rows{margin:0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+#focus .filters+.rows a{border-bottom:0}
+#focus .filters+.projects{height:clamp(288px,44.1vh,546px);border:0}
+#focus .filters+.studies{height:clamp(208px,32vh,408px);border:0}
+#focus .filters+.rows a:not([hidden]):not(:has(~ a:not([hidden]))){border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+#focus.blueStudy{padding:0;justify-content:center}
+.qb{width:min(84vw,1480px);position:relative;height:min(70dvh,950px);display:grid;grid-template-rows:auto 1fr auto}
+.qb .crumb{margin:0}
+.qbScene{display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;min-height:0}
+.qbArt,.qbText{animation:appear .63s var(--ease) both}
+.qbArt{display:grid;place-items:center}
+.qbText{animation-delay:.06s}
+.qbLabel{font-size:clamp(11px,1vw,16px);text-transform:uppercase;letter-spacing:.13em;margin-bottom:2vh}
+.qb h2{font:400 min(5.85vw,9vh)/.97 var(--serif);letter-spacing:-.064em;text-wrap:balance;outline:none}
+.qbBody,.qb output,.qb label{font-size:clamp(16px,min(1.48vw,2.4vh),24px);line-height:1.45;letter-spacing:-.022em;max-width:36ch;margin-top:2.4vh}
+.qbBody:empty{display:none}
+.qb nav,.qb output,.qb label{display:flex;align-items:center;gap:1em}
+.qb nav{justify-content:center;font-size:clamp(14px,1.12vw,18px)}
+.qb nav span{min-width:12em;text-align:center;white-space:pre}
+.qb nav button{border-radius:50%;background:#ffffff50;font-size:23px;width:46px;height:46px}
+.qb nav button:hover{transform:scale(1.08)}
+.qb output{font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
+.qb output i{width:2.6em;height:2.6em;border-radius:50%;box-shadow:0 0 0 1px #17304917}
+.qb output small{display:block;opacity:.78}
+.fan{display:flex;width:min(27vw,43vh,474px);height:min(21vw,31vh,365px);transform:translateY(7%)}
+.fan button{flex:1;position:relative;transform-origin:center bottom;transform:rotate(calc(var(--n)*7deg));transition:transform .55s var(--ease)}
+.fan button span{position:absolute;inset:0 -48% 0 -7%;background:var(--blue);border-radius:6px;box-shadow:-5px 9px 22px #19344f24,inset 0 1px 1px #ffffff90;color:#183750;padding:1em .72em;text-align:left;font-size:clamp(12px,1.1vw,19px);letter-spacing:.05em}
+.fan button:last-child span{color:white}
+.fan button[aria-pressed=true]{transform:rotate(calc(var(--n)*7deg)) translateY(-17%)}
+.mock,.pool{width:min(35vw,49vh,610px);box-shadow:0 24px 60px #19344f25}
+.mock{padding:9%;background:#f4f8fb;color:#10253f;border-radius:16px;font-size:clamp(14px,1.3vw,23px)}
+.mock strong{display:block;font:400 2.45em/1 var(--serif);margin:.75em 0;letter-spacing:-.055em}
+.mock span{display:inline-block;border-radius:5em;padding:.8em 1.4em;transition:background .4s,color .4s}
+.mock.use{background:#dae7ef}
+.mock b{display:block;margin-top:.7em;color:#385f7a}
+.pool{aspect-ratio:1;border-radius:50%}
+.closing{background:radial-gradient(circle at 35% 30%,#ffffffdd,transparent 26%),linear-gradient(160deg,#b4cad9,#567b96)}
+.qb label{font-size:clamp(14px,1.2vw,20px);margin-top:.65em}
+.qb label span{width:3em;text-align:right}
+.qb input{width:52%;margin-left:auto;accent-color:#395e82;touch-action:none;height:32px;cursor:ew-resize}
+.qb .next{margin-top:2vh}
+@media(max-width:1050px){
+.filters button{padding:.5em .7em}
+}
+@media(orientation:portrait){
+.filters{justify-content:center;margin:1.4dvh 0;font-size:clamp(12px,2.9vw,17px)}
+#focus .filters+.projects{height:38.4dvh}
+#focus .filters+.studies{height:26.4dvh}
+#focus .filters+.rows a{height:6.4dvh;min-height:0;padding:2px 0}
+.qb{width:86vw;height:76dvh}
+.qbScene{display:flex;flex-direction:column;justify-content:center;gap:4dvh}
+.qbArt{height:25dvh;display:flex;align-items:center}
+.fan{width:min(54vw,31dvh);height:min(39vw,20dvh)}
+.qbText{width:min(100%,520px);text-align:center}
+.qb h2{font-size:min(10vw,5.6dvh)}
+.qbBody,.qb output{margin:1.55dvh auto 0;font-size:clamp(14px,2dvh,20px)}
+.qb output,.qb .next{justify-content:center;margin-inline:auto}
+.qbLabel{margin-bottom:1dvh}
+.pool{width:24dvh}
+.mock{width:min(72vw,38dvh);padding:2.5dvh;font-size:min(3.35vw,1.7dvh)}
+.mock strong{font-size:2em;margin:.55em 0}
+.qb label{margin:0}
+}
+@media(max-height:700px) and (orientation:portrait){
+#focus:has(.copy.projects:not(.is-detail)){padding-top:32dvh}
+.filters{margin:.65dvh 0}
+.filters button{padding:.45em .54em}
+.qbScene{gap:2dvh}
+.qbArt{height:20dvh}
+.fan{height:17dvh}
+.pool{width:19dvh}
+.qb label input{height:22px}
+}
+@media(max-height:530px) and (orientation:landscape){
+.filters{margin:1vh 0;font-size:12px}
+.filters button{padding:.35em .6em}
+#focus .filters+.projects{height:45dvh}
+#focus .filters+.studies{height:32dvh}
+.qb{height:73dvh;width:80vw}
+.qb .crumb,.qb nav button{min-height:30px;height:32px;font-size:14px}
+.qbBody,.qb output,.qb label{font-size:13px;margin-top:1vh}
+.qb input{height:20px}
+.mock{padding:5%;font-size:12px;width:32vw}
+.mock strong{font-size:1.8em}
+}
+.rows a[target]:hover .plus{transform:translate(2px,-2px)}
+@media(orientation:landscape) and (max-width:760px){
+.filters button{padding-inline:.38em}
+.filters{font-size:clamp(10px,1.76vw,13px)}
+}

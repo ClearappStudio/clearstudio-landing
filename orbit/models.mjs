@@ -17,23 +17,17 @@ function grid() {
   return {add,finish:()=>({vertices:new Float32Array(vertices),indices:new Uint16Array(indices)})}
 }
 
-// Each layer has a flat optical surface with a continuous round-over.
-function stack() {
-  const g=grid(), r=.205, a=.625, h=.114, b=.056
-  const path = [[0,-h,0,-1]]
-  for(let i=0;i<=20;i++) {
-    const t=(i/20-.5)*Math.PI, s=i<=10?-1:1
-    if(i===11) path.push([a,h-b,1,0])
-    path.push([a-b+b*cos(t),s*(h-b)+b*sin(t),cos(t),sin(t)])
-  }
-  path.push([0,h,0,1])
-  for(let layer=-1;layer<=1;layer++){
-    g.add(100,path.length-1,(_,__,i,j)=>{
-      const [rad,y,nv,ny]=path[j], turn=Math.floor(i/25)*Math.PI/2, phi=turn+(i%25)/24*Math.PI/2
-      const x=cos(phi), z=sin(phi), s=rad===0?0:a-r
-      const X=(s*(cos(turn)-sin(turn))+Math.max(0,rad-s)*x)
-      const Z=(s*(cos(turn)+sin(turn))+Math.max(0,rad-s)*z)
-      return [[X,y+.35*layer,Z],[x*nv,ny,z*nv],[layer,y,0]]
+// Eight soft cubes, separated just enough to see the light between them.
+function assembly(){
+  const g=grid()
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+    g.add(84,42,(u,v)=>{
+      const a=u*TAU,b=(v-.5)*Math.PI
+      const d=[cos(a)*cos(b),sin(b),sin(a)*cos(b)]
+      const r=.278/Math.pow(d.reduce((s,n)=>s+n**5*Math.sign(n),0),.2)
+      const n=unit(d.map(c=>Math.sign(c)*c**4))
+      const q=d.map(c=>c*r),p=q.map((c,i)=>c+[x,y,z][i]*.291)
+      return [p,n,[x,y,z]]
     })
   }
   return g.finish()
@@ -84,22 +78,19 @@ function bloom(){
   return g.finish()
 }
 
-// A gathering of leaves, curved around a fold and gradually opening in a fan.
-function pages(){
-  const g=grid(),count=38
-  for(let j=0;j<count;j++){
-    const t=j/(count-1),s=t-.5
-    const f=(u,v)=>{
-      const x=1.44*(u-.5), z=(v-.5)*.99
-      const a=s*.76
-      const wave=.268*sin(5.21*x+.04+s*.26+.26*z)+.01*x
-      return [cos(a)*x-sin(a)*z, wave+s*(.41+.34*x*x)-.08*z, cos(a)*z+sin(a)*x]
-    }
-    g.add(62,18,(u,v)=>{
-      const n=unit(cross(sub(f(u+.001,v),f(u-.001,v)),sub(f(u,v+.001),f(u,v-.001))))
-      return [f(u,v),n,[u,v,t]]
-    })
+// A continuous ribbon with a half twist and a rolled edge.
+function ribbon(){
+  const g=grid()
+  const f=(u,v)=>{
+    const a=TAU*u,b=TAU*v,c=a*.5+.52
+    const width=.345*cos(b),depth=.065*sin(b)
+    const r=.585+width*cos(c)-depth*sin(c)
+    return [r*cos(a),r*sin(a),width*sin(c)+depth*cos(c)+.16*sin(2*a)]
   }
+  g.add(244,80,(u,v)=>{
+    const n=unit(cross(sub(f(u+.0001,v),f(u-.0001,v)),sub(f(u,v+.0001),f(u,v-.0001))))
+    return [f(u,v),n,[u,cos(TAU*v),abs(sin(TAU*v))]]
+  })
   return g.finish()
 }
 
@@ -120,5 +111,5 @@ function sphere(){
   })
   return g.finish()
 }
-export const models = [stack,knot,pages,bloom,moon,sphere]
-export const angles = [[.41,.7,.33],[-.34,.12,.43],[.34,-.53,.39],[.42,-.45,.31],[-.28,-.42,.74],[0,0,0]]
+export const models = [assembly,knot,ribbon,bloom,moon,sphere]
+export const angles = [[.46,.44,.07],[-.34,.12,.43],[.46,-.49,.42],[.42,-.45,.31],[-.28,-.42,.74],[0,0,0]]

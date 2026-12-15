@@ -33,7 +33,8 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
 let motion=!motionQuery.matches,gl,raf=0,now=0,last=0,initial=true,target=-1,detail=false
 const bg=$('#sky'), canvas=$('#canvas'), glints=$('#glints')
 let w,h,portrait,short,items=[],transitionStart=-1000,from=[],to=[],mx=0,my=0,px=0,py=0
-let pulling=0, turn=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
+let dragging=false, vx=0, vy=0, lastDrag=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
+const posesByModel=staticShots.map(()=>[0,0])
 function needsFrame(){
   if(!document.hidden&&!raf) raf=requestAnimationFrame(draw)
 }
@@ -82,7 +83,7 @@ function poses(){
     // Each sculpture enters from a vanishing point in the unoccupied sky.
     let x=w*(portrait?.50:.267),y=h*(portrait?(h<740?.218:.248):.475)
     let size=portrait?min(.42*w,.267*h):min(w*.414,h*.69)
-    if(i===2)size*=1.08
+    size*=.81
     if(short)size*=.86
     if(!active) {
       x=w*(portrait?.5:.43)
@@ -100,7 +101,7 @@ export function changeWorld(index,hideModel=false,color=null) {
   nextTint=color||[1,1,1,0]
   if(target===index&&detail===hideModel) {needsFrame();return}
   from=items.map(x=>({...x}))
-  target=index;detail=hideModel
+  vx=vy=0;dragging=false;target=index;detail=hideModel
   to=poses()
   transitionStart=performance.now()
   relativeMotion=0
@@ -110,15 +111,20 @@ function draw(stamp) {
   raf=0
   if(document.hidden)return
   const dt=min(50,max(0,stamp-last))*.001
-  if(motion && target>=0 && dt<.029 && stamp-transitionStart>1250&&!initial&&!relativeMotion) {needsFrame();return}
+  if(motion && target>=0 && dt<.029 && stamp-transitionStart>1250&&!initial&&!relativeMotion&&!dragging&&!vx&&!vy) {needsFrame();return}
   last=stamp
-  turn=mix(turn,pulling,motion?(pulling?.30:.10):1)
+  if(!dragging&&target>=0&&motion){
+    posesByModel[target][0]+=vx*dt
+    posesByModel[target][1]+=vy*dt
+    const slow=v=>Math.abs(v)<.025?0:v*Math.exp(-dt*5.7)
+    vx=slow(vx);vy=slow(vy)
+  }
   const t=motion?(now+=dt):0
   const k=motion?clip((stamp-transitionStart)/1080):1, s=k*k*(3-2*k), f=1-(1-s)**2
   const smooth=motion?1-Math.exp(-dt*5.4):1
   px=mix(px,mx,smooth);py=mix(py,my,smooth)
   tint=tint.map((c,i)=>mix(c,nextTint[i],smooth))
-  let moving=Math.abs(turn-pulling)>.005
+  let moving=vx||vy
   const drawables=to.map((end,i)=>{
     const start=from[i]
     const mid=items[i]
@@ -132,8 +138,10 @@ function draw(stamp) {
     const rx=motion?.073*sin(t*.71+phase)+py*.10:0
     const ry=motion?.13*cos(.57*t+phase)+px*.15:0
     const rz=motion?.058*sin(.68*t+phase):0
-    const flick=motion?(1.05*reach+(relativeMotion+turn)*mid.open):0
+    const flick=motion?(1.05*reach+relativeMotion*mid.open):0
     const rot=[rx+.1*pointed,ry+pointed*(i===2?.18:.30)+flick,rz+pointed*(i===2?.14:-.18)+(i===3&&motion?.22*sin(.37*t):0)]
+    rot[0]+=posesByModel[i][0]
+    rot[1]+=posesByModel[i][1]
     return {x,y,size,rot,alpha:mid.alpha,kind:i,unfold:pointed,tint:i===1?tint:null}
   })
   const focus=items.slice(0,5).reduce((amt,obj)=>amt+obj.open,0)
@@ -155,7 +163,7 @@ function draw(stamp) {
     drawables.forEach(({x,y,alpha,size},i)=>{
       const el=staticShots[i].style
       if(!alpha){el.opacity=0;return}
-      const frame=Math.round(items[i].open*(24-8*clip(Math.abs(relativeMotion+turn))))
+      const frame=Math.round(items[i].open*(24-8*clip(Math.abs(relativeMotion))))
       const pack=turns.get(i)
       const full=frame===24&&pack?.close.naturalWidth
       const rotating=!full&&frame&&pack?.sheet.naturalWidth
@@ -169,7 +177,7 @@ function draw(stamp) {
       el.backgroundPosition=rotating?(frame%5)*25+'% '+Math.floor(frame/5)*25+'%':'0 0'
       el.width=el.height=size+'px'
       el.opacity=alpha
-      el.transform='translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0)'
+      el.transform='translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) rotate('+(posesByModel[i][0]-posesByModel[i][1])+'rad)'
     })
   }
   initial=false
@@ -219,8 +227,24 @@ export function onSculpture(x,y){
   const p=items[target]
   return Math.hypot(x-p.x,y-p.y)<p.size*.51
 }
-export function rotateSculpture(delta){
-  if(motion)pulling=max(-1.5,min(1.5,delta))
+export function rotateSculpture(dx,dy){
+  const time=performance.now()
+  if(dx===undefined){
+    if(time-lastDrag>70)vx=vy=0
+    dragging=false
+    document.body.style.cursor=''
+    needsFrame()
+    return
+  }
+  if(!motion||target<0||detail)return
+  document.body.style.cursor='grabbing'
+  const gain=5/Math.max(145,items[target].size)
+  const speed=d=>min(7,max(-7,d*gain*1000/max(10,time-lastDrag)))
+  vx=dragging?mix(vx,speed(dy),.38):0
+  vy=dragging?mix(vy,speed(-dx),.38):0
+  posesByModel[target][0]+=dy*gain
+  posesByModel[target][1]-=dx*gain
+  lastDrag=time;dragging=true
   needsFrame()
 }
 export function spin(delta){if(motion){relativeMotion+=delta;needsFrame()}}

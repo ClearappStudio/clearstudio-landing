@@ -1,7 +1,9 @@
+import {openBlue} from './blue.mjs'
+let blue=null
 import {startWorld,changeWorld,spin,onSculpture,rotateSculpture} from './world.mjs'
 import {setupAudio,ring} from './music.mjs'
 import {catalogs,routes,sections,resolve,showPath} from './catalogue.mjs'
-import {navigation,content} from './views.mjs'
+import {navigation,content,filterList,collection} from './views.mjs'
 import {createReader} from './reader.mjs'
 import {setupBackdrops} from './backdrops.mjs'
 
@@ -57,7 +59,11 @@ function render(){
   $('#explore').hidden=!isHome
   $('#steps').hidden=isHome
   $('#about-link').hidden=n===3
-  panel.innerHTML=reading?'':content(n,i)
+  blue=null
+  panel.classList.toggle('blueStudy',work?.id==='quiet-blue')
+  if(work?.id==='quiet-blue')blue=openBlue(panel,()=>go('studies'))
+  else panel.innerHTML=reading?'':content(n,i)
+  if((n===0||n===1)&&i<0)filterList(n,panel)
   panel.classList.toggle('changing',n!==current)
   document.querySelectorAll('#steps a,#directory-links a').forEach(el=>{
     const active=el.hash==='#'+routes[n+1]
@@ -65,7 +71,7 @@ function render(){
     else el.removeAttribute('aria-current')
   })
   current=n;selected=i;mouseSample=-1
-  lighting(n,i,reading)
+  lighting(n,i,reading||blue)
   if(reading)reader=createReader(reading,go)
   backdrops.place(isHome,!!reading)
   if(inited){
@@ -96,8 +102,9 @@ function up(){
 }
 function step(dir,horizontal=false) {
   if(reader){reader.advance(dir,horizontal);return}
-  const cat=catalogs[current],next=selected+dir
-  if(!horizontal&&current===0&&cat[selected]?.id==='digital-art-gallery'){
+  if(blue){blue.advance(dir);return}
+  const item=catalogs[current]?.[selected],cat=collection(current,item),next=cat?.indexOf(item)+dir
+  if(!horizontal&&current===0&&item?.id==='digital-art-gallery'){
     go(dir>0?showPath+'/arrival':'projects')
     return
   }
@@ -138,6 +145,8 @@ document.addEventListener('click',e=>{
 let consumed=-500
 document.addEventListener('click',e=>{
   if(performance.now()-consumed<310 && e.detail>0) {e.preventDefault();e.stopPropagation();return}
+  const filter=e.target.closest('[data-filter]')
+  if(filter){filterList(current,panel,+filter.dataset.filter);return}
   const a=e.target.closest('a[href^="#"]')
   if(a && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey) {
     e.preventDefault()
@@ -180,19 +189,23 @@ window.addEventListener('wheel',e=>{
 let swipe
 window.addEventListener('pointerdown',e=>{
   fromKey=false
-  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art)'))){swipe=null;rotateSculpture(0);return}
+  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art)'))){swipe=null;rotateSculpture();return}
   swipe={x:e.clientX,y:e.clientY,id:e.pointerId,canRotate:!reader&&onSculpture(e.clientX,e.clientY)&&!e.target.closest('a,button')}
+  if(swipe.canRotate)e.target.setPointerCapture(e.pointerId)
 })
 window.addEventListener('pointermove',e=>{
   if(!swipe?.canRotate||swipe.id!==e.pointerId)return
   const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y
-  if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.3)swipe.rotating=true
-  if(swipe.rotating)rotateSculpture(3.2*dx/Math.min(innerHeight,innerWidth))
+  if(Math.hypot(dx,dy)>4)swipe.rotating=true
+  if(swipe.rotating){
+    rotateSculpture(dx-(swipe.dx||0),dy-(swipe.dy||0))
+    swipe.dx=dx;swipe.dy=dy
+  }
 })
-window.addEventListener('pointercancel',()=>{swipe=null;rotateSculpture(0)})
+window.addEventListener('pointercancel',()=>{swipe=null;rotateSculpture()})
 window.addEventListener('pointerup',e=>{
   if(!swipe||swipe.id!==e.pointerId||dir.open)return
-  if(swipe.rotating){rotateSculpture(0);swipe=null;consumed=performance.now();return}
+  if(swipe.rotating){rotateSculpture();swipe=null;consumed=performance.now();return}
   const dx=swipe.x-e.clientX,dy=swipe.y-e.clientY
   swipe=null
   const horizontal=Math.abs(dx)>Math.abs(dy)
