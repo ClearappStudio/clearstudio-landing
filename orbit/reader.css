@@ -345,7 +345,6 @@ body.reading #universe>header,body.reading main,body.reading footer{visibility:h
 .featurePage:has(.featureHead) .prose{max-width:60ch}
 .featurePage.ch-continuation,.featurePage.ch-quiet,.featurePage.ch-closing{width:min(63ch,72vw);font-size:min(1.65vw,28px)}
 .ch-quiet h2,.ch-closing h2{margin-bottom:var(--air)}
-.ch-quiet .prose p:first-child:first-letter,.ch-page .prose p:first-child:first-letter{font:italic 3.65em/.85 var(--serif);float:left;margin:.07em .12em 0 0}
 .ch-opening h2{max-width:24ch;font-size:min(5.2vw,8.2vh);margin-bottom:var(--air)}
 .featurePage:is(.ch-opening,.ch-page,.ch-proofs,.ch-sequence)>.prose{columns:2;column-gap:5vw}
 .ch-page{width:min(77vw,1380px)}
@@ -354,27 +353,21 @@ body.reading #universe>header,body.reading main,body.reading footer{visibility:h
 .ch-proofs .prose,.ch-sequence .prose{text-align:left}
 .motif{display:flex;align-items:center;margin-top:var(--air);position:relative}
 .motif img{display:block;min-width:0}
-.ch-objects .motif img{width:37%;margin-left:-5%;transform:translateY(12%) rotate(-12deg)}
-.ch-objects .motif img:nth-child(2){transform:translateY(-13%)}
-.ch-objects .motif img:last-child{transform:rotate(12deg)}
 .ch-objects .featureHead,.ch-hours .featureHead,.ch-trail .featureHead,.ch-prism .featureHead,.ch-frames .featureHead{order:2}
 .featurePage:is(.ch-objects,.ch-hours,.ch-trail,.ch-prism,.ch-frames){grid-template-columns:1.12fr .88fr}
-.ch-desk img{width:min(37%,18vh);transform:rotate(-8deg);box-shadow:2px 6px 12px #20304c28}
-.ch-desk .motif{justify-content:center}
 .ch-doorway img{width:86%;max-height:31vh;object-fit:cover}
 .ch-sequence .motif,.ch-proofs .motif{margin-block:var(--air);gap:1.1vw;justify-content:center}
 .ch-sequence img{width:11%;aspect-ratio:1.35;object-fit:cover}
 .ch-proofs img{width:min(17%,20vh);rotate:-5deg}
 .ch-proofs img:nth-child(even){rotate:5deg}
 .ch-proofs h2{font-size:min(3.9vw,6.6vh)}
-.ch-margin .motif,.ch-thread .motif,.ch-trail .motif,.ch-hours .motif{justify-content:space-between;font-size:clamp(12px,1.1vw,18px);gap:.6em}
+.ch-margin .motif,.ch-trail .motif,.ch-hours .motif{justify-content:space-between;font-size:clamp(12px,1.1vw,18px);gap:.6em}
 .motif i{font-style:normal}
 .ch-margin i:nth-child(2){flex:1;height:1.5em;background:repeating-linear-gradient(90deg,currentColor 0 1px, transparent 1px 5%);opacity:.45}
 .ch-hours i{border:1px solid var(--rule);border-radius:100%;aspect-ratio:1;display:grid;place-items:center;width:22%}
 .ch-hours i:nth-child(2){width:29%}.ch-hours i:last-child{width:38%}
-.ch-thread i,.ch-trail i{display:flex;align-items:center;gap:.45em}
-.ch-thread i:before,.ch-trail i:before{content:'';height:.62em;width:.62em;background:currentColor;border-radius:50%}
-.ch-thread i:nth-child(2):before{background:#c47556}
+.ch-trail i{display:flex;align-items:center;gap:.45em}
+.ch-trail i:before{content:'';height:.62em;width:.62em;background:currentColor;border-radius:50%}
 .ch-trail .motif{align-items:flex-start;flex-direction:column;border-left:1px solid var(--rule);gap:1em;padding-left:1em}
 .ch-trail i:nth-child(2){margin-left:2em}.ch-trail i:last-child{margin-left:4em}
 .ch-year .motif{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
@@ -415,10 +408,9 @@ body.reading #universe>header,body.reading main,body.reading footer{visibility:h
  .motif{max-width:60%;margin-inline:auto}
  .ch-proofs .motif,.ch-sequence .motif{max-width:100%}
  .ch-objects .motif,.ch-hours .motif{max-width:min(65%,34vh)}
- .ch-desk img{width:10vh}
  .ch-doorway img{width:100%;max-height:17vh}
  .ch-year .motif{grid-template-columns:repeat(12,1fr);max-width:100%;gap:2px}
- .ch-thread .motif,.ch-margin .motif{max-width:100%}
+ .ch-margin .motif{max-width:100%}
  .ch-trail .motif{flex-direction:row;max-width:100%;padding:0;border:none;gap:5px}
  .ch-trail .motif i{margin:0}
  [data-series=studio][data-part="2"] h2{font-size:8vw}
@@ -454,4 +446,68 @@ body.reading #universe>header,body.reading main,body.reading footer{visibility:h
 @media(min-aspect-ratio:1001/1000){
  [data-series=daylight] .ch-page{width:min(65vw,1050px)}
  [data-series=prisma] .ch-opening .prose{columns:auto;max-width:69ch;margin-left:auto}
+}
+
+/* Journal — illustrations and reading measures */
+.artwork-daylight{width:min(256px,24vw,38vh);transform:none;filter:none;box-shadow:0 2vh 4vh #17273820}
+.ch-objects .motif{gap:4%}
+.ch-objects .motif img{width:26%}
+.ch-objects .motif img:last-child{width:22%}
+.leaf .ch-quiet .prose,.ch-thread .prose{max-width:65ch}
+.ch-thread h2,.bookLeaf h2{margin-bottom:var(--air)}
+.ch-thread .prose p:first-child{font-size:1.13em;line-height:1.44}
+.bookLeaf{width:min(80vw,1420px);display:grid;grid-template-columns:34% 1fr;gap:7vw;align-items:center;--air:3vh}
+.bookLeaf img{width:min(100%,32vh);justify-self:center;box-shadow:0 2vh 4vh #11182730}
+.bookLeaf .prose{font-size:clamp(16px,min(1.34vw,2.38vh),24px);max-width:61ch}
+.bookLeaf h2{font-size:min(4vw,6.6vh)}
+@media(min-aspect-ratio:1001/1000){
+ .leaf .ch-quiet,.leaf .ch-thread{width:min(71vw,46vw + 90px,840px)}
+ .leaf .ch-objects:has(.featureHead){grid-template-columns:.88fr 1.12fr}
+ .ch-objects .featureHead{order:0}
+}
+.pilot,.figureLead,.yearView,.finalNote,.returnNote{width:min(80vw,1360px);text-align:center;--gap:clamp(14px,3.4vh,58px);--line:color-mix(in srgb,currentColor 26%,transparent)}
+.pilot dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;text-align:left;margin:5vh 0 0}
+.pilot dl>div{border-top:1px solid var(--line);padding-top:2.4vh}
+.pilot dt{font:italic 400 clamp(24px,2.5vw,46px)/1.1 var(--serif);letter-spacing:-.04em}
+.pilot dd{font-size:clamp(16px,min(1.35vw,2.4vh),24px);line-height:1.48;margin:1.5vh 0 0;text-wrap:pretty}
+.pilot .prose{margin-top:2vh}
+.leaf :is(.figureLead,.yearView,.returnNote,.finalNote) .prose{margin:var(--gap) auto 0;max-width:45ch;text-wrap:balance}
+.figureLead .sum{font:400 min(12vw,18vh)/1 var(--serif);letter-spacing:-.07em;margin-bottom:var(--gap)}
+.leaf .figureLead h2{font-size:clamp(30px,min(3.2vw,5.6vh),64px)}
+.months{display:flex;justify-content:space-between;margin:var(--gap) auto;width:min(100%,55vw);font-size:clamp(11px,1vw,18px)}
+.months span{display:grid;gap:.65em;justify-items:center;align-content:end}
+.months span:before{content:'';height:4vh;width:clamp(6px,1.3vw,26px);background:currentColor;opacity:.27;border-radius:4px}
+.months span:nth-child(9):before{height:13vh;opacity:.9}
+.finalNote{text-align:left;width:min(62vw,960px);padding-left:4vw;border-left:2px solid currentColor}
+.leaf .finalNote .prose{margin-inline:0;text-wrap:pretty}
+.returnNote h2{font-size:min(6.6vw,11vh)}
+[data-brief=bloom][data-part="4"] .journal-art,[data-brief=bloom][data-part="6"] .journal-art{order:2}
+@media(min-aspect-ratio:1001/1000) and (min-height:621px){
+ .brief [data-brief=bloom]:is([data-part="4"],[data-part="6"]) .spread{grid-template-columns:1fr 1.3fr}
+ .brief [data-brief=bloom][data-part="5"] .spread{display:flex;flex-direction:column;text-align:center;gap:3vh}
+ .brief [data-brief=bloom][data-part="5"] .journal-art{--plate-height:.36}
+ .brief [data-brief=bloom][data-part="5"] .plate-copy>*{margin-inline:auto;max-width:48ch;text-wrap:balance}
+ .brief [data-brief=bloom][data-part="6"] .journal-art img{width:min(82%,64vh)}
+ .brief [data-brief=bloom][data-part="8"] .spread{grid-template-columns:1.65fr 1fr;gap:4vw}
+}
+@media(max-aspect-ratio:1/1){
+ .artwork-daylight{width:min(256px,28vh,42vw)}
+ .bookLeaf{display:block;width:min(100%,670px)}
+ .bookLeaf img{display:block;margin:0 auto 3vh;width:10vh}
+ .bookLeaf h2,.returnNote h2{font-size:clamp(30px,7vw,58px)}
+ .pilot,.figureLead,.yearView,.finalNote,.returnNote{width:min(100%,690px)}
+ .pilot dl{grid-template-columns:1fr;gap:1.8vh;margin-top:3vh}
+ .pilot dl>div{padding-top:1.6vh}
+ .pilot dd{margin-top:.6vh;line-height:1.36}
+ .months{width:100%}
+ .figureLead .sum{font-size:20vw}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .pilot dl{margin-top:2vh;gap:2vw}
+ .pilot dt{font-size:19px}
+ .pilot dd,.bookLeaf .prose{font-size:14px;line-height:1.28}
+ .pilot h2,.yearView h2,.finalNote h2,.returnNote h2{font-size:8vh}
+ .pilot .eyeline{display:none}
+ .bookLeaf{grid-template-columns:20% 1fr;width:87vw}
+ .leaf :is(.yearView,.figureLead,.returnNote,.finalNote) .prose{max-width:60ch;font-size:16px}
 }

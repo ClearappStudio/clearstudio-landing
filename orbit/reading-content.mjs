@@ -13,7 +13,7 @@ const washes=[
  ['#fff0de','#f7a68e'],['#1d2241','#394479'],['#fbf8ef','#d3cfc5'],['#f1f5f6','#b9d1e4']
 ]
 export const pad=x=>String(x).padStart(2,'0')
-const photo=(name,alt,cl='')=>'<img draggable="false" alt="'+alt+'" class="'+cl+'" src="work/'+name+(name==='editions'?'.jpg':'.webp')+'">'
+const photo=(name,alt,cl='')=>'<img draggable="false" alt="'+alt+'" class="'+cl+'" src="work/'+name+(name==='daylight'?'.png':name==='editions'?'.jpg':'.webp')+'">'
 const title=t=>'<h2>'+t+'</h2>'
 const label=t=>'<p class="eyeline">'+t+'</p>'
 const text=body=>'<div class="prose">'+body.map(p=>'<p>'+p+'</p>').join('')+'</div>'
@@ -35,7 +35,7 @@ export function getScenes(id,short=false){
   const root='journal/'+id
   const head={kind:'cover',title:story.headline,body:[entry.body],art:story.art,label:story.label,date:entry.date}
   const complete=[head,...story.chapters].map((s,k)=>({...s,topic:story.label,part:k,colour:paper[story.art],path:root+(k?'/part-'+k:''),last:k===story.chapters.length,related:story.related,action:story.action}))
-  if(short)return abridge(complete,story.art)
+  if(short)return abridge(complete,story.art).map(s=>({...s,briefSeries:story.art}))
   complete[0].path+='/full'
   complete.forEach(s=>s.series=story.art)
   return complete
@@ -52,7 +52,34 @@ function endlinks(s){
 function ledger(){
   return '<div class="ledger"><dl>'+[['In the account','€2,400'],['Upcoming commitments','− €1,400'],['Already set aside','− €600'],['Room for the next decision','€400']].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><p>Concept illustration · Fictional amounts</p></div>'
 }
+function pilot(s){
+  const labels=['Evidence','Decision','Still open']
+  const rows=s.body.map((line,i)=>{
+    const n=i+(s.offset||0)
+    return !line?'':n===0?text([line]):'<div><dt>'+labels[n-1]+'</dt><dd>'+line+'</dd></div>'
+  })
+  const intro=s.offset?'':rows.shift()
+  return '<div class="pilot">'+label('Design sketch · Fictional scenario')+title(italicLast(s.title))+intro+'<dl>'+rows.join('')+'</dl></div>'
+}
+function briefPage(s){
+  const head=title(italicLast(s.title))
+  const copy=text(s.body)
+  if(s.briefSeries==='prisma'){
+    if(s.part===1)return '<div class="figureLead">'+label('In the account')+'<div class="sum">€2,400</div>'+head+copy+'</div>'
+    if(s.part===2)return '<div class="yearView">'+head+'<div class="months" aria-hidden="true">'+[...'JFMAMJJASOND'].map(m=>'<span>'+m+'</span>').join('')+'</div>'+copy+'</div>'
+    if(s.part===6)return '<div class="finalNote">'+head+copy+'</div>'
+  }
+  if(s.briefSeries==='book'){
+    if(s.part===1)return '<div class="returnNote">'+label('Two weeks later')+head+copy+'</div>'
+    if(s.part===6)return '<div class="finalNote">'+head+copy+'</div>'
+  }
+}
 export function html(s){
+  if(s.kind==='sketch')return pilot(s)
+  if(s.briefSeries&&s.kind==='text'){
+    const page=briefPage(s)
+    if(page)return page
+  }
   if(s.series&&s.kind==="text")return feature(s)
   if(s.kind==='room')return '<div class="room-copy">'+label(s.movement)+title(s.title)+'<p class="poem">'+s.body[0]+'</p></div>'
   if(s.kind==='pause')return '<div class="silent-copy">'+label(rooms[s.room].name+' · Inside the work')+title(s.title)+text(s.body)+(s.art==='bloom'?'<a class="next" href="#journal/finding-bloom">Read Finding Bloom</a>':'')+'</div>'
@@ -61,8 +88,7 @@ export function html(s){
   if(s.kind==='cover')return '<div class="jcover"><div class="jintro">'+label(s.label)+title(italicLast(s.title))+text(s.body)+'<div class="byline">Clear Studio <span>·</span> '+s.date+'</div></div><div class="coverart">'+coverArt(s)+'</div></div>'
   if(s.kind==='quote')return '<div class="passage">'+title(s.title)+text(s.body)+(s.last?endlinks(s):'')+'</div>'
   if(s.kind==='plate')return '<div class="spread"><button style="--ratio:'+(s.art==='editions'?1:4/3)+'" class="journal-art" aria-label="Enlarge image">'+photo(s.art,s.alt)+'</button><div class="plate-copy">'+(s.art.startsWith('bloom-')?label(s.art==='bloom-5'?'Bloom · Final work':'Bloom · Study '+s.art.slice(-1)):'')+title(s.title)+text(s.body)+'</div></div>'
-  const prefix=s.kind==='sketch'?'Design sketch · Fictional scenario':s.topic
-  const words=s.kind==='sketch'?'<div class="prose">'+s.body.map((p,j)=>!p?'':'<p>'+(j?'<strong>'+['','Evidence','Decision','Still open'][j]+'</strong>':'')+p+'</p>').join('')+'</div>':text(s.body)
+  const prefix=s.topic,words=text(s.body)
   return '<div class="essay-body"><div class="essay-title">'+label(prefix)+title(s.title)+(s.kind==='ledger'?text(s.body):'')+'</div>'+(s.kind==='ledger'?ledger():words)+'</div>'
 }
 
@@ -91,7 +117,6 @@ function artwork(key){
   const strip=names=>names.map(name=>photo(name,'')).join('')
   switch(key){
     case 'objects':return [0,1,2].map(n=>'<img alt="" src="art/'+n+'-close.webp">').join('')
-    case 'desk':return photo('book','')
     case 'doorway':return photo('arrival','')
     case 'sequence':return strip(rooms.map(r=>r.id))
     case 'frames':return '<i></i><i></i><i></i>'
@@ -99,7 +124,6 @@ function artwork(key){
     case 'year':return 'JFMAMJJASOND'.split('').map(m=>'<i>'+m+'</i>').join('')
     case 'hours':return '<i>Day</i><i>Week</i><i>Month</i>'
     case 'margin':return '<i>09:00</i><i></i><i>10:00</i>'
-    case 'thread':return '<i>Meeting</i><i>Decision</i><i>Return</i>'
     case 'trail':return '<i>Source</i><i>Interpretation</i><i>Review</i>'
     case 'prism':return '<i></i><i></i><i></i>'
     default:return ''
@@ -113,6 +137,8 @@ function feature(s){
   const number=pad(s.part)
   const chapter='<div class="chapterNo">'+s.topic+'　 /　 '+number+'</div>'
   const open='<div class="featurePage ch-'+layout+'">'
+  if(layout==='desk'&&s.series!=='daylight')return '<div class="bookLeaf">'+photo('book','Introducing Context-first Computing')+'<div>'+chapter+heading+text(s.body)+'</div></div>'
+  if(layout==='thread')return open+chapter+heading+text(s.body)+'</div>'
   if(layout==='continuation')return open+'<div class="chapterNo">'+s.title+'　 /　 '+number+'</div>'+text(s.body)+'</div>'
   if(layout==='opening'&&s.body[0].includes('. ')){
     const first=s.body[0],cut=first.indexOf('. ')+1
