@@ -32,7 +32,6 @@ h1 em{letter-spacing:-.031em;padding-right:.045em}
 .copy.projects:not(.is-detail) .rows a{min-height:clamp(48px,7.35vh,91px)}
 body.exhibit .copy .kicker{margin-bottom:1.25vh}
 body.exhibit .copy .crumb{margin-bottom:3.2vh}
-.copy.journal .rows a:first-child:before{content:"";display:block;width:40px;height:31px;background:url(work/bloom-5.webp) center/cover;flex-shrink:0;box-shadow:0 3px 10px #283e5f1a}
 @media(min-aspect-ratio:2/1){
   .center{top:38%}
   #featured{top:69%}

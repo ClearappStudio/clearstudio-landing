@@ -37,6 +37,7 @@ export function getScenes(id,short=false){
   const complete=[head,...story.chapters].map((s,k)=>({...s,topic:story.label,part:k,colour:paper[story.art],path:root+(k?'/part-'+k:''),last:k===story.chapters.length,related:story.related,action:story.action}))
   if(short)return abridge(complete,story.art)
   complete[0].path+='/full'
+  complete.forEach(s=>s.series=story.art)
   return complete
 }
 function coverArt(s){
@@ -52,6 +53,7 @@ function ledger(){
   return '<div class="ledger"><dl>'+[['In the account','€2,400'],['Upcoming commitments','− €1,400'],['Already set aside','− €600'],['Room for the next decision','€400']].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><p>Concept illustration · Fictional amounts</p></div>'
 }
 export function html(s){
+  if(s.series&&s.kind==="text")return feature(s)
   if(s.kind==='room')return '<div class="room-copy">'+label(s.movement)+title(s.title)+'<p class="poem">'+s.body[0]+'</p></div>'
   if(s.kind==='pause')return '<div class="silent-copy">'+label(rooms[s.room].name+' · Inside the work')+title(s.title)+text(s.body)+(s.art==='bloom'?'<a class="next" href="#journal/finding-bloom">Read Finding Bloom</a>':'')+'</div>'
   if(s.kind==='notes')return '<div class="notes-copy">'+label(rooms[s.room].name+' · About the work')+title(s.title)+text(s.body)+'</div>'
@@ -74,4 +76,49 @@ export function shell(exhibit,name){
   return '<div class="rail"><div class="strip"><div class="pin"><div class="paper-wash"></div><div class="paintings">'+(exhibit?rooms.map(painting).join(''):'')+'</div><div class="leaves"></div></div></div></div>'+
     '<div class="reader-head"><a class="parent" href="#'+returnTo+'">'+icon('grid')+parent+'</a><div class="running-name">'+name+'</div><div class="reader-tools">'+edition+'<button class="close" aria-label="Close and return to '+parent+'">'+icon('plus')+'</button></div></div>'+
     '<div class="reader-foot"><button class="prev">Previous</button>'+middle+'<button class="forward">Continue</button></div><div class="sr announcer" aria-live="polite"></div>'
+}
+
+// Chapter order stays tied to the original essays, including their short editions.
+const sequences={
+  studio:['','opening','','objects','quiet','desk'],
+  daylight:['','margin','page','','hours','desk','closing'],
+  prisma:['','opening','year','','entries','quiet','prism'],
+  book:['','thread','page','','quiet','','trail','desk'],
+  arrival:['','doorway','','sequence','','page','frames','quiet'],
+  bloom:['','proofs','','','','','','','','','proofs']
+}
+function artwork(key){
+  const strip=names=>names.map(name=>photo(name,'')).join('')
+  switch(key){
+    case 'objects':return [0,1,2].map(n=>'<img alt="" src="art/'+n+'-close.webp">').join('')
+    case 'desk':return photo('book','')
+    case 'doorway':return photo('arrival','')
+    case 'sequence':return strip(rooms.map(r=>r.id))
+    case 'frames':return '<i></i><i></i><i></i>'
+    case 'proofs':return strip([1,2,3,4,5].map(i=>'bloom-'+i))
+    case 'year':return 'JFMAMJJASOND'.split('').map(m=>'<i>'+m+'</i>').join('')
+    case 'hours':return '<i>Day</i><i>Week</i><i>Month</i>'
+    case 'margin':return '<i>09:00</i><i></i><i>10:00</i>'
+    case 'thread':return '<i>Meeting</i><i>Decision</i><i>Return</i>'
+    case 'trail':return '<i>Source</i><i>Interpretation</i><i>Review</i>'
+    case 'prism':return '<i></i><i></i><i></i>'
+    default:return ''
+  }
+}
+function feature(s){
+  const layout=s.continued?'continuation':sequences[s.series][s.part]
+  const art=layout==='desk'&&s.series==='daylight'?'':artwork(layout)
+  const figure=art?'<div aria-hidden="true" class="motif">'+art+'</div>':''
+  const heading=title(italicLast(s.title))
+  const number=pad(s.part)
+  const chapter='<div class="chapterNo">'+s.topic+'　 /　 '+number+'</div>'
+  const open='<div class="featurePage ch-'+layout+'">'
+  if(layout==='continuation')return open+'<div class="chapterNo">'+s.title+'　 /　 '+number+'</div>'+text(s.body)+'</div>'
+  if(layout==='opening'&&s.body[0].includes('. ')){
+    const first=s.body[0],cut=first.indexOf('. ')+1
+    return open+chapter+'<h2>'+italicLast(cut?first.slice(0,cut):first)+'</h2>'+text([cut?first.slice(cut).trim():'',...s.body.slice(1)].filter(Boolean))+'</div>'
+  }
+  if(['sequence','proofs','page','quiet','closing','entries'].includes(layout))
+    return open+chapter+heading+figure+text(s.body)+'</div>'
+  return open+'<div class="featureHead">'+chapter+heading+figure+'</div>'+text(s.body)+'</div>'
 }

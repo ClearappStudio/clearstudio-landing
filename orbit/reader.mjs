@@ -13,6 +13,7 @@ const colour=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+
 function leaf(s){
   const node=document.createElement('article')
   node.className='leaf '+s.kind+(s.continued?' continued':'')+(s.room%2===1?' reverse':'')
+  if(s.series){node.dataset.series=s.series;node.dataset.part=s.part}
   node.innerHTML=html(s)
   node.inert=true
   return node

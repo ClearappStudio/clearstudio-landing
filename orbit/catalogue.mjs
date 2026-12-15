@@ -1,7 +1,7 @@
 export const articles=[
   {
     "id": "prisma-the-balance-is-only-the-beginning",
-    "name": "PRISMA — the balance is only the beginning",
+    "name": "The balance is only the beginning",
     "type": "Process",
     "date": "11 Nov 2026",
     "order": "2026-11-11",
@@ -9,7 +9,7 @@ export const articles=[
   },
   {
     "id": "daylight-making-room-for-the-unfinished",
-    "name": "Daylight — making room for the unfinished",
+    "name": "Making room for the unfinished",
     "type": "Process",
     "date": "11 Nov 2026",
     "order": "2026-11-11",
