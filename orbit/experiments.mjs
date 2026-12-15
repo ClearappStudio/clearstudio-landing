@@ -26,33 +26,42 @@ function spread(scene,title,body,html){
 }
 function signal(){
   const state={shade:2}
-  let amount=12,share=40,usage=0,pair=1
+  let share=40,usage=0,pair=1
   const pairs=[['Warm Paper','#F2EFE7'],['Burnt Umber','#4F2814'],['Deep Navy','#173044'],['Quiet Blue','#6D8FB8'],['Sage','#92AD80']]
   return {number:2,chapters:['Presence','Palette','In context','Applications','Pairings','Balance'],reverse:[1],render(ctx){
     const {page,show,find,scene}=ctx
     if(!page){
-      show('<div class="pulse">'+('<i></i>'.repeat(5))+'</div>','Soft <em>Signal</em>','How little orange does it take to catch your eye? Let a single point grow into a field.',range('Signal',amount,3,70))
-      slider(ctx,v=>{amount=v;find('.pulse').style.setProperty('--size',v+'%');return v+'%'})
+      spread(scene,'Soft <em>Signal</em>','How little orange does it take to catch your eye?',
+        '<div class="sunrise" aria-hidden="true"><i></i><b></b><span></span></div><small class="orangeCode">STUDIO STUDY 02　 /　 #E98552</small>')
     }else if(page===1){
       palette(ctx,orange,['Peach','Apricot','Soft Signal','Ember','Clay'],state,'A little <em>warmer.</em>','Choose a swatch. The lightest peach can fill a surface. The darkest clay can carry a word.')
     }else if(page===2){
       spread(scene,'One inbox. <em>Three signals.</em>','The message stays the same. Which one would you open first?',
         '<div class="triptych">'+['Neutral grey','Soft Signal','Strong red'].map((n,i)=>`<div style="--tone:${['#96999c','#e98552','#cf272e'][i]}"><small>${n}</small><strong>Inbox</strong><span>Today</span><span>Updates <b>3</b></span><span>Messages</span><span>Settings</span></div>`).join('')+'</div>')
     }else if(page===3){
-      const samples=['<span>Overview　 <b>Work</b>　 Notes</span>','<b>Review proofs →</b>','<span>Messages　 <b>3</b></span>','<span>Exporting · 65%</span><i></i>','<b>Exhibition</b>']
-      show('<div class="signals"></div>','Where it <em>works.</em>','',buttons(['Wayfinding','Actions','Notifications','Progress','Labels']))
+      spread(scene,'Where does your <em>eye go?</em>','',
+        '<div class="signalBar"><span>Overview</span><span>Work</span><span>Messages <b>3</b></span><i>Exhibition</i><strong>Review proofs →</strong></div>'+buttons(['Wayfinding','Actions','Notifications','Progress','Labels']))
       choice(ctx,usage,i=>{
-        usage=i;find('.signals').dataset.use=i;find('.signals').innerHTML=samples[i]
-        find('.qbBody').textContent=['An underline tells you where you are.','One warm surface invites the next action.','A small badge lets new messages wait.','A line shows how far the work has come.','A soft tint groups related work.'][i]
+        usage=i;find('.signalBar').dataset.use=i
+        find('.studySpread p').textContent=['An underline tells you where you are.','One warm surface invites the next action.','A small badge lets new messages wait.','A line shows how far the work has come.','A soft tint groups related work.'][i]
       })
     }else if(page===4){
       spread(scene,'A change of <em>company.</em>','Choose a background. The orange stays at #E98552.',
         '<div class="duet"><span>Soft<br><em>Signal</em></span><i></i></div>'+buttons(pairs.map(p=>p[0])))
       choice(ctx,pair,i=>{pair=i;find('.duet').style.background=pairs[i][1]})
     }else{
-      spread(scene,'How much is <em>enough?</em>','Try the studio balance of 40% orange, 45% paper and 15% ink. Then make your own.',
-        '<div class="balance"><span></span><span></span><span>15%</span></div>'+range('Orange',share,8,72))
-      slider(ctx,v=>{share=v;find('.balance').style.gridTemplateColumns=v+'% 1fr 15%';find('.balance span').textContent=v+'%';find('.balance span:nth-child(2)').textContent=85-v+'%';return v+'%'})
+      spread(scene,'How much is <em>enough?</em>','',
+        '<div class="mosaic" aria-hidden="true">'+('<i></i>'.repeat(100))+'</div><div class="mixLine"><button aria-label="Less orange">−</button>'+range('Orange',share,0,85)+'<button aria-label="More orange">+</button></div>')
+      const input=find('input')
+      const dots=scene.querySelectorAll('.mosaic i')
+      slider(ctx,v=>{
+        share=v
+        dots.forEach((dot,i)=>{const j=(i*37)%100;dot.style.background=j<15?'#4f2814':j<v+15?'#e98552':'#fffaf0'})
+        find('.studySpread p').textContent=v+'% orange　 ·　 '+(85-v)+'% paper　 ·　 15% ink'
+        return v+'%'
+      })
+      scene.querySelectorAll('.mixLine button').forEach((el,i)=>el.onclick=()=>{input.value=share+(i?1:-1);input.oninput()})
+
     }
   }}
 }
@@ -97,12 +106,13 @@ function room(){
   reset()
   const labels=['Compact','Balanced','Spacious']
   const prompts=['Open “Send the exhibition notes”.','Move that task to Monday, 16 November.','Complete “Review the colour proofs”.','All three actions finished. Try a different rhythm.']
-  return {number:4,chapters:['Space','Workspace','Exercise','Reflection'],reverse:[3],render({scene,page,show,find}){
+  return {number:4,chapters:['Space','Workspace','Reflection'],reverse:[2],render({scene,page,show,find,advance}){
     if(!page){
-      spread(scene,'Room to <em>think.</em>','How much space does a thought need?','<div class="spacing">'+labels.map((l,i)=>'<div style="--gap:'+(i+1)*.52+'em"><i></i><i></i><i></i><i></i><span>'+l+'</span></div>').join('')+'</div>')
+      spread(scene,'Room to <em>think.</em>','How much space does a thought need?','<div class="spacing">'+labels.map((l,i)=>'<button style="--gap:'+(i+1)*.47+'em"><i></i><i></i><i></i><i></i><span>'+l+'</span></button>').join('')+'</div>')
+      scene.querySelectorAll('.spacing button').forEach((btn,i)=>btn.onclick=()=>{mode=i;advance(1)})
       return
     }
-    if(page===3){
+    if(page===2){
       show('<div class="frames"><i></i><i></i><i></i></div>','What did you <em>notice?</em>',[
         'The compact view keeps the week in sight. Which task would you open first if you had time for only one?',
         'Balanced spacing keeps each task close to its neighbours. Try the same exercise with more space between them.',
@@ -111,16 +121,16 @@ function room(){
       return
     }
     scene.classList.add('wide')
-    scene.innerHTML='<div class="desk"><div class="toolbar"><h2 tabindex="-1">'+(page===1?'Find your rhythm.':'A small exercise.')+'</h2>'+buttons(labels.concat('Reset'))+'</div><p class="prompt" aria-live="polite"></p><div class="workspace"><section><div class="week"></div><div class="todos"></div></section><aside></aside></div></div>'
+    scene.innerHTML='<div class="desk"><div class="toolbar"><h2 tabindex="-1">'+'Find your rhythm.'+'</h2>'+buttons(labels.concat('Reset'))+'</div><p class="prompt" aria-live="polite"></p><div class="workspace"><section><div class="week"></div><div class="todos"></div></section><aside></aside></div></div>'
     function draw(){
       const task=tasks[current]
-      if(page===2){
+      if(page===1){
         if(!step&&current===2)step++
         if(step===1&&tasks[2].date==='2026-11-16')step++
         if(step===2&&tasks[1].done)step++
       }
       find('.desk').dataset.mode=mode
-      find('.prompt').textContent=page===1?['Scan the week. Select a task to edit it.','Change the spacing as you work. Your edits stay with you.','Give each task more room. Scroll within the list to see the rest.'][mode]:(step===3?'✓ ':step+1+' / 3   ')+prompts[step]
+      find('.prompt').textContent=(step===3?'✓ ':'Try it   ·   '+(step+1)+' / 3    ')+prompts[step]
       scene.querySelectorAll('.filters button').forEach((el,i)=>{
         if(i<3)el.setAttribute('aria-pressed',mode===i)
         el.onclick=()=>{if(i===3)reset();else mode=i;draw();reveal()}

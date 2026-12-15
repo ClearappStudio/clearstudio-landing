@@ -232,3 +232,22 @@ document.addEventListener('keydown',e=>{
   step(d,e.key==='ArrowLeft'||e.key==='ArrowRight')
 })
 render()
+// Keep a drag attached to its original track, even outside the thumb.
+panel.addEventListener('pointerdown',event=>{
+  const track=event.target.closest('.qb input[type=range]')
+  if(!track||!event.isPrimary||event.button!==0)return
+  event.preventDefault()
+  const id=event.pointerId
+  track.setPointerCapture(id)
+  track.focus({preventScroll:true})
+  const move=e=>{
+    if(e.pointerId!==id)return
+    const box=track.getBoundingClientRect()
+    const ratio=Math.max(0,Math.min(1,(e.clientX-box.left-11)/(box.width-22)))
+    track.value=+track.min+ratio*(track.max-track.min)
+    track.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+  track.addEventListener('pointermove',move)
+  track.addEventListener('lostpointercapture',()=>track.removeEventListener('pointermove',move),{once:true})
+  move(event)
+})

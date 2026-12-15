@@ -33,7 +33,7 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
 let motion=!motionQuery.matches,gl,raf=0,now=0,last=0,initial=true,target=-1,detail=false
 const bg=$('#sky'), canvas=$('#canvas'), glints=$('#glints')
 let w,h,portrait,short,items=[],transitionStart=-1000,from=[],to=[],mx=0,my=0,px=0,py=0
-let exiting=false, dragging=false, vx=0, vy=0, lastDrag=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
+let destination=null, exiting=false, dragging=false, vx=0, vy=0, lastDrag=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
 const posesByModel=staticShots.map(()=>[0,0])
 function needsFrame(){
   if(!document.hidden&&!raf) raf=requestAnimationFrame(draw)
@@ -98,6 +98,12 @@ export function changeWorld(index,hideModel=false,color=null) {
   if(target===index&&detail===hideModel) {needsFrame();return}
   from=items.map(x=>({...x}))
   exiting=from.some(x=>x.alpha>.001)
+  destination=null
+  if(index<0&&exiting&&motion){
+    const box=$('.brand svg').getBoundingClientRect()
+    destination={x:box.x+box.width/2,y:box.y+box.height/2,size:box.width}
+  }
+  document.body.classList.toggle('landing',!!destination)
   vx=vy=0;dragging=false;target=index;detail=hideModel
   to=poses()
   transitionStart=performance.now()
@@ -118,7 +124,7 @@ function draw(stamp) {
   }
   const t=motion?(now+=dt):0
   const elapsed=stamp-transitionStart
-  const pause=exiting?245:110
+  const pause=destination?240:exiting?300:110
   const k=motion?clip(elapsed/(pause+460)):1
   const smooth=motion?1-Math.exp(-dt*5.4):1
   px=mix(px,mx,smooth);py=mix(py,my,smooth)
@@ -127,11 +133,18 @@ function draw(stamp) {
   const drawables=to.map((end,i)=>{
     const start=from[i]
     const mid=items[i]
-    const progress=motion?clip(end.alpha?(elapsed-pause)/460:elapsed/235):1
+    const progress=motion?clip(end.alpha?(elapsed-pause)/460:elapsed/(destination?630:290)):1
     const f=progress*progress*(3-2*progress)
     for(const key in end)mid[key]=mix(start[key],end[key],f)
     const scale=motion?min(1,w/1050):0, phase=i*2.7
-    const lift=(1-mid.alpha)*mid.size*.045*(end.alpha?1:-1)
+    if(destination&&start.alpha>0){
+      const arc=sin(f*Math.PI)
+      mid.x=mix(start.x,destination.x,f)-arc*w*.056
+      mid.y=mix(start.y,destination.y,f)+arc*h*.034
+      mid.size=mix(start.size,destination.size,1-(1-f)**1.5)
+      mid.alpha=start.alpha*(1-clip((progress-.58)/.39))
+    }
+    const lift=destination?0:(1-mid.alpha)*mid.size*.045*(end.alpha?1:-1)
     const x=mid.x+scale*(sin(.67*t+phase)*5+px*(10+2*i))
     const y=mid.y+scale*(cos(.81*t+phase)*7+py*(9+1.25*i))+lift
     const size=mid.size
@@ -141,6 +154,10 @@ function draw(stamp) {
     const rz=motion?.058*sin(.68*t+phase):0
     const flick=motion?(relativeMotion*mid.open):0
     const rot=[rx+.1*pointed,ry+pointed*(i===2?.18:.30)+flick,rz+pointed*(i===2?.14:-.18)+(i===3&&motion?.22*sin(.37*t):0)]
+    if(motion){
+      rot[1]+=destination?f*1.7:(end.alpha?1-f:-f)*.49
+      rot[2]+=destination?f*.48:(end.alpha?1-f:-f)*.12
+    }
     rot[0]+=posesByModel[i][0]
     rot[1]+=posesByModel[i][1]
     return {x,y,size,rot,alpha:mid.alpha,kind:i,unfold:pointed,tint:i===1?tint:null}
@@ -178,7 +195,7 @@ function draw(stamp) {
       el.backgroundPosition=rotating?(frame%5)*25+'% '+Math.floor(frame/5)*25+'%':'0 0'
       el.width=el.height=size+'px'
       el.opacity=alpha
-      el.transform='translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) rotate('+(posesByModel[i][0]-posesByModel[i][1])+'rad)'
+      el.transform='translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) rotate('+(posesByModel[i][0]-posesByModel[i][1]+(destination?1-alpha:0))+'rad)'
     })
   }
   initial=false

@@ -53,7 +53,7 @@ export function openStudy(panel,leave,work){
     }
     scene.classList.remove('wide')
     scene.classList.toggle('reverse',lab?lab.reverse.includes(page):page===4)
-    if(lab){lab.render({page,show,find,select,scene});return}
+    if(lab){lab.render({page,show,find,select,scene,advance});return}
     if(page===0){
       show('<div class="fan">'+family.map(([name,c],i)=>`<button style="--blue:${c};--n:${i-2.5}" aria-label="${name}"><span>0${i+1}</span></button>`).join('')+'</div>',
         'Quiet <em>Blue</em>','How much space can a colour give you? Pick a shade to see how its role changes.','<output class="sampleName"></output>')

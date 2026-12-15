@@ -84,13 +84,10 @@ vec3 enamel(vec3 r,float nv){
   vec3 env=environment(r);
   return occlusion*(pigment*(.39+.74*env)+.14*env+pow(1.-nv,2.)*.46*env);
 }
-vec3 pages(vec3 n,vec3 r,float nv){
-  float edge=smoothstep(.954,1.,D.x);
-  float cover=step(.49,abs(D.z-.5));
-  float lit=.64+.33*abs(dot(n,normalize(vec3(.4,.8,.44))));
-  vec3 paper=mix(vec3(.51,.28,.14),vec3(1.,.945,.81),smoothstep(.05,.93,D.x));
-  paper=mix(paper,vec3(.09,.17,.22),cover);
-  return paper*lit+edge*vec3(.37,.26,.12)+.12*environment(r);
+vec3 brass(vec3 r,float nv){
+  vec3 env=environment(r);
+  vec3 gold=mix(vec3(.86,.34,.105),vec3(1.,.79,.44),smoothstep(-.55,.56,V.y));
+  return gold*(.17+.88*env)+.2*pow(1.-nv,3.);
 }
 vec3 porcelain(vec3 r,float nv){
   vec3 env=environment(r);
@@ -122,7 +119,7 @@ void main() {
   float nv=sat(dot(n,v));
   vec3 c;
   if(kind==0)c=enamel(r,nv);
-  else if(kind==2)c=pages(n,r,nv);
+  else if(kind==2)c=brass(r,nv);
   else if(kind==4)c=porcelain(r,nv);
   else if(kind==3)c=petals(n,r,nv);
   else c=metal(n,r,v,nv);

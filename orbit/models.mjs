@@ -78,18 +78,19 @@ function bloom(){
   return g.finish()
 }
 
-// Each sheet bends away from the same spine.
-function folio(){
+// A pair of cast quotation marks, each tapering from bowl to terminal.
+function quotes(){
   const g=grid()
-  for(let i=0;i<35;i++){
-    const t=i/34, a=(t-.5)*2.87
+  for(const side of [-1,1]){
     const f=(u,v)=>{
-      const theta=a*(.78+.36*u)
-      return [u*.88*sin(theta),u*.88*cos(theta)-.37-.085*u*u+.035*sin(v*3.14),(.5-v)*1.02]
+      const a=v*TAU,t=Math.max(0,u-.4)/.6
+      const r=u<.4?.298*sqrt(Math.max(0,1-(1-u/.4)**2)):.298*(1-t**1.45)*(.76+.24*cos(Math.PI*t))
+      return [side*.353+.045+.15*t-.58*t**2.5+r*cos(a),.484-(u<.4?.745*u:.298+.69*t),r*sin(a)*.88]
     }
-    g.add(50,22,(u,v)=>{
-      const n=unit(cross(sub(f(u+.001,v),f(u-.001,v)),sub(f(u,v+.001),f(u,v-.001))))
-      return [f(u,v),n,[u,v,t]]
+    g.add(144,72,(u,v)=>{
+      const q=Math.min(.999,Math.max(.001,u))
+      const n=unit(cross(sub(f(q+.0001,v),f(q-.0001,v)),sub(f(q,v+.0001),f(q,v-.0001))))
+      return [f(u,v),n,[u,v,side]]
     })
   }
   return g.finish()
@@ -118,5 +119,5 @@ function sphere(){
   })
   return g.finish()
 }
-export const models = [assembly,knot,folio,bloom,moon,sphere]
-export const angles = [[.46,.44,.07],[-.34,.12,.43],[.56,-.63,.02],[.42,-.45,.31],[-.15,-.46,.17],[0,0,0]]
+export const models = [assembly,knot,quotes,bloom,moon,sphere]
+export const angles = [[.46,.44,.07],[-.34,.12,.43],[.06,-.53,.03],[.42,-.45,.31],[-.15,-.46,.17],[0,0,0]]

@@ -271,3 +271,98 @@ body.reading #universe>footer{visibility:visible;z-index:25}
  .desk{padding-bottom:.5dvh}
 }
 @media(max-width:365px){.copy.projects .filters{font-size:3vw;gap:.12em}}
+.qb input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;height:44px;min-width:0;margin-block:0;touch-action:none;color:inherit;padding:0}
+.qb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#213b50;border:3px solid #fff}
+.qb input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#213b50;border:3px solid #fff}
+.studySpread{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(20px,4dvh,54px)}
+.qb .studySpread>*{margin:0}
+.qb .studySpread>p{max-width:52ch}
+.qb .studySpread .triptych{width:min(79%,915px);gap:2vw;text-align:left}
+.triptych div{font-size:min(1.22vw,1.82dvh);padding:1.55em 1.8em}
+.qb .studySpread .duet{width:min(61%,730px);height:18dvh;font-size:min(7dvh,6vw);border-radius:8px}
+.duet i{width:min(11vw,12dvh)}
+.sunrise{position:relative;width:min(48vw,66dvh);height:22dvh;overflow:hidden;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
+.sunrise i{position:absolute;width:18dvh;aspect-ratio:1;border-radius:50%;bottom:3%;left:50%;translate:-50% 0;background:linear-gradient(#ffbd7e,#e85d32);box-shadow:0 0 7dvh #ff8e5666;animation:sunUp 1.45s var(--ease) backwards}
+@keyframes sunUp{from{transform:translateY(60%);opacity:.2}}
+.sunrise b,.sunrise span{position:absolute;inset:65% -10% -55%;border-radius:50%;background:linear-gradient(150deg,#fbd7ad,#ca5f39);transform:rotate(-7deg)}
+.sunrise span{inset:75% -10% -60%;background:linear-gradient(175deg,#ec8957,#8e3924);transform:rotate(6deg)}
+.orangeCode{order:-2;font-size:clamp(11px,1vw,17px);letter-spacing:.18em}
+.studySpread:has(.sunrise) h2{order:-1;font-size:min(10vw,13dvh)}
+.signalBar{display:flex;align-items:center;justify-content:space-evenly;position:relative;width:min(90%,1050px);padding:3.6dvh 0;border-block:1px solid #8886;font-size:clamp(15px,1.46vw,25px)}
+.signalBar b,.signalBar strong,.signalBar i{font:inherit;padding:.45em .88em;border-radius:2em;transition:background .28s}
+.signalBar b{padding:.25em .6em}
+.signalBar[data-use="0"] span:nth-child(2){text-decoration:underline .18em #e98552;text-underline-offset:.52em}
+.signalBar[data-use="1"] strong,.signalBar[data-use="2"] b,.signalBar[data-use="4"] i{color:#30190e;background:#e98552}
+.signalBar[data-use="3"]:after{content:'';position:absolute;bottom:-2px;left:0;width:65%;height:4px;background:#e98552;animation:fillLine .85s var(--ease)}
+@keyframes fillLine{from{width:0}}
+.mosaic{display:grid;grid-template-columns:repeat(20,1fr);gap:min(.68vw,1dvh);width:min(53vw,73dvh)}
+.mosaic i{aspect-ratio:1;border-radius:50%}
+.mixLine{display:flex;align-items:center;gap:1em;width:min(90%,540px)}
+.qb .mixLine label{margin:0;flex:1}
+.mixLine button{background:#ffffff55;border-radius:50%;width:44px;height:44px;font-size:22px}
+.mixLine input::-webkit-slider-thumb{background:#e98552!important}
+.qb .studySpread .spacing{width:min(74%,870px);gap:3vw}
+.spacing button{display:flex;flex-direction:column;justify-content:center;gap:var(--gap);position:relative;height:min(23dvh,240px);padding:0 15% 2em;border-radius:8px;background:#fffcf5;color:#182738;font-size:min(1.24vw,1.88dvh);transition:translate .35s}
+.spacing button:hover{translate:0 -6px}
+.spacing button span{bottom:1.25em}
+.spacing button i{width:100%;height:.3em}
+.qb .desk{width:min(93%,1140px);height:93%;padding:0}
+.desk .prompt{margin:2dvh 0 2.6dvh;white-space:pre-wrap;font-size:clamp(14px,1.16vw,20px)}
+.desk .workspace{font-size:clamp(13px,min(1.19vw,1.82dvh),20px);border-radius:14px;grid-template-columns:55% 45%}
+.workspace aside{display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;padding:calc(1.7em + var(--air))}
+.workspace aside label{width:100%;margin:1.6em 0}
+.workspace aside strong{margin:.48em 0 .58em}
+.workspace .todos>div{padding-inline:1em 1.5em}
+.workspace .week{padding:1.35em 1.8em}
+@media(orientation:portrait){
+ .studySpread{gap:3.4dvh}
+ .qb .studySpread :is(.spacing,.triptych,.duet){width:100%}
+ .spacing button{font-size:min(2.6vw,1.7vh);height:17dvh;padding-inline:8%}
+ .triptych div{font-size:clamp(10px,2.4vw,16px);padding:1em .45em}
+ .triptych b{padding:.2em .45em}
+ .sunrise{width:84vw;height:20dvh}
+ .studySpread:has(.sunrise) h2{font-size:15vw}
+ .signalBar{flex-wrap:wrap;gap:1.5em .4em;font-size:3.35vw;width:100%}
+ .qb .studySpread .duet{font-size:11vw;height:16dvh}
+ .duet i{width:18vw}
+ .mosaic{width:min(75vw,39dvh);grid-template-columns:repeat(10,1fr);gap:1.45vw}
+ .mixLine{width:100%;gap:.45em}
+ .mixLine label{gap:.4em}
+ .mixLine input{max-width:37vw}
+ .qb .desk{height:96%;width:100%}
+ .desk .workspace{font-size:clamp(12px,3vw,18px)}
+ .desk .prompt{margin:1.3dvh 0 1.7dvh;font-size:clamp(12px,3vw,17px)}
+ .workspace aside{display:block;padding:1em}
+ .workspace aside strong{margin:.24em 0}
+ .workspace aside label{width:60%;margin:.5em 0 0}
+ .workspace aside input{max-width:65%}
+ .workspace .week{padding:.66em 1em}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .studySpread{gap:2.6dvh}
+ .triptych div{font-size:2.35dvh;padding:1em}
+ .spacing button{font-size:2.6dvh;height:29dvh}
+ .studySpread>p{font-size:12px}
+ .desk .workspace{font-size:11px}
+ .workspace aside{display:block;padding:.85em}
+ .workspace aside label{margin:.36em 0}
+ .workspace .week{padding:.6em 1em}
+ .desk .prompt{margin:.9vh 0;font-size:12px}
+ .qb .desk{height:96%}
+ .qb input[type=range]{height:25px}
+ .mixLine button{height:30px;width:30px}
+ .signalBar{font-size:13px}
+}
+@media(orientation:portrait){
+ .mosaic{width:min(64vw,30dvh);gap:min(1.25vw,1dvh)}
+ .studySpread:has(.mosaic){gap:2.6dvh}
+}
+@media(min-height:720px) and (orientation:landscape){
+ .qb .desk{height:88%}
+ .desk .workspace{font-size:min(1.16vw,1.76dvh,20px)}
+ .desk .toolbar h2{font-size:min(3.55vw,5.6dvh)}
+ .desk .prompt{margin:1.75dvh 0 2.45dvh}
+}
+@media(min-height:720px) and (orientation:landscape) and (max-width:1150px){
+ .desk .workspace{font-size:13px}
+}
