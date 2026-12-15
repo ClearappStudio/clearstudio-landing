@@ -48,14 +48,7 @@ body[data-sky=nocturne] :is(#index,#sound,#explore,.spotlights){text-shadow:0 1p
 #shuffle span:before{content:"";width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #14233a52;transition:transform .24s}
 #shuffle[aria-checked=true] span{background:#3369a4}
 #shuffle[aria-checked=true] span:before{transform:translateX(14px)}
-.inward #sky-picker{margin:0;position:static}
-.inward #sky-picker:before{display:none}
-.inward #backdrop{font-size:0;gap:0;justify-content:center;width:40px;flex-shrink:0}
-.inward #backdrop svg{width:21px;height:21px}
-.inward #backdrops{left:auto;right:0;top:calc(100% + 6px);bottom:auto;z-index:10;pointer-events:auto}
-.reading #backdrops{width:min(324px,calc(100vw - 2 * var(--rim)));max-height:calc(100dvh - var(--band-top) - 25px)}
 .inward .topnav,.reader-tools{gap:clamp(10px,1.6vw,27px)}
-.inward .topnav #backdrop{margin-inline:-6px}
 .folio .running-name{max-width:calc(100% - 500px)}
 @media(max-width:830px){.folio .running-name{display:none}}
 @media(max-width:560px){

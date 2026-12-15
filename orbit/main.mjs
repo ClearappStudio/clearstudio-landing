@@ -1,5 +1,5 @@
-import {openBlue} from './blue.mjs'
-let blue=null
+import {openStudy} from './blue.mjs'
+let study=null
 import {startWorld,changeWorld,spin,onSculpture,rotateSculpture} from './world.mjs'
 import {setupAudio,ring} from './music.mjs'
 import {catalogs,routes,sections,resolve,showPath} from './catalogue.mjs'
@@ -41,14 +41,14 @@ function render(){
   if(full.open)full.close()
   if(inited&&n===current&&i===selected&&!reader&&!reading)return
   $('#universe').scrollTop=0
-  if(reader)backdrops.place(true,false)
+
   reader?.stop()
   reader=null
   const label=work?.name||sections[n]||'Overview'
   document.title=isHome?'Clear Studio — Ideas for a clearer digital life':label+' — Clear Studio'
   document.body.classList.toggle('inward',!isHome)
   document.body.classList.toggle('reading',!!reading)
-  for(const area of document.querySelectorAll('#universe>header,#universe>main,#universe>footer'))area.inert=!!reading
+  for(const area of document.querySelectorAll('#universe>header,#universe>main,#steps,#sound'))area.inert=!!reading
   document.body.classList.toggle('exhibit',exhibit&&!reading)
   map.classList.toggle('inactive',!isHome)
   map.inert=!isHome
@@ -59,9 +59,9 @@ function render(){
   $('#explore').hidden=!isHome
   $('#steps').hidden=isHome
   $('#about-link').hidden=n===3
-  blue=null
-  panel.classList.toggle('blueStudy',work?.id==='quiet-blue')
-  if(work?.id==='quiet-blue')blue=openBlue(panel,()=>go('studies'))
+  study=null
+  panel.classList.toggle('blueStudy',n===1&&i>=0)
+  if(n===1&&i>=0)study=openStudy(panel,()=>go('studies'),work)
   else panel.innerHTML=reading?'':content(n,i)
   if((n===0||n===1)&&i<0)filterList(n,panel)
   panel.classList.toggle('changing',n!==current)
@@ -71,9 +71,9 @@ function render(){
     else el.removeAttribute('aria-current')
   })
   current=n;selected=i;mouseSample=-1
-  lighting(n,i,reading||blue)
+  lighting(n,i,reading||study)
   if(reading)reader=createReader(reading,go)
-  backdrops.place(isHome,!!reading)
+  backdrops.place(isHome)
   if(inited){
     lastMove=performance.now()
     ring(n+1+(i<0?0:i+1))
@@ -102,7 +102,7 @@ function up(){
 }
 function step(dir,horizontal=false) {
   if(reader){reader.advance(dir,horizontal);return}
-  if(blue){blue.advance(dir);return}
+  if(study){study.advance(dir);return}
   const item=catalogs[current]?.[selected],cat=collection(current,item),next=cat?.indexOf(item)+dir
   if(!horizontal&&current===0&&item?.id==='digital-art-gallery'){
     go(dir>0?showPath+'/arrival':'projects')

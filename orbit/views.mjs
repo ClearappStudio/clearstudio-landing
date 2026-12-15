@@ -47,7 +47,7 @@ function projectList(){
 }
 function studyList(){
   return heading('Studies')+filters(1)+'<nav class="rows studies" aria-label="Colour and interface studies">'+studies.map((p,i)=>
-    '<a data-sample="'+i+'" href="'+(i===0?subroute(1,p.id):studio+'/studies/'+p.id+'" target="_blank" rel="noopener noreferrer')+'"><i style="background:'+p.value+'"></i><span>'+p.name+'</span><small>'+(i<3?p.value:p.type)+'</small>'+(i?'<span class="plus">↗</span>':more)+'</a>'
+    '<a data-sample="'+i+'" href="'+subroute(1,p.id)+'" ><i style="background:'+p.value+'"></i><span>'+p.name+'</span><small>'+(i<3?p.value:p.type)+'</small>'+more+'</a>'
   ).join('')+'</nav>'
 }
 function journal(){
@@ -63,9 +63,6 @@ function project(p,i) {
   return back(0,'All projects')+'<div class="detail-title">'+heading(p.name,p.name.length>16?'long':'')+'</div><p class="meta">'+p.note+'</p><p class="body">'+p.body+
   '</p><div class="actions">'+external(p.action,'/projects/'+p.id+(p.id==='prisma'?'/':''))+(p.store?external('App Store',p.store,'next'):p.image==='book'?'<a class="next" href="#journal/introducing-context-first-computing">Read the essay</a>':'')+'</div><div class="other">'+nextItem(0,i,'Next project')+'</div>'
 }
-function study(p,i) {
-  return back(1,'All studies')+heading(p.name)+'<p class="meta">'+(i===3?'Interface study':'Colour study · '+p.value)+'</p><p class="body">'+p.body+'</p><div class="actions">'+external('Open study','/studies/'+p.id)+'</div>'
-}
 function gallery(){
   return back(0,'All projects')+'<p class="kicker">Digital Art Gallery · Exhibition</p>'+heading('Rooms of <em>Light</em>')+'<p class="body">Eight studies on light, space and the quiet transformations between them.</p><div class="actions"><a class="primary" href="#'+showPath+'/arrival">Enter exhibition</a><a href="#journal/designing-the-first-digital-exhibition" class="next">Behind the exhibition</a></div>'
 }
@@ -79,7 +76,7 @@ export function content(n,i) {
   const item=catalogs[n][i]
   if(n===2 && item)return ''
   if(item?.id==='digital-art-gallery')return '<article class="copy gallery is-detail">'+gallery()+'</article>'
-  const detail=item?[project,study][n](item,i):[projectList,studyList,journal,about][n]()
+  const detail=item?project(item,i):[projectList,studyList,journal,about][n]()
   const media=n===0&&item?'<div class="feature-art '+item.id+'">'+(item.id==='daylight'?'<img class="ipad" src="work/day.webp" draggable="false" alt="The Daylight planner in day view">':item.image==='book'?boundBook():mark(item))+'</div>':''
   return media+'<article class="copy '+routes[n+1]+(item?' is-detail':'')+'">'+detail+'</article>'
 }

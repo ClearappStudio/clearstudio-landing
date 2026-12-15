@@ -1,3 +1,4 @@
+import {experiment} from './experiments.mjs'
 const family=[
   ['Air','#F4F8FB','almost white'],['Mist','#EAF2F7','quiet surface'],
   ['Paper Blue','#DAE7EF','soft structure'],['Still Water','#C3D7E4','gentle presence'],
@@ -8,7 +9,7 @@ const moods=[
   ['Balanced','#91b1c8','#10253f','The button catches the eye without drawing it away from the words.'],
   ['High','#305a79','#fff','A deeper blue makes the action the first thing you see.']
 ]
-const chapters=['Palette','Attention','Mixer','In use','Designer’s note']
+const blueChapters=['Palette','Attention','Mixer','In use','Designer’s note']
 function hex([h,s,l]){
   const a=s/100*Math.min(l/100,1-l/100)
   return '#'+[0,8,4].map(n=>{
@@ -16,13 +17,16 @@ function hex([h,s,l]){
     return Math.round(255*(l/100-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')
   }).join('').toUpperCase()
 }
-export function openBlue(panel,leave){
+export function openStudy(panel,leave,work){
+  const lab=experiment(work.id)
+  const chapters=lab?.chapters||blueChapters
+  const last=chapters.length-1
   let page=0,swatch=4,mood=1
   const mix=[205,35,70]
   panel.innerHTML=`<article class="qb">
     <a class="crumb" href="#studies">← All studies</a>
     <div class="qbScene"></div>
-    <nav aria-label="Quiet Blue chapters"><button aria-label="Previous chapter">←</button>
+    <nav aria-label="${work.name} chapters"><button aria-label="Previous chapter">←</button>
     <span aria-live="polite"></span><button aria-label="Next chapter">→</button></nav>
   </article>`
   const scene=panel.querySelector('.qbScene'),nav=panel.querySelector('nav')
@@ -36,17 +40,19 @@ export function openBlue(panel,leave){
   next.onclick=()=>advance(1)
   function paint(){
     prev.setAttribute('aria-label',page?'Previous chapter':'All studies')
-    next.setAttribute('aria-label',page===4?'All studies':'Next chapter')
-    nav.querySelector('span').textContent='0'+(page+1)+' / 05   ·   '+chapters[page]
+    next.setAttribute('aria-label',page===last?'All studies':'Next chapter')
+    nav.querySelector('span').textContent='0'+(page+1)+' / 0'+chapters.length+'   ·   '+chapters[page]
     const show=(art,title,body,controls='')=>{
       scene.innerHTML=`<div class="qbArt">${art}</div><div class="qbText">
-      <p class="qbLabel">${page?'Quiet Blue':'Studio study Nº 001'} &nbsp; / &nbsp; ${chapters[page]}</p>
+      <p class="qbLabel">${page?work.name:'Studio study Nº 00'+(lab?.number||1)} &nbsp; / &nbsp; ${chapters[page]}</p>
       <h2 tabindex="-1">${title}</h2><p class="qbBody">${body}</p>${controls}</div>`
     }
     const find=s=>scene.querySelector(s)
     function select(i){
       scene.querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
     }
+    scene.classList.toggle('reverse',lab?lab.reverse.includes(page):page===4)
+    if(lab){lab.render({page,show,find,select,scene});return}
     if(page===0){
       show('<div class="fan">'+family.map(([name,c],i)=>`<button style="--blue:${c};--n:${i-2.5}" aria-label="${name}"><span>0${i+1}</span></button>`).join('')+'</div>',
         'Quiet <em>Blue</em>','How much space can a colour give you? Pick a shade to see how its role changes.','<output class="sampleName"></output>')
@@ -83,7 +89,7 @@ export function openBlue(panel,leave){
       show('<div class="mock use"><small>Today</small><strong>Continue where you left off.</strong><p>One task needs your attention.</p><b>Review the foundation note →</b></div>',
         'A quiet <em>signal.</em>','Paper Blue holds the day’s work together. Deep Quiet draws the eye to the one line that needs a decision.')
     }else{
-      show('<div class="pool closing"></div>','Room for <em>everything else.</em>',
+      show('<div class="horizon" aria-hidden="true"><i></i></div>','Room for <em>everything else.</em>',
         'Can blue create structure without creating urgency? The answer depends on proportion, contrast and restraint. The quietest blue is often the one used least.',
         '<a class="next" href="#studies">Return to studies →</a>')
     }

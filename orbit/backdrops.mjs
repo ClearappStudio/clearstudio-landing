@@ -40,10 +40,7 @@ export function setupBackdrops(){
     remember(rotating?'shuffle':selected)
     sync()
   })
-  function place(home,reading){
-    const host=document.querySelector(home?'.foot-start':reading?'.reader-tools':'.topnav')
-    if(home)host.append(picker)
-    else host.insertBefore(picker,host.lastElementChild)
+  function place(home){
     list.querySelector('a').hidden=!home
   }
   trigger.addEventListener('click',e=>{
