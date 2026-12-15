@@ -33,7 +33,7 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
 let motion=!motionQuery.matches,gl,raf=0,now=0,last=0,initial=true,target=-1,detail=false
 const bg=$('#sky'), canvas=$('#canvas'), glints=$('#glints')
 let w,h,portrait,short,items=[],transitionStart=-1000,from=[],to=[],mx=0,my=0,px=0,py=0
-let dragging=false, vx=0, vy=0, lastDrag=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
+let exiting=false, dragging=false, vx=0, vy=0, lastDrag=0, tint=[1,1,1,0],nextTint=tint,relativeMotion=0
 const posesByModel=staticShots.map(()=>[0,0])
 function needsFrame(){
   if(!document.hidden&&!raf) raf=requestAnimationFrame(draw)
@@ -85,12 +85,8 @@ function poses(){
     let size=portrait?min(.42*w,.267*h):min(w*.414,h*.69)
     size*=.81
     if(short)size*=.86
-    if(!active) {
-      x=w*(portrait?.5:.43)
-      y=h*(portrait?.43:.56)
-      size*=.21
-    }
-    if(active&&detail)size*=1.35
+    // Fade at the anchor. Never cross the wordmark or intersect another mesh.
+    if(!active||detail)size*=.93
     p.push({x,y,size,alpha:active&&!detail?1:0,open:active?1:0})
   }
   return p
@@ -101,6 +97,7 @@ export function changeWorld(index,hideModel=false,color=null) {
   nextTint=color||[1,1,1,0]
   if(target===index&&detail===hideModel) {needsFrame();return}
   from=items.map(x=>({...x}))
+  exiting=from.some(x=>x.alpha>.001)
   vx=vy=0;dragging=false;target=index;detail=hideModel
   to=poses()
   transitionStart=performance.now()
@@ -120,7 +117,9 @@ function draw(stamp) {
     vx=slow(vx);vy=slow(vy)
   }
   const t=motion?(now+=dt):0
-  const k=motion?clip((stamp-transitionStart)/1080):1, s=k*k*(3-2*k), f=1-(1-s)**2
+  const elapsed=stamp-transitionStart
+  const pause=exiting?245:110
+  const k=motion?clip(elapsed/(pause+460)):1
   const smooth=motion?1-Math.exp(-dt*5.4):1
   px=mix(px,mx,smooth);py=mix(py,my,smooth)
   tint=tint.map((c,i)=>mix(c,nextTint[i],smooth))
@@ -128,17 +127,19 @@ function draw(stamp) {
   const drawables=to.map((end,i)=>{
     const start=from[i]
     const mid=items[i]
+    const progress=motion?clip(end.alpha?(elapsed-pause)/460:elapsed/235):1
+    const f=progress*progress*(3-2*progress)
     for(const key in end)mid[key]=mix(start[key],end[key],f)
     const scale=motion?min(1,w/1050):0, phase=i*2.7
-    const reach=sin(f*Math.PI)
-    const x=mid.x+scale*(sin(.67*t+phase)*5+px*(10+2*i))+reach*(start.y-end.y)*.17
-    const y=mid.y+scale*(cos(.81*t+phase)*7+py*(9+1.25*i))+reach*(end.x-start.x)*.1
-    const size=mid.size*(1+reach*.09)
-    const pointed=mid.open
+    const lift=(1-mid.alpha)*mid.size*.045*(end.alpha?1:-1)
+    const x=mid.x+scale*(sin(.67*t+phase)*5+px*(10+2*i))
+    const y=mid.y+scale*(cos(.81*t+phase)*7+py*(9+1.25*i))+lift
+    const size=mid.size
+    const pointed=1
     const rx=motion?.073*sin(t*.71+phase)+py*.10:0
     const ry=motion?.13*cos(.57*t+phase)+px*.15:0
     const rz=motion?.058*sin(.68*t+phase):0
-    const flick=motion?(1.05*reach+relativeMotion*mid.open):0
+    const flick=motion?(relativeMotion*mid.open):0
     const rot=[rx+.1*pointed,ry+pointed*(i===2?.18:.30)+flick,rz+pointed*(i===2?.14:-.18)+(i===3&&motion?.22*sin(.37*t):0)]
     rot[0]+=posesByModel[i][0]
     rot[1]+=posesByModel[i][1]
@@ -163,7 +164,7 @@ function draw(stamp) {
     drawables.forEach(({x,y,alpha,size},i)=>{
       const el=staticShots[i].style
       if(!alpha){el.opacity=0;return}
-      const frame=Math.round(items[i].open*(24-8*clip(Math.abs(relativeMotion))))
+      const frame=Math.round(24-8*clip(Math.abs(relativeMotion)))
       const pack=turns.get(i)
       const full=frame===24&&pack?.close.naturalWidth
       const rotating=!full&&frame&&pack?.sheet.naturalWidth

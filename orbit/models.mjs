@@ -78,28 +78,35 @@ function bloom(){
   return g.finish()
 }
 
-// A continuous ribbon with a half twist and a rolled edge.
-function ribbon(){
+// Each sheet bends away from the same spine.
+function folio(){
   const g=grid()
-  const f=(u,v)=>{
-    const a=TAU*u,b=TAU*v,c=a*.5+.52
-    const width=.345*cos(b),depth=.065*sin(b)
-    const r=.585+width*cos(c)-depth*sin(c)
-    return [r*cos(a),r*sin(a),width*sin(c)+depth*cos(c)+.16*sin(2*a)]
+  for(let i=0;i<35;i++){
+    const t=i/34, a=(t-.5)*2.87
+    const f=(u,v)=>{
+      const theta=a*(.78+.36*u)
+      return [u*.88*sin(theta),u*.88*cos(theta)-.37-.085*u*u+.035*sin(v*3.14),(.5-v)*1.02]
+    }
+    g.add(50,22,(u,v)=>{
+      const n=unit(cross(sub(f(u+.001,v),f(u-.001,v)),sub(f(u,v+.001),f(u,v-.001))))
+      return [f(u,v),n,[u,v,t]]
+    })
   }
-  g.add(244,80,(u,v)=>{
-    const n=unit(cross(sub(f(u+.0001,v),f(u-.0001,v)),sub(f(u,v+.0001),f(u,v-.0001))))
-    return [f(u,v),n,[u,cos(TAU*v),abs(sin(TAU*v))]]
-  })
   return g.finish()
 }
-
+// Rounded section swept between the two circles in the studio mark.
 function moon(){
   const g=grid()
-  g.add(120,54,(u,v)=>{
-    const t=u*TAU, a=v*TAU, rad=.59, m=.228-.177*cos(t)
-    const n=[cos(t)*cos(a),sin(t)*cos(a),sin(a)]
-    return [[rad*cos(t)+n[0]*m+.15,rad*sin(t)+n[1]*m,n[2]*m],n,[u,v,1]]
+  const f=(u,v)=>{
+    const a=TAU*u,b=TAU*v
+    const inner=[.18+.616*cos(a),.15+.616*sin(a)]
+    const outer=[.87*cos(a),.87*sin(a)]
+    const t=.5+.5*Math.tanh(2*cos(b))/Math.tanh(2)
+    return [...inner.map((x,i)=>x+t*(outer[i]-x)),.114*Math.tanh(2*sin(b))]
+  }
+  g.add(196,72,(u,v)=>{
+    const n=unit(cross(sub(f(u+.0001,v),f(u-.0001,v)),sub(f(u,v+.0001),f(u,v-.0001))))
+    return [f(u,v),n,[u,v,1]]
   })
   return g.finish()
 }
@@ -111,5 +118,5 @@ function sphere(){
   })
   return g.finish()
 }
-export const models = [assembly,knot,ribbon,bloom,moon,sphere]
-export const angles = [[.46,.44,.07],[-.34,.12,.43],[.46,-.49,.42],[.42,-.45,.31],[-.28,-.42,.74],[0,0,0]]
+export const models = [assembly,knot,folio,bloom,moon,sphere]
+export const angles = [[.46,.44,.07],[-.34,.12,.43],[.56,-.63,.02],[.42,-.45,.31],[-.15,-.46,.17],[0,0,0]]

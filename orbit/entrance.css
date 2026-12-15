@@ -184,3 +184,12 @@ body:not(.inward) #sky{animation:drift 38s ease-in-out infinite alternate}
  .comparison .brand{font-size:16px}
  .comparison .choice{padding-top:2px;font-size:.81rem}
 }
+#map.returning{transition:opacity .46s .27s var(--ease)}
+#map.returning .center{transition:none}
+#map.returning .center h1{animation:clarify .69s .27s var(--ease) both}
+#map.returning .center p{animation:clarify .62s .36s var(--ease) both}
+#map.returning #featured{animation:homeWorks .6s .45s var(--ease) backwards}
+@keyframes homeWorks{from{opacity:0;translate:0 10px}}
+#map.inactive .center{scale:1;filter:none}
+#focus.changing .copy{animation:sectionIn .48s .21s var(--ease) backwards}
+@keyframes sectionIn{from{opacity:0;translate:0 12px}}

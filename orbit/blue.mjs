@@ -51,6 +51,7 @@ export function openStudy(panel,leave,work){
     function select(i){
       scene.querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
     }
+    scene.classList.remove('wide')
     scene.classList.toggle('reverse',lab?lab.reverse.includes(page):page===4)
     if(lab){lab.render({page,show,find,select,scene});return}
     if(page===0){

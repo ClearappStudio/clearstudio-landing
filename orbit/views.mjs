@@ -19,7 +19,7 @@ function mark(p){
   if(p.id==='clear-projects')return '<span class="mark board"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="5" y="7" width="6" height="18" rx="2" opacity=".54"/><rect x="13" y="7" width="6" height="12" rx="2" opacity=".79"/><rect x="21" y="7" width="6" height="8" rx="2"/></svg></span>'
   return '<span class="mark envelope"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="9" width="32" height="24" rx="4"/><path d="M6 12 21 24 36 12"/></svg></span>'
 }
-const groups=[['All','Apps','Methods & Ideas','Digital Art'],['All','Colour','Interface']]
+const groups=[['All','Apps','Methods & Ideas','Digital Art Gallery'],['All','Colour','Interface']]
 const active=[0,0]
 function category(n,p){
   if(n===1)return groups[1].indexOf(p.type)

@@ -20,24 +20,40 @@ function palette(ctx,colours,names,state,title,body){
     ctx.find('output').innerHTML='<i style="background:'+colours[i]+'"></i>'+names[i]+' · '+colours[i]
   })
 }
+function spread(scene,title,body,html){
+  scene.classList.add('wide')
+  scene.innerHTML='<div class="studySpread"><h2 tabindex="-1">'+title+'</h2>'+html+'<p>'+body+'</p></div>'
+}
 function signal(){
   const state={shade:2}
-  let amount=12,focus=1
-  const pulse='<div class="pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
-  return {number:2,chapters:['Presence','Palette','Wayfinding','Proportion','Designer’s note'],reverse:[1,3],render(ctx){
-    const {page,show,find}=ctx
-    if(page===0){
-      show(pulse,'Soft <em>Signal</em>','How little orange does it take to catch your eye? Move the slider to let a single point grow into a field.',range('Signal',amount,3,70))
+  let amount=12,share=40,usage=0,pair=1
+  const pairs=[['Warm Paper','#F2EFE7'],['Burnt Umber','#4F2814'],['Deep Navy','#173044'],['Quiet Blue','#6D8FB8'],['Sage','#92AD80']]
+  return {number:2,chapters:['Presence','Palette','In context','Applications','Pairings','Balance'],reverse:[1],render(ctx){
+    const {page,show,find,scene}=ctx
+    if(!page){
+      show('<div class="pulse">'+('<i></i>'.repeat(5))+'</div>','Soft <em>Signal</em>','How little orange does it take to catch your eye? Let a single point grow into a field.',range('Signal',amount,3,70))
       slider(ctx,v=>{amount=v;find('.pulse').style.setProperty('--size',v+'%');return v+'%'})
     }else if(page===1){
       palette(ctx,orange,['Peach','Apricot','Soft Signal','Ember','Clay'],state,'A little <em>warmer.</em>','Choose a swatch. The lightest peach can fill a surface. The darkest clay can carry a word.')
     }else if(page===2){
-      show('<div class="demo mail"><small>Studio mail</small><strong>Inbox</strong><div>Exhibition proofs</div><div>Cover approval</div><div>Friday notes</div></div>','Where did you <em>look?</em>','Keep the words in place. Move the orange mark and see which message you read first.',buttons(['First','Second','Third']))
-      choice(ctx,focus,i=>{focus=i;ctx.scene.querySelectorAll('.mail div').forEach((e,j)=>e.classList.toggle('lit',i===j))})
+      spread(scene,'One inbox. <em>Three signals.</em>','The message stays the same. Which one would you open first?',
+        '<div class="triptych">'+['Neutral grey','Soft Signal','Strong red'].map((n,i)=>`<div style="--tone:${['#96999c','#e98552','#cf272e'][i]}"><small>${n}</small><strong>Inbox</strong><span>Today</span><span>Updates <b>3</b></span><span>Messages</span><span>Settings</span></div>`).join('')+'</div>')
     }else if(page===3){
-      show('<div class="ratio"><i></i><i></i><i></i></div>','One warm <em>edge.</em>','Paper, ink and a sliver of orange. Increase the orange until it stops feeling like a cue.',range('Orange',state.share??5,1,55))
-      slider(ctx,v=>{state.share=v;find('.ratio').style.setProperty('--share',v+'%');return v+'%'})
-    }else show('<div class="single">'+pulse+'</div>','Save it for <em>one thing.</em>','When three messages all ask for attention, the mark loses its meaning. Leave two of them quiet.',exit)
+      const samples=['<span>Overview　 <b>Work</b>　 Notes</span>','<b>Review proofs →</b>','<span>Messages　 <b>3</b></span>','<span>Exporting · 65%</span><i></i>','<b>Exhibition</b>']
+      show('<div class="signals"></div>','Where it <em>works.</em>','',buttons(['Wayfinding','Actions','Notifications','Progress','Labels']))
+      choice(ctx,usage,i=>{
+        usage=i;find('.signals').dataset.use=i;find('.signals').innerHTML=samples[i]
+        find('.qbBody').textContent=['An underline tells you where you are.','One warm surface invites the next action.','A small badge lets new messages wait.','A line shows how far the work has come.','A soft tint groups related work.'][i]
+      })
+    }else if(page===4){
+      spread(scene,'A change of <em>company.</em>','Choose a background. The orange stays at #E98552.',
+        '<div class="duet"><span>Soft<br><em>Signal</em></span><i></i></div>'+buttons(pairs.map(p=>p[0])))
+      choice(ctx,pair,i=>{pair=i;find('.duet').style.background=pairs[i][1]})
+    }else{
+      spread(scene,'How much is <em>enough?</em>','Try the studio balance of 40% orange, 45% paper and 15% ink. Then make your own.',
+        '<div class="balance"><span></span><span></span><span>15%</span></div>'+range('Orange',share,8,72))
+      slider(ctx,v=>{share=v;find('.balance').style.gridTemplateColumns=v+'% 1fr 15%';find('.balance span').textContent=v+'%';find('.balance span:nth-child(2)').textContent=85-v+'%';return v+'%'})
+    }
   }}
 }
 function branch(){
@@ -66,27 +82,65 @@ function leaf(){
     }else show(branch(),'Give growth <em>time.</em>','The first leaf changes the whole branch. A small sign of progress can do the same for an unfinished list.',exit)
   }}
 }
+const initialTasks=[
+  { id: 1, title: "Sketch the opening", project: "Rooms of Light", date: "2026-11-12", note: "Give the first image a little more time. Let the room arrive before the words.", done: false },
+  { id: 2, title: "Review the colour proofs", project: "Studio Studies", date: "2026-11-12", note: "Compare the quiet blue on warm paper and on screen.", done: false },
+  { id: 3, title: "Send the exhibition notes", project: "Rooms of Light", date: "2026-11-13", note: "Include the final sequence and the updated captions.", done: false },
+  { id: 4, title: "Collect material references", project: "Research", date: "2026-11-13", note: "Glass, soft reflections and the texture of uncoated paper.", done: true },
+  { id: 5, title: "Write a quieter introduction", project: "Journal", date: "2026-11-16", note: "Start with the question. Leave the explanation for later.", done: false },
+  { id: 6, title: "Test the reading rhythm", project: "Studio Studies", date: "2026-11-17", note: "Read the page on a tablet. Notice where the pace changes.", done: false },
+  { id: 7, title: "Prepare the next conversation", project: "Clear Studio", date: "2026-11-18", note: "Three ideas, one useful question, enough room to listen.", done: false },
+]
 function room(){
-  let mode=1,selected=1,gap=12,step=0
-  const tasks=['Sketch the opening','Review the first draft','Choose a cover']
-  const notes=['Set the scene in Madrid.','Read the first paragraph aloud.','Compare the two paper stocks.']
-  const list='<div class="demo tasks"><small>Notebook &nbsp; / &nbsp; Today</small>'+tasks.map(t=>'<div>'+t+'</div>').join('')+'</div>'
-  return {number:4,chapters:['Density','Focus','Rhythm','Sequence','Designer’s note'],reverse:[1,3],render(ctx){
-    const {page,show,find}=ctx
+  let tasks,mode,current,step
+  const reset=()=>{tasks=initialTasks.map(t=>({...t}));mode=1;current=0;step=0}
+  reset()
+  const labels=['Compact','Balanced','Spacious']
+  const prompts=['Open “Send the exhibition notes”.','Move that task to Monday, 16 November.','Complete “Review the colour proofs”.','All three actions finished. Try a different rhythm.']
+  return {number:4,chapters:['Space','Workspace','Exercise','Reflection'],reverse:[3],render({scene,page,show,find}){
     if(!page){
-      show(list,'Room to <em>think</em>','Three tasks, three ways to space them. Try each layout and notice when you start reading one line at a time.',buttons(['Compact','Balanced','Open']))
-      choice(ctx,mode,i=>{mode=i;find('.tasks').style.setProperty('--space',[.32,.8,1.35][i]+'em')})
-    }else if(page===1){
-      show('<div class="demo tasks">'+tasks.map((t,i)=>'<button>'+t+'<small>'+notes[i]+'</small></button>').join('')+'</div>','Make space <em>locally.</em>','Select a task. Only the line you’re working on opens up, so you can still see what comes next.')
-      choice(ctx,selected,i=>selected=i)
-    }else if(page===2){
-      show(list,'Find your <em>rhythm.</em>','Adjust the gap between lines. Where does a single list start to feel like three separate notes?',range('Spacing',gap,2,24))
-      slider(ctx,v=>{gap=v;find('.tasks').style.setProperty('--space',v/16+'em');return v+'px'})
-    }else if(page===3){
-      show('<div class="demo sequence"><small></small><strong></strong><p></p><button></button></div>','One step <em>at a time.</em>','Move through the three tasks on the card. What do you gain by hiding the list? What do you miss?')
-      const update=()=>{find('small').textContent='Task 0'+(step+1)+' / 03';find('strong').textContent=tasks[step];find('.sequence p').textContent=notes[step];find('button').textContent=step===2?'Start again ↺':'Next task →'}
-      find('button').onclick=()=>{step=(step+1)%3;update()};update()
-    }else show('<div class="frames"><i></i><i></i><i></i></div>','Space is a <em>choice.</em>','A compact list helps us compare. A single open note helps us write. The right amount of space depends on what we’re here to do.',exit)
+      spread(scene,'Room to <em>think.</em>','How much space does a thought need?','<div class="spacing">'+labels.map((l,i)=>'<div style="--gap:'+(i+1)*.52+'em"><i></i><i></i><i></i><i></i><span>'+l+'</span></div>').join('')+'</div>')
+      return
+    }
+    if(page===3){
+      show('<div class="frames"><i></i><i></i><i></i></div>','What did you <em>notice?</em>',[
+        'The compact view keeps the week in sight. Which task would you open first if you had time for only one?',
+        'Balanced spacing keeps each task close to its neighbours. Try the same exercise with more space between them.',
+        'With more room around each line, a task stands out. How much of the week do you still want in sight?'
+      ][mode],exit)
+      return
+    }
+    scene.classList.add('wide')
+    scene.innerHTML='<div class="desk"><div class="toolbar"><h2 tabindex="-1">'+(page===1?'Find your rhythm.':'A small exercise.')+'</h2>'+buttons(labels.concat('Reset'))+'</div><p class="prompt" aria-live="polite"></p><div class="workspace"><section><div class="week"></div><div class="todos"></div></section><aside></aside></div></div>'
+    function draw(){
+      const task=tasks[current]
+      if(page===2){
+        if(!step&&current===2)step++
+        if(step===1&&tasks[2].date==='2026-11-16')step++
+        if(step===2&&tasks[1].done)step++
+      }
+      find('.desk').dataset.mode=mode
+      find('.prompt').textContent=page===1?['Scan the week. Select a task to edit it.','Change the spacing as you work. Your edits stay with you.','Give each task more room. Scroll within the list to see the rest.'][mode]:(step===3?'✓ ':step+1+' / 3   ')+prompts[step]
+      scene.querySelectorAll('.filters button').forEach((el,i)=>{
+        if(i<3)el.setAttribute('aria-pressed',mode===i)
+        el.onclick=()=>{if(i===3)reset();else mode=i;draw();reveal()}
+      })
+      find('.week').innerHTML='<span>Studio week · November 2026</span><span>'+tasks.filter(t=>!t.done).length+' open</span>'
+      const list=find('.todos')
+      const scroll=list.scrollTop
+      list.innerHTML=tasks.map((t,i)=>`<div aria-current="${i===current}"><button aria-label="Complete ${t.title}" aria-pressed="${t.done}">${t.done?'✓':'○'}</button><button>${t.title}<small>${t.project}</small></button><time>${date(t.date)}</time></div>`).join('')
+      list.scrollTop=scroll
+      Array.from(list.children).forEach((row,i)=>{
+        row.firstChild.onclick=()=>{tasks[i].done=!tasks[i].done;draw()}
+        row.children[1].onclick=()=>{current=i;draw()}
+      })
+      find('aside').innerHTML=`<small>${task.project}</small><strong>${task.title}</strong><p>${task.note}</p><label>Planned for<input type="date" value="${task.date}"></label><button>${task.done?'Reopen task':'Mark complete'}</button>`
+      find('aside input').onchange=e=>{if(e.target.value){task.date=e.target.value;draw()}}
+      find('aside button').onclick=()=>{task.done=!task.done;draw()}
+    }
+    function date(s){return new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+    function reveal(){find('.todos [aria-current=true]').scrollIntoView({block:'nearest'})}
+    draw();reveal()
   }}
 }
 export function experiment(id){

@@ -55,7 +55,7 @@ export const projects=[
   {id:'daylight',name:'Daylight',type:'iPad',note:'A planner for iPad',image:'daylight',body:'See the day’s appointments, fit tasks around them and leave space to write by hand. Turn the page for a wider view of your week.',action:'Discover Daylight',store:'https://apps.apple.com/app/id6831361678'},
   {id:'context-first-computing',name:'Context-first Computing',type:'Book',note:'A book by Francisco G. Olmedo',image:'book',body:'You saved the file. Can you remember what led to that decision? This book explores how software could help us return to a piece of work with its meaning intact.',action:'Explore the book'},
   {id:'clear-mail',name:'Clear Mail',type:'Private beta',note:'Email system · Private beta',body:'Give each message a destination. Take action, read later, wait for a reply or keep it for reference. Once you’ve decided, you can leave the inbox.',action:'Explore Clear Mail'},
-  {id:'digital-art-gallery',name:'Digital Art Gallery',type:'Exhibition',wash:'#ffddbf'}
+  {id:'digital-art-gallery',name:'Rooms of Light',type:'Exhibition',wash:'#ffddbf'}
 ]
 export const studies=[
   {id:'quiet-blue',name:'Quiet Blue',type:'Colour',value:'#6D8FB8',wash:'#c7dcfa',tone:[.16,.52,.97,.94],body:'How much space can a colour give you? A blue for the quieter parts of an interface, where a thought needs room to form.'},

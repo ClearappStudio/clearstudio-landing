@@ -84,12 +84,18 @@ vec3 enamel(vec3 r,float nv){
   vec3 env=environment(r);
   return occlusion*(pigment*(.39+.74*env)+.14*env+pow(1.-nv,2.)*.46*env);
 }
-vec3 silk(vec3 r,float nv){
-  float t=.5+.5*sin(4.*P.y+3.*P.z+P.x);
-  vec3 dye=mix(vec3(.56,.28,.66),vec3(1.,.61,.39),t);
-  float line=pow(.5+.5*cos(D.y*100.),6.);
+vec3 pages(vec3 n,vec3 r,float nv){
+  float edge=smoothstep(.954,1.,D.x);
+  float cover=step(.49,abs(D.z-.5));
+  float lit=.64+.33*abs(dot(n,normalize(vec3(.4,.8,.44))));
+  vec3 paper=mix(vec3(.51,.28,.14),vec3(1.,.945,.81),smoothstep(.05,.93,D.x));
+  paper=mix(paper,vec3(.09,.17,.22),cover);
+  return paper*lit+edge*vec3(.37,.26,.12)+.12*environment(r);
+}
+vec3 porcelain(vec3 r,float nv){
   vec3 env=environment(r);
-  return dye*(.32+.67*env)+.19*env+(.28*pow(1.-nv,2.)+.07*line+.34*(1.-D.z))*vec3(1.,.81,.55);
+  vec3 blue=mix(vec3(.025,.055,.14),vec3(.17,.33,.56),smoothstep(-.85,.9,V.y));
+  return blue*(.7+.55*env)+env*(.09+.62*pow(1.-nv,2.))+.16*pow(1.-nv,3.);
 }
 vec3 petals(vec3 n,vec3 r,float nv){
   float t=D.z;
@@ -116,7 +122,8 @@ void main() {
   float nv=sat(dot(n,v));
   vec3 c;
   if(kind==0)c=enamel(r,nv);
-  else if(kind==2)c=silk(r,nv);
+  else if(kind==2)c=pages(n,r,nv);
+  else if(kind==4)c=porcelain(r,nv);
   else if(kind==3)c=petals(n,r,nv);
   else c=metal(n,r,v,nv);
   c+=.023*(noise(gl_FragCoord.xy)-.5);

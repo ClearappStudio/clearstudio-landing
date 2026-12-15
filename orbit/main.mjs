@@ -50,6 +50,7 @@ function render(){
   document.body.classList.toggle('reading',!!reading)
   for(const area of document.querySelectorAll('#universe>header,#universe>main,#steps,#sound'))area.inert=!!reading
   document.body.classList.toggle('exhibit',exhibit&&!reading)
+  map.classList.toggle('returning',isHome&&inited)
   map.classList.toggle('inactive',!isHome)
   map.inert=!isHome
   map.setAttribute('aria-hidden',String(!isHome))
@@ -173,6 +174,7 @@ panel.addEventListener('pointerleave',()=>sample(-1))
 // Treat an inertial trackpad gesture as a single trip, even through its long tail.
 let lastWheel=-500, travel=0, locked=false
 window.addEventListener('wheel',e=>{
+  if(e.target.closest('.workspace'))return
   if(e.ctrlKey||e.metaKey||dir.open||full.open||backdrops.open)return
   e.preventDefault()
   const t=performance.now()
@@ -189,7 +191,7 @@ window.addEventListener('wheel',e=>{
 let swipe
 window.addEventListener('pointerdown',e=>{
   fromKey=false
-  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art)'))){swipe=null;rotateSculpture();return}
+  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art)'))){swipe=null;rotateSculpture();return}
   swipe={x:e.clientX,y:e.clientY,id:e.pointerId,canRotate:!reader&&onSculpture(e.clientX,e.clientY)&&!e.target.closest('a,button')}
   if(swipe.canRotate)e.target.setPointerCapture(e.pointerId)
 })
@@ -220,7 +222,7 @@ document.addEventListener('keydown',e=>{
   fromKey=true
   if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||dir.open||full.open||backdrops.open)return
   if(e.key==='Escape'){e.preventDefault();up();return}
-  if(e.target.matches('input[type=range]'))return
+  if(e.target.matches('input'))return
   if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?'home':'about');return}
   if(e.key===' '&&e.target.closest('button,a'))return
   const d=({ArrowUp:-1,ArrowLeft:-1,PageUp:-1,ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1})[e.key]
