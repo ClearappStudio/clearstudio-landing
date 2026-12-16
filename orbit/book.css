@@ -187,3 +187,21 @@
  .bkIdea{row-gap:3vh}
  .bkMoment .bkRestore{margin-top:1vh}
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+ .bkHero {gap:2dvh}
+ .bkHero .bound {--size:min(29vw,13dvh)}
+ .bkHero h2 {font-size:min(11.5vw,5.8dvh);margin:.24em 0}
+ .bkHero p {font-size:clamp(13px,1.95dvh,16px);line-height:1.35}
+ .bkHero .bkActions {margin-top:2dvh;gap:2.8vw;font-size:clamp(11px,3.35vw,15px)}
+ .bkHero .bkActions .primary {padding-inline:3vw}
+}
+@media (max-width:600px) and (orientation:portrait) and (max-height:640px) {
+ .bkHero .bound {--size:9.5dvh}
+ .bkHero .bkActions {margin-top:1dvh}
+ .bkHero .bkActions .primary,.bkHero .bkActions .next {min-height:32px;padding-block:5px}
+}
+@media (max-width:360px) and (orientation:portrait) {
+ .bkHero .bkActions {gap:2vw;font-size:11px}
+ .bkHero .bkActions .primary {padding-inline:6px}
+}

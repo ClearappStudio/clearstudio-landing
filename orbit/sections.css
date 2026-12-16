@@ -182,3 +182,11 @@ a:hover .plus{transform:rotate(90deg);background:white}
   #directory-links a{font-size:1rem;min-height:13vh}
   .menu-head h2{font-size:1.65rem}
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+ .copy.about {translate:0 -3dvh}
+ .copy.about .body {margin-top:2dvh;text-wrap:balance}
+ .copy.about .actions {display:grid;grid-template-columns:auto auto;gap:1.2dvh 6vw;margin-top:2.6dvh}
+ .copy.about .primary {grid-column:span 2;justify-self:center}
+ .copy.about .next {justify-self:center}
+}

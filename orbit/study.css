@@ -366,3 +366,32 @@ body.reading #universe>footer{visibility:visible;z-index:25}
 @media(min-height:720px) and (orientation:landscape) and (max-width:1150px){
  .desk .workspace{font-size:13px}
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+ .qb .desk {height:92%}
+ .desk .prompt {margin:1dvh 0 1.4dvh;white-space:pre-line}
+ .desk .workspace aside {padding:.8em 1em;max-height:47%;border-top:1px solid #21334426}
+ .desk .workspace .todos {flex:1;scroll-snap-type:y mandatory}
+ .desk .workspace .todos>div {height:calc(100% / 3);min-height:3em;padding:0 .9em 0 .45em;scroll-snap-align:start}
+ .desk[data-mode="0"] .todos>div {height:25%;min-height:2.3em}
+ .desk[data-mode="2"] .todos>div {height:50%;min-height:4em}
+ .desk .workspace aside {display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;align-content:flex-start}
+ .desk .workspace aside :is(small,strong,p) {width:100%}
+ .desk .workspace aside button {position:static;margin-top:.5em}
+ .desk .workspace aside label {width:59%}
+ .desk .workspace input {min-height:32px}
+}
+@media (max-width:600px) and (orientation:portrait) and (max-height:680px) {
+ .desk .workspace aside {padding:.6em .8em;max-height:51%}
+ .desk .workspace aside label {width:57%}
+ .desk .workspace aside button {padding-inline:.75em}
+ .desk .workspace .todos>div {height:50%}
+ .desk[data-mode="0"] .todos>div {height:calc(100% / 3)}
+ .desk[data-mode="2"] .todos>div {height:100%}
+}
+@media (max-width:360px) and (orientation:portrait) {
+ .desk .workspace aside label {font-size: .85em;white-space:nowrap}
+ .desk .workspace aside input {width:8em;min-height:27px;padding:.1em}
+ .desk .workspace aside {padding:.45em .65em;max-height:54%}
+ .desk .workspace aside p {line-height:1.2}
+}
