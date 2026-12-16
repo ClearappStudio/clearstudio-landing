@@ -44,7 +44,7 @@ function render(){
   backdrops.sync()
   if(dir.open)dir.close()
   if(full.open)full.close()
-  if(inited&&n===current&&i===selected&&!reader&&!reading)return
+  if(inited&&n===current&&i===selected&&!reader&&!reading){study?.route?.();return}
   $('#universe').scrollTop=0
 
   reader?.stop()
@@ -110,6 +110,7 @@ function go(part,replace=false){
 }
 function up(){
   if(dir.open){dir.close();return}
+  if(study?.back?.())return
   if(reader?.back){reader.back();return}
   if(reader){go(reader.exit);return}
   if(selected>=0)go(routes[current+1])
@@ -189,7 +190,7 @@ panel.addEventListener('pointerleave',()=>sample(-1))
 let lastWheel=-500, travel=0, locked=false
 window.addEventListener('wheel',e=>{
   const note=e.target.closest('.glScroll')
-  if(e.target.closest('.workspace,.glDetail')||note&&note.scrollHeight>note.clientHeight)return
+  if(e.target.closest('.workspace,.glDetail,.dhRead,select')||note&&note.scrollHeight>note.clientHeight)return
   if(e.ctrlKey||e.metaKey||dir.open||full.open||backdrops.open)return
   e.preventDefault()
   const t=performance.now()
@@ -206,7 +207,7 @@ window.addEventListener('wheel',e=>{
 let swipe
 window.addEventListener('pointerdown',e=>{
   fromKey=false
-  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace,.glScroll')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art,.glArt)'))){swipe=null;rotateSculpture();return}
+  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace,.glScroll,.dhRead,select')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art,.glArt)'))){swipe=null;rotateSculpture();return}
   swipe={x:e.clientX,y:e.clientY,id:e.pointerId,canRotate:!reader&&onSculpture(e.clientX,e.clientY)&&!e.target.closest('a,button')}
   if(swipe.canRotate)e.target.setPointerCapture(e.pointerId)
 })
@@ -237,9 +238,9 @@ document.addEventListener('keydown',e=>{
   fromKey=true
   if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||dir.open||full.open||backdrops.open)return
   if(e.key==='Escape'){e.preventDefault();up();return}
-  if(e.target.matches('input'))return
+  if(e.target.matches('input,select'))return
   if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?'home':'about');return}
-  if(e.key===' '&&e.target.closest('button,a'))return
+  if(e.key===' '&&e.target.closest('button,a,summary'))return
   const d=({ArrowUp:-1,ArrowLeft:-1,PageUp:-1,ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1})[e.key]
   if(!d)return
   e.preventDefault()
