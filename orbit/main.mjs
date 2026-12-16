@@ -1,3 +1,4 @@
+import {openBook} from './book.mjs'
 import {openMail} from './mail.mjs'
 import {openStudy} from './blue.mjs'
 let study=null
@@ -61,10 +62,13 @@ function render(){
   $('#explore').hidden=!isHome
   $('#steps').hidden=isHome
   $('#about-link').hidden=n===3
+  study?.stop?.()
   study=null
   panel.classList.toggle('blueStudy',n===1&&i>=0)
   panel.classList.toggle('mailProject',work?.id==='clear-mail')
-  if(work?.id==='clear-mail')study=openMail(panel,()=>go('projects'))
+  panel.classList.toggle('bookProject',work?.id==='context-first-computing')
+  if(work?.id==='context-first-computing')study=openBook(panel,()=>go('projects'))
+  else if(work?.id==='clear-mail')study=openMail(panel,()=>go('projects'))
   else if(n===1&&i>=0)study=openStudy(panel,()=>go('studies'),work)
   else panel.innerHTML=reading?'':content(n,i)
   if((n===0||n===1)&&i<0)filterList(n,panel)

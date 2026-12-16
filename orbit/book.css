@@ -1,0 +1,164 @@
+#focus.bookProject{justify-content:center;padding:0}
+.bk{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.6vh;height:74dvh;width:min(85vw,1480px);font-size:clamp(16px,min(1.46vw,2.38vh),25px);--hair:color-mix(in srgb,currentColor 23%,transparent);letter-spacing:-.02em}
+.bkTop,.bkNav,.bkReading,.bkTime,.bkFormats,.bkActions{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,1.08vw,19px)}
+.bkTop .crumb{margin:0}
+.bkNav,.bkFormats,.bkTime{justify-content:center;gap:1.5em}
+.bkNav button{background:#ffffff4a;width:2em;aspect-ratio:1;border-radius:50%;font-size:1.48em}
+.bkNav span{min-width:11em;text-align:center}
+.bkStage{display:grid;place-items:center;min-height:0;grid-template-rows:100%;grid-template-columns:100%}
+.bkHero,.bkIndex,.bkIdea{display:grid;align-items:center;grid-template-columns:42% 52%;gap:6%;width:100%}
+.bkHero .bound{justify-self:center;--size:min(24vw,31vh,430px)}
+.bkLabel,.bkSheet small,.bkStack small,.bkSpread small{text-transform:uppercase;letter-spacing:.13em;font-size:.66em}
+.bk h2,.bkSheet h3{margin:.32em 0;outline:none;font:400 min(6vw,9vh)/.99 var(--serif);letter-spacing:-.055em;text-wrap:balance}
+.bkHero h2{font-size:min(7.7vw,12vh)}
+.bk p{line-height:1.48;max-width:39ch;text-wrap:pretty}
+.bkActions{gap:2vw;justify-content:start;margin-top:3.5vh}
+.bkActions .primary{font-size:inherit}
+.bkIdea{grid-template-rows:auto auto;row-gap:5vh}
+.bkTime{grid-column:1/-1;gap:0}
+.bkTime button{padding:.75em 1.4em;border-bottom:1px solid var(--hair);opacity:.68}
+.bkTime [aria-pressed=true]{border-bottom:2px solid;opacity:1}
+.bkStack{width:min(28vw,43vh);height:min(25vw,36vh);position:relative;justify-self:center;perspective:1000px}
+.bkStack button{position:absolute;width:60%;height:100%;left:0;top:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;color:white;padding:6%;background:linear-gradient(135deg,#d47850e8,#9b361fcc);box-shadow:inset 0 0 0 1px #ffffff57,0 3vh 4vh #231a121f;transform:rotateY(-24deg) translateY(-10%);transition:translate .4s}
+.bkStack button:nth-child(2){left:22%;background:linear-gradient(135deg,#539389e8,#164443ed);transform:rotateY(-24deg)}
+.bkStack button:last-child{left:44%;background:linear-gradient(135deg,#fff3d4df,#f3e8d2ef);color:#322a21;transform:rotateY(-24deg) translateY(10%)}
+.bkStack button[aria-pressed=true]{z-index:2;translate:-7% -6%}
+.bkStack button:hover{translate:0 -9%}
+.bkStack span{font:400 1.5em/1 var(--serif);letter-spacing:-.04em;text-align:left}
+.bkMoment .next{margin-top:2vh;font-size:.85em}
+.bkRecall{border-left:2px solid #c67556;padding-left:1em;margin-top:2vh;font-size:.9em;max-width:42ch}
+.bkTabs button{width:100%;display:flex;align-items:center;text-align:left;padding:.8em 0;border-top:1px solid var(--hair)}
+.bkTabs span{font-size:.77em;width:25%}
+.bkTabs b{font-weight:400}
+.bkTabs [aria-pressed=true] b:after{content:'　→'}
+.bkTabs button[aria-pressed=false]{opacity:.69}
+.bkSheet,.bkSpread{background:#fff8ea;color:#232822;box-shadow:0 2vh 6vh #15243524,0 3px 1px #dfd6c6,0 5px 1px #fff9ee}
+.bkSheet{padding:min(3.2vw,4.4vh);border-left:.45em solid #bd6c4a;font-size:.89em}
+.bkSheet h3{font-size:min(3.4vw,5.2vh)}
+.bkSheet ol{padding:0;list-style:none;margin:2.5vh 0 0}
+.bkSheet li{padding:.34em 0;border-top:1px solid #382c2026}
+.bkSheet li span{margin-right:1em;color:#975239;font-size:.85em}
+.bkOpen{width:min(100%,103vh);height:100%;display:grid;grid-template-rows:1fr auto;min-height:0}
+.bkOpen[data-pages="1"]{max-width:53vh}
+.bkReading{font-size:.73em;padding-top:1vh}
+.bkReading .next{min-height:30px}
+.bkSpread{display:flex;min-height:0}
+.bkSpread section{padding:3vh min(3vw,4vh);display:grid;grid-template-rows:auto 1fr auto;gap:1.5vh;flex:1;min-width:0;background:linear-gradient(90deg,transparent 89%,#bca98a24 98%,#92826c40)}
+.bkSpread section+section{background:linear-gradient(90deg,#89796159,#cbb99c26 5%,transparent 14%)}
+.bkSpread small{font-size:clamp(10px,.58em,14px);text-align:center}
+.bkPrint{min-height:0;overflow:hidden;font:400 clamp(17px,min(1.5vw,2.55vh),28px)/1.32 var(--serif);letter-spacing:-.018em;user-select:text;-webkit-user-select:text}
+.bkPrint p{line-height:inherit;max-width:none}
+.bkPrint p+p{margin-top:.7em}
+.bkFin{display:grid;place-items:center;height:100%;font-size:2em}
+.bkBuy{text-align:center}
+.bkFormats{margin:4vh auto 2vh}
+.bkFormats a{padding:1em 1.6em;border:1px solid var(--hair);border-radius:4em;background:#ffffff28}
+.bkBuy p{margin:auto;max-width:50ch;font-size:.84em}
+.bkBeyond{margin:4vh auto 0;padding-top:3vh;border-top:1px solid var(--hair)}
+.bkBeyond .next{margin:1vh auto 0;font-size:.86em}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.static) :is(.bkHero,.bkMoment,.bkSheet,.bkBuy){animation:appear .6s var(--ease) both}
+ body:not(.static) .bkSpread section:last-child{animation:bkTurn .5s var(--ease) both;transform-origin:left}
+ @keyframes bkTurn{from{transform:perspective(1000px) rotateY(-32deg);opacity:.5}}
+}
+@media(max-aspect-ratio:1/1){
+ .bk{width:88vw;font-size:clamp(15px,2.3vw,20px)}
+ .bkHero,.bkIdea,.bkIndex{display:flex;flex-direction:column;text-align:center;gap:2.6vh}
+ .bkHero .bound{--size:min(33vw,16vh)}
+ .bk h2{font-size:min(10vw,6.2vh)}
+ .bkHero h2{font-size:min(12vw,6.6vh)}
+ .bkLabel{font-size:.64em}
+ .bkActions{justify-content:center;gap:3vw;flex-wrap:wrap;margin-top:2vh}
+ .bkActions .primary{padding:9px 14px;min-height:40px}
+ .bkStack{width:25vh;height:17vh;font-size:.83em;margin-bottom:1vh}
+ .bkStack button{padding:4%}
+ .bkMoment .next,.bk p,.bkRecall{margin-inline:auto}
+ .bkTime{font-size:clamp(11px,2.7vw,16px)}
+ .bkTime button{padding:.9em .6em}
+ .bkTabs{display:flex}
+ .bkTabs button{padding:.6em 1.1vw;justify-content:center;border-top:0;border-bottom:1px solid var(--hair)}
+ .bkTabs button[aria-pressed=true]{border-bottom:2px solid}
+ .bkTabs span{width:auto;font-size:.9em}
+ .bkTabs b{display:none}
+ .bkSheet{text-align:left;width:min(100%,54vh);padding:2.6vh 5vw}
+ .bkSheet h3{font-size:1.8em}
+ .bkFormats{gap:1.4vw;font-size:13px}
+ .bkFormats a{padding:.9em 2.4vw}
+ .bkPrint{font-size:clamp(17px,2.35vh,25px)}
+ .bkSpread section{padding:2.6vh 6vw}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .bk{gap:.7vh;font-size:14px}
+ .bkTop .crumb{min-height:30px}
+ .bkHero .bound{--size:12vh}
+ .bk h2{font-size:5.2vh}
+ .bkActions{font-size:12px;gap:2vw;margin-top:1vh}
+ .bkHero p,.bkMoment p,.bkSheet p{line-height:1.28}
+ .bkStack{height:14vh;font-size:10px}
+ .bkReading span{display:none}
+ .bkSheet{padding:1.5vh 3vw}
+ .bkSheet ol{margin-top:1vh}
+ .bkIndex{gap:1.5vh}
+ .bkSheet li{padding:.18em 0}
+ .bkFormats{font-size:12px}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .bk{height:72dvh;font-size:13px;gap:1vh}
+ .bkTop .crumb,.bkNav button,.bkActions .next,.bkMoment .next{min-height:24px;height:24px}
+ .bkActions,.bkTime,.bkNav,.bkTop,.bkTop .crumb{font-size:12px}
+ .bkActions .primary{padding:7px 10px;min-height:28px}
+ .bk h2{font-size:7.8vh}
+ .bkIdea{row-gap:1vh}
+ .bkStack{font-size:11px;width:42vh;height:30vh}
+ .bkTime button{padding:.45em 1em}
+ .bkTabs button{padding:.28em}
+ .bkSheet{padding:2vh}
+ .bkSheet ol,.bkFormats,.bkBeyond{margin-top:1vh}
+ .bkSheet li{padding:.12em}
+ .bkOpen{width:85vw}
+ .bkPrint{font-size:15px}
+ .bkReading .next{min-height:20px}
+ .bkFormats a{padding:.6em}
+ .bkBeyond{padding-top:1vh}
+ .bkBeyond .next{min-height:24px}
+}
+.bkStack button{transition:translate .5s var(--ease),opacity .5s}
+.bkStack button[aria-pressed=false] span{visibility:hidden}
+.bkStack button[aria-pressed=false] small{visibility:hidden}
+.bkStack button[aria-pressed=true]{background-blend-mode:normal;box-shadow:0 2vh 6vh #162a2e40}
+.bkStack button[aria-pressed=true] span{font-size:1.26em}
+.bkStack[data-layer="3"]:not(.connected) button{translate:0 0;opacity:.38}
+.bkStack.connected button{opacity:1}
+.bkStack.connected button:first-child{translate:-18% -5%}
+.bkStack.connected button:last-child{translate:18% 5%}
+.bkStack.connected button small{visibility:visible}
+.bkRestore{font-size:.82em;margin-top:2vh}
+.bkMoment .bkRecall{animation:appear .5s var(--ease)}
+@media(max-aspect-ratio:1/1){
+ .bkIndex{width:100%}
+ .bkTabs span{white-space:nowrap;font-size:clamp(11px,3.2vw,17px)}
+ .bkTabs{justify-content:center}
+ .bkTabs button{width:auto;padding-inline:1.7vw}
+ .bkHero{gap:3.3vh}
+ .bkStack{margin-top:1.5vh}
+ .bkMoment .bkRestore{margin:1vh auto 0}
+ .bkIdea{gap:1.7vh}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .bkHero{gap:1.4vh}
+ .bkHero .bound{--size:10vh}
+ .bkActions{gap:1.8vw;font-size:11px}
+ .bkHero .primary,.bkActions .next,.bkMoment .primary{min-height:32px;padding:4px 5px}
+ .bkIndex .bkLabel{display:none}
+ .bkIndex h2{margin:0 0 .2em}
+ .bkTop button,.bkTop .crumb{font-size:12px}
+ .bkIdea .bkLabel{display:none}
+ .bkIdea .bkMoment h2{font-size:4.7vh}
+ .bkStack{width:20vh}
+ .bkTime button{padding:.5em .4em}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .bkRestore{min-height:28px;padding:5px 10px;margin-top:1vh}
+ .bkMoment .bkRecall{margin-top:1vh}
+}
+@media(prefers-reduced-motion:reduce){.bkStack button,.bkMoment .bkRecall{transition:none;animation:none}}
