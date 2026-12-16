@@ -1,3 +1,4 @@
+import {visit} from './gallery.mjs'
 import {openBook} from './book.mjs'
 import {openMail} from './mail.mjs'
 import {openStudy} from './blue.mjs'
@@ -35,7 +36,8 @@ function lighting(n,i,reading=false){
   changeWorld(gallery?3:n===3?4:n,!!reading||(!!item&&n===0&&!gallery),item?.tone)
 }
 function render(){
-  const {section:n,item:i,exhibit,reading}=resolve(location.hash)
+  const {section:n,item:i,exhibit,reading:article}=resolve(location.hash)
+  const reading=exhibit?(article||{id:"exhibition",index:0,phase:"entrance"}):article
   const isHome=n<0,work=catalogs[n]?.[i],previous=current
   backdrops.close()
   backdrops.sync()
@@ -80,7 +82,7 @@ function render(){
   })
   current=n;selected=i;mouseSample=-1
   lighting(n,i,reading||study)
-  if(reading)reader=createReader(reading,go)
+  if(reading)reader=exhibit?visit(reading,go):createReader(reading,go)
   backdrops.place(isHome)
   if(inited){
     lastMove=performance.now()
@@ -104,6 +106,7 @@ function go(part,replace=false){
 }
 function up(){
   if(dir.open){dir.close();return}
+  if(reader?.back){reader.back();return}
   if(reader){go(reader.exit);return}
   if(selected>=0)go(routes[current+1])
   else go('home')
@@ -181,7 +184,8 @@ panel.addEventListener('pointerleave',()=>sample(-1))
 // Treat an inertial trackpad gesture as a single trip, even through its long tail.
 let lastWheel=-500, travel=0, locked=false
 window.addEventListener('wheel',e=>{
-  if(e.target.closest('.workspace'))return
+  const note=e.target.closest('.glScroll')
+  if(e.target.closest('.workspace,.glDetail')||note&&note.scrollHeight>note.clientHeight)return
   if(e.ctrlKey||e.metaKey||dir.open||full.open||backdrops.open)return
   e.preventDefault()
   const t=performance.now()
@@ -198,7 +202,7 @@ window.addEventListener('wheel',e=>{
 let swipe
 window.addEventListener('pointerdown',e=>{
   fromKey=false
-  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art)'))){swipe=null;rotateSculpture();return}
+  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace,.glScroll')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art,.glArt)'))){swipe=null;rotateSculpture();return}
   swipe={x:e.clientX,y:e.clientY,id:e.pointerId,canRotate:!reader&&onSculpture(e.clientX,e.clientY)&&!e.target.closest('a,button')}
   if(swipe.canRotate)e.target.setPointerCapture(e.pointerId)
 })
@@ -218,7 +222,7 @@ window.addEventListener('pointerup',e=>{
   const dx=swipe.x-e.clientX,dy=swipe.y-e.clientY
   swipe=null
   const horizontal=Math.abs(dx)>Math.abs(dy)
-  if(reader&&!horizontal&&(e.pointerType!=='mouse'||window.getSelection()?.toString()))return
+  if(reader&&!reader.back&&!horizontal&&(e.pointerType!=='mouse'||window.getSelection()?.toString()))return
   const delta=horizontal?dx:dy
   if(Math.abs(delta)<Math.max(33,Math.min(innerHeight,innerWidth)*.06))return
   consumed=performance.now()

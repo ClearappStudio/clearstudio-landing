@@ -1,0 +1,149 @@
+body.visiting{--gallery-ink:#26231e;--plaster:#f6f1e8;--shade:#3328172b;--light:#fffdf1a3}
+body.visiting:is(.glDark,[data-sky=nocturne]){--gallery-ink:#fffcf4;--plaster:#12192a;--shade:#03091595;--light:#afbaff16}
+.visiting #universe #reader.gl,.visiting .foot-start,.visiting footer #sound{color:var(--gallery-ink);visibility:visible}
+.visiting footer #steps{display:none}
+.visiting #universe footer{justify-content:space-between}
+#reader.gl{touch-action:pinch-zoom;letter-spacing:-.02em}
+.glFrame,.glScene,.glWall,.glFloor,.glPier,.glDoor,.glArt,.glFull{position:absolute;inset:0}
+.glScene{--surface:color-mix(in srgb,var(--plaster) 87%,var(--tone));background:linear-gradient(112deg,var(--light),transparent 40%,var(--shade)),color-mix(in srgb,var(--surface) 88%,transparent)}
+.glBar,.glControls{position:absolute;display:flex;align-items:center;font-size:clamp(14px,1.08vw,21px)}
+.glBar{top:max(3vh,env(safe-area-inset-top));left:var(--pad);right:var(--pad);justify-content:space-between}
+.glBar span,.glCaption h2{font:400 clamp(22px,1.9vw,40px)/1 var(--serif);letter-spacing:-.045em}
+.glBar span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.glBar button,.glControls button,.glControls a{min-height:44px;display:flex;align-items:center}
+.glMap i{width:1em;height:1em;border:1px solid;display:inline-block;margin-right:.65em;background:linear-gradient(currentColor,currentColor) 35% top/1px 65% no-repeat,linear-gradient(currentColor,currentColor) right 60%/65% 1px no-repeat}
+.glControls{bottom:max(calc(var(--edge) - 6px),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:2vw;white-space:nowrap}
+.glArrow{font-size:1.55em;width:2em;justify-content:center}
+.glControls span{font-variant-numeric:tabular-nums;opacity:.76}
+.gl button:hover,.gl a:hover{opacity:.76}
+.gl .glArt:hover,.gl .glFull:hover{opacity:1}
+.glWall{bottom:28%;background:radial-gradient(ellipse at 50% 0,var(--light),transparent 70%),linear-gradient(100deg,var(--shade),transparent 28% 80%,var(--shade));box-shadow:inset 0 -3vh 4vh -4vh #16152688}
+.glWall:before,.gl-entrance:before{content:'';position:absolute;inset:0;background:linear-gradient(124deg,transparent 23%,var(--light) 23.2%,transparent 48%);opacity:.62;pointer-events:none}
+.glFloor{top:72%;overflow:hidden;background:linear-gradient(180deg,var(--shade),transparent 12%,var(--light)),linear-gradient(115deg,var(--shade),transparent 40%,var(--shade));border-top:1px solid #30230d26}
+.glFloor div{position:absolute;inset:0;transform:scaleY(-1);filter:blur(2.4vh);opacity:.22;mask-image:linear-gradient(transparent,#000)}
+.glFloor img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.55)}
+.glArt{margin:auto;bottom:22%;width:fit-content;height:fit-content;cursor:zoom-in;box-shadow:0 1px 1px #20140fe0,0 .4vh .5vh #20140f54,.3vh 1.5vh 2vh #20140f3b,0 2vh 6vh #20140f20}
+.glArt img{display:block;height:auto;width:auto;max-height:47vh;max-width:76vw}
+.gl-wall .glArt:after{content:'+';position:absolute;left:calc(100% + 2vw);bottom:4%;font-size:15px;background:var(--plaster);width:2.5em;height:1.8em;line-height:1.8;box-shadow:0 2px 3px #20140f30}
+.glCaption{position:absolute;inset:72% 5% 11%;display:grid;align-content:center;justify-items:center;gap:1vh;text-align:center}
+.glCaption h2{font-size:clamp(32px,3.8vw,82px);font-style:italic}
+.glCaption p{font-size:clamp(15px,1.18vw,22px);text-wrap:balance}
+.glPier{left:36%;right:36%;background:linear-gradient(90deg,var(--shade) 12%,transparent 12%,var(--light) 85%,var(--shade) 85%),var(--plaster);box-shadow:0 0 7vw #140c0940}
+.gl-entrance{background:linear-gradient(100deg,var(--shade),transparent 55%,var(--shade)),linear-gradient(transparent 77.9%,var(--shade) 78%,transparent 95%),color-mix(in srgb,var(--surface) 87%,transparent)}
+.gl-entrance:before{background:linear-gradient(121deg,transparent 17%,var(--light) 17.3%,transparent 36%,var(--light) 36.3%,transparent 60%);opacity:.6}
+.glIntro{position:absolute;left:12%;top:47%;transform:translateY(-50%)}
+.gl small{display:block;font-size:clamp(11px,.94vw,17px);text-transform:uppercase;letter-spacing:.14em}
+.glIntro h1,.gl h2{font-family:var(--serif);letter-spacing:-.055em;font-weight:400}
+.glIntro h1{font-size:min(10vw,15vh);line-height:.84;margin:4vh 0}
+.glIntro p{font-size:clamp(16px,1.4vw,25px)}
+.glLine,.glEnd nav>*,.glScroll a{border-bottom:1px solid currentColor}
+.glIntro button{margin-top:4vh;padding-bottom:.45em;font-size:clamp(15px,1.2vw,24px)}
+.glDoor{inset:17% 11% 22% 52%;background:var(--surface);box-shadow:inset 0 0 8vh var(--shade)}
+.glDoor .glArt{bottom:8%;cursor:pointer}
+.glDoor .glArt img{max-width:21vw;max-height:23vh}
+.glDoor i{position:absolute;inset:0;background:linear-gradient(90deg,var(--shade),transparent),color-mix(in srgb,var(--surface) 62%,#292023);clip-path:polygon(0 0,100% 0,100% 100%,91% 87%,91% 9%,9% 9%,9% 87%,0 100%)}
+.glDoor:after{content:'';position:absolute;inset:100% 0 -37%;background:linear-gradient(135deg,var(--light),transparent);transform:skewX(-38deg);transform-origin:top;pointer-events:none}
+.glSpread{position:absolute;inset:14% 8%;display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center}
+.glSpread .glArt{position:relative;bottom:auto}
+.glSpread img{max-width:38vw;max-height:55vh}
+.glScroll{max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;user-select:text;font-size:clamp(16px,min(1.32vw,2.1vh),25px);line-height:1.52}
+.glScroll h2,.glEnd h2{font-size:min(4vw,6.3vh);line-height:1.01;margin:2.5vh 0;text-wrap:balance}
+.glScroll p{margin:1em 0;max-width:50ch}
+.glFull{background:#09101c}
+.glDetail{position:absolute;inset:max(11%,52px) 2% max(12%,56px);display:flex;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:none}
+.glMagnify{margin:auto;flex:none;cursor:zoom-in}
+.glMagnify img{display:block;max-width:95vw;max-height:min(76dvh,calc(100dvh - 112px))}
+.glDetail.enlarged img{max-height:none;max-width:none;height:auto;min-width:max(125vw,190dvh)}
+.glDetail.enlarged .glMagnify{cursor:zoom-out}
+.gl .glMagnify:hover{opacity:1}
+
+.glPlan{position:absolute;inset:15% 11%;display:flex;flex-direction:column;justify-content:space-evenly}
+.glPlan>div{display:grid;grid-template-columns:28% repeat(3,24%);align-items:center;border-top:1px solid var(--shade);padding-top:2vh}
+.glPlan button{display:grid;gap:1vh;justify-items:center;font-size:clamp(13px,1.1vw,22px)}
+.glPlan img{height:13vh;max-width:15vw;object-fit:contain;filter:drop-shadow(0 .6vh .5vh #18120730)}
+.glEnd{position:absolute;inset:12% 4%;display:grid;place-content:center;text-align:center}
+.glEnd h2{font-size:min(10vw,14vh);line-height:.92;margin:4vh 0 6vh}
+.glEnd nav{display:flex;gap:2em;justify-content:center}
+.glEnd nav>*{padding-bottom:.35em}
+@media(max-aspect-ratio:1/1){
+ .glIntro{left:0;right:0;top:14%;transform:none;text-align:center}
+ .glIntro h1{font-size:12vw;line-height:1;margin:2vh 0}
+ .glIntro h1 br{display:none}
+ .glIntro em{margin-left:.15em}
+ .glIntro button{margin-top:2vh}
+ .glDoor{inset:43% 17% 22%}
+ .glDoor .glArt img{max-width:41vw;max-height:16vh}
+ .glWall{bottom:37%}.glFloor{top:63%}
+ .glArt{bottom:28%}.glArt img{max-width:84vw;max-height:38vh}
+ .gl-wall .glArt:after{display:none}
+ .glCaption{top:63%;bottom:13%}
+ .glSpread{display:flex;flex-direction:column;gap:4vh;inset:12% 8% 15%}
+ .glSpread img{max-height:21vh;max-width:60vw}
+ .glScroll h2{font-size:clamp(29px,6.5vw,54px);margin:1.5vh 0}
+ .glScroll{font-size:clamp(15px,1.85vh,21px)}
+ .glPlan{inset:10% 6% 14%}
+ .glPlan>div{grid-template-columns:repeat(3,1fr);gap:1.3vh 2vw}
+ .glPlan small{grid-column:1/-1}
+ .glPlan img{max-width:26vw;height:10vh}
+ .glEnd nav{flex-direction:column;align-items:center}
+}
+@media(max-width:740px),(max-height:500px){
+ .glBar span{display:none}
+ .glBar{top:1vh}
+ .glControls{font-size:13px;gap:1.6vw;bottom:1.6vh}
+ .visiting #universe footer{bottom:1.6vh}
+ .visiting .foot-start .local,.visiting #sound span:last-child{display:none}
+ .glControls button.glLine{border:0}
+ .glControls .glArrow{width:1.45em}
+ .glCaption h2{font-size:min(8vw,6vh)}
+ .glCaption p{font-size:14px}
+ .glPlan button{font-size:12px}
+ .glIntro h1{margin:2vh 0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .glIntro h1{font-size:12vh}
+ .glIntro p{font-size:14px}
+ .glCaption{top:68%;bottom:15%;gap:0}
+ .glCaption p{font-size:12px}
+ .glWall{bottom:33%}.glFloor{top:67%}
+ .glArt{bottom:25%}.glSpread .glArt{bottom:auto}
+ .glSpread{inset:15% 8% 17%}
+ .glDoor .glArt{bottom:8%}
+ 
+}
+.glDoor i{pointer-events:none;background:linear-gradient(90deg,transparent 9%,#14121640 9% 91%,transparent 91%),linear-gradient(90deg,#18120e66,#fffbeb24),var(--surface)}
+.glDoor i:after{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,91% 9%,9% 9%);background:#1b192759}
+.glDoor .glFloor div{opacity:.13}
+.glDoor .glFloor img{max-height:100%}
+.glDoor .glWall{bottom:22%}
+.glDoor .glFloor{top:78%}
+.glDoor .glArt{bottom:12%}
+.gl-wall:is(.gl-open-sky,.gl-signals) .glWall:before{transform:scaleX(-1)}
+.gl-wall:is(.gl-between-shapes,.gl-bloom,.gl-blue-hour) .glWall:before{background:radial-gradient(ellipse at 50% 50%,var(--tone),transparent 72%)}
+.gl-wall.gl-bloom .glFloor div{opacity:.36}
+.gl-wall:is(.gl-still-water,.gl-north) .glWall:before{background:linear-gradient(transparent 65%,var(--light))}
+.glPause,.glPause img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glPause{mask-image:linear-gradient(90deg,transparent 8%,#0001 32%,black 80%)}
+.glMeditation{position:absolute;left:10%;width:36%;top:48%;transform:translateY(-50%);font-size:clamp(16px,1.42vw,25px);line-height:1.55}
+.glMeditation h2{font-size:min(5.3vw,8vh);line-height:.98;text-wrap:balance;margin:3vh 0}
+.glMeditation a{display:inline-block;margin-top:3vh;border-bottom:1px solid;font-size:.84em}
+.gl-inside{background:var(--surface)}
+.gl-inside .glPause{mask-image:linear-gradient(90deg,transparent 27%,#0001 44%,black 79%),linear-gradient(transparent,black 16% 79%,transparent);mask-composite:intersect}
+
+.glScroll{touch-action:pan-y pinch-zoom}
+.glBar button:focus:not(:focus-visible){outline:none}
+@media(max-aspect-ratio:1/1){
+ .gl-inside .glPause{mask-image:linear-gradient(transparent 3%,black 12% 25%,transparent 49%)}
+ .glMeditation{width:80%;top:63%;text-align:center;font-size:clamp(14px,2vh,22px)}
+ .glMeditation h2{font-size:clamp(28px,5vh,7vw);margin:2vh 0}
+ .glMeditation a{margin-top:1.5vh}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .glMeditation{width:42%;left:5%;font-size:14px}
+ .glMeditation h2{font-size:7vh;margin:2vh 0}
+ 
+}
+@media(prefers-reduced-motion:no-preference){
+ .glPause img{animation:glBreathe 32s ease-in-out infinite alternate}
+ @keyframes glBreathe{to{transform:scale(1.12)}}
+}
