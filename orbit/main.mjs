@@ -1,3 +1,4 @@
+import {openDaylight} from "./daylight.mjs"
 import {visit} from './gallery.mjs'
 import {openBook} from './book.mjs'
 import {openMail} from './mail.mjs'
@@ -69,6 +70,9 @@ function render(){
   panel.classList.toggle('blueStudy',n===1&&i>=0)
   panel.classList.toggle('mailProject',work?.id==='clear-mail')
   panel.classList.toggle('bookProject',work?.id==='context-first-computing')
+  panel.classList.toggle('dayProject',work?.id==='daylight')
+  if(work?.id==='daylight')study=openDaylight(panel,()=>go('projects'),work)
+  else
   if(work?.id==='context-first-computing')study=openBook(panel,()=>go('projects'))
   else if(work?.id==='clear-mail')study=openMail(panel,()=>go('projects'))
   else if(n===1&&i>=0)study=openStudy(panel,()=>go('studies'),work)
@@ -145,7 +149,7 @@ exit.onclick=up
 window.addEventListener('hashchange',render)
 full.addEventListener('click',()=>full.close())
 document.addEventListener('click',e=>{
-  const button=e.target.closest('.painting,.journal-art,.bound')
+  const button=e.target.closest('.painting,.journal-art,.bound,.dlScreen')
   if(!button||full.open)return
   const image=button.querySelector('img')
   const img=full.querySelector('img')
