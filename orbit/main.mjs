@@ -1,3 +1,4 @@
+import {routeKey,visitPath} from './navigation.mjs'
 import {openPrisma} from "./prisma.mjs"
 import {openDaylight} from "./daylight.mjs"
 import {visit} from './gallery.mjs'
@@ -38,7 +39,7 @@ function lighting(n,i,reading=false){
   changeWorld(gallery?3:n===3?4:n,!!reading||(!!item&&n===0&&!gallery),item?.tone)
 }
 function render(){
-  const {section:n,item:i,exhibit,reading:article}=resolve(location.hash)
+  const {section:n,item:i,exhibit,reading:article}=resolve(routeKey())
   const reading=exhibit?(article||{id:"exhibition",index:0,phase:"entrance"}):article
   const isHome=n<0,work=catalogs[n]?.[i],previous=current
   backdrops.close()
@@ -91,7 +92,6 @@ function render(){
   current=n;selected=i;mouseSample=-1
   lighting(n,i,reading||study)
   if(reading)reader=exhibit?visit(reading,go):createReader(reading,go)
-  backdrops.place(isHome)
   if(inited){
     lastMove=performance.now()
     ring(n+1+(i<0?0:i+1))
@@ -107,9 +107,7 @@ function render(){
 }
 function go(part,replace=false){
   if(dir.open)dir.close()
-  if(location.hash!=='#'+part) {
-    history[replace?'replaceState':'pushState'](null,'','#'+part)
-  }
+  visitPath(part,replace)
   render()
 }
 function up(){
@@ -151,7 +149,7 @@ dir.addEventListener('click',e=>{
 })
 $('#explore').onclick=()=>go('projects')
 exit.onclick=up
-window.addEventListener('hashchange',render)
+window.addEventListener('popstate',render)
 full.addEventListener('click',()=>full.close())
 document.addEventListener('click',e=>{
   const button=e.target.closest('.painting,.journal-art,.bound,.dlScreen')
@@ -242,7 +240,7 @@ document.addEventListener('keydown',e=>{
   fromKey=true
   if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||dir.open||full.open||backdrops.open)return
   if(e.key==='Escape'){e.preventDefault();up();return}
-  if(e.target.matches('input,select'))return
+  if(e.target.matches('input,select,textarea')||e.target.closest('.dhRead')&&['ArrowUp','ArrowDown','PageUp','PageDown',' '].includes(e.key))return
   if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?'home':'about');return}
   if(e.key===' '&&e.target.closest('button,a,summary'))return
   const d=({ArrowUp:-1,ArrowLeft:-1,PageUp:-1,ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1})[e.key]

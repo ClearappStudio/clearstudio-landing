@@ -167,3 +167,4 @@
  .cmSetup p{font-size:12px}
  .cmSetup li{padding:1vh 2vw}
 }
+.cmEnd a.cmPrivacy{display:inline-flex;align-items:center;margin-right:1.2em;text-decoration:underline;text-underline-offset:.2em}

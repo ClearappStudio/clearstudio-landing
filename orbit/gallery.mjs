@@ -1,3 +1,4 @@
+import {visitPath} from './navigation.mjs'
 import {edition,editionPath,pages} from './edition.mjs'
 import {rooms,roomPath,galleryPath} from './catalogue.mjs'
 import {curation} from './curation.mjs'
@@ -48,7 +49,7 @@ export function visit(route,go){
   const r=rooms[i],c=curation[i],entry=mode==='entrance',wall=mode==='wall',map=mode==='plan',end=mode==='end',notes=mode==='notes',zoom=mode==='close'
   const digital=pages.includes(mode),threshold=mode==='threshold'
   const path=digital?editionPath+(mode==='edition'?'':'/'+mode):entry?galleryPath:roomPath(r)+(wall?'':'/'+mode)
-  if(location.hash!=='#'+path)history.replaceState(null,'','#'+path)
+  visitPath(path,true)
   if(!digital&&!map&&delta)ring(i+1)
   document.title=digital?'Digital Edition — Rooms of Light':(entry?'':map?'Floor plan · ':r.name+' · ')+'Rooms of Light — Clear Studio'
   host.setAttribute('aria-label',document.title)

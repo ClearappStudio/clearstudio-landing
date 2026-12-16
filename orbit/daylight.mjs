@@ -1,3 +1,4 @@
+import {routeKey,visitPath} from './navigation.mjs'
 import {helpPage} from './daylight-help.mjs'
 const views=[
  ['day','Day','See your Apple Calendar events, tasks and handwritten notes together.'],
@@ -22,7 +23,7 @@ export function openDaylight(panel,exit,work){
  const root=panel.firstChild,stage=root.children[1],nav=root.lastChild
  const top=root.firstChild,original=top.innerHTML
  function route(){
-  const parts=location.hash.split('/')
+  const parts=routeKey().split('/')
   const next=['support','privacy'].includes(parts[2])?parts[2]:''
   if(next!==page)topic=0
   page=next
@@ -55,6 +56,7 @@ export function openDaylight(panel,exit,work){
  function render(){
   root.classList.toggle('dh',!!page)
   if(page)return help()
+  document.title='Daylight — Clear Studio'
   top.innerHTML=original
   document.title='Daylight — Clear Studio'
   nav.firstChild.disabled=nav.lastChild.disabled=false
@@ -139,5 +141,5 @@ export function openDaylight(panel,exit,work){
   }else if(k==='undo'||k==='clear'){if(k==='undo')strokes.pop();else strokes=[];sketch()}
  }
  route()
- return {advance,route,back(){if(!page)return false;location.hash='projects/daylight';return true}}
+ return {advance,route,back(){if(!page)return false;visitPath('projects/daylight');route();return true}}
 }

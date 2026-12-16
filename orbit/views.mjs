@@ -68,7 +68,7 @@ function gallery(){
 function about() {
   return '<p class="kicker">About Clear Studio</p>'+heading('Small studio.<br><em>Wide curiosity.</em>')+
     '<p class="body">Clear Studio is an independent studio founded in Madrid by Francisco Olmedo. We make software, write about design and exhibit digital art.</p>'+
-    '<p class="body">A question about how we plan a day became Daylight. A question about how we pick up a thread of work became a book.</p><div class="actions"><a class="primary" href="#projects">Explore projects</a><a href="#journal/why-clear-studio-exists" class="next">Our story</a></div>'
+    '<p class="body">A question about how we plan a day became Daylight. A question about how we pick up a thread of work became a book.</p><div class="actions"><a class="primary" href="#projects">Explore projects</a><a href="#journal/why-clear-studio-exists" class="next">Our story</a><a class="next" href="mailto:hello@clearstudio.app">Contact</a></div>'
 }
 export function content(n,i) {
   if(n<0)return ''

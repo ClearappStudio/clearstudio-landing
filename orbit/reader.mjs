@@ -1,3 +1,4 @@
+import {visitPath} from './navigation.mjs'
 import {bindMoments} from './moments.mjs'
 import {articles,rooms,galleryPath} from './catalogue.mjs'
 import {getScenes,html,shell,pad} from './reading-content.mjs'
@@ -95,7 +96,7 @@ export function createReader(route,go){
   function status(index){
     const s=pages[index]
     const path='#'+s.path
-    if(location.hash!==path) history.replaceState(null,'',path)
+    visitPath(s.path,true)
     if(active===index)return
     if(active>=0) {
       leaves[active].inert=true

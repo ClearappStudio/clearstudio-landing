@@ -20,7 +20,6 @@ export function setupBackdrops(){
     apply(selected)
     shuffle.setAttribute('aria-checked',String(rotating))
     trigger.setAttribute('aria-label','Backdrop, '+choice.textContent)
-    list.querySelector('a').href='?sky=compare&from='+choice.dataset.sky
     for(const b of options)b.setAttribute('aria-pressed',String(b===choice))
   }
   function close(focus=false){
@@ -40,9 +39,6 @@ export function setupBackdrops(){
     remember(rotating?'shuffle':selected)
     sync()
   })
-  function place(home){
-    list.querySelector('a').hidden=!home
-  }
   trigger.addEventListener('click',e=>{
     if(!list.hidden){close();return}
     list.hidden=false
@@ -64,5 +60,5 @@ export function setupBackdrops(){
   })
   window.addEventListener('popstate',sync)
   sync()
-  return {sync,close,place,get open(){return !list.hidden}}
+  return {sync,close,get open(){return !list.hidden}}
 }

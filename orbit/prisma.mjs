@@ -1,3 +1,4 @@
+import {routeKey,visitPath} from './navigation.mjs'
 import {guides} from './prisma-help.mjs'
 import {crystal} from './crystal.mjs'
 const year=[[3200,2850],[3200,2660],[3200,2550],[4050,2930],[3200,2760],[3200,2480],[3500,3120],[3200,3020],[3200,2690],[4050,2860],[3200,2600],[3500,3090]]
@@ -21,7 +22,7 @@ export function openPrisma(panel,exit,work){
  const guidePath=(name,spanish=es)=>'#projects/prisma/'+name+(spanish?'/es':'/en')
  const guideLink=name=>`<a href="${guidePath(name)}">${name==='support'?t('Support','Soporte'):t('Privacy','Privacidad')}</a>`
  function route(){
-  const [,,name,lang]=location.hash.split('/')
+  const [,,name,lang]=routeKey().split('/')
   const next=['support','privacy'].includes(name)?name:''
   if(next!==page)topic=0
   page=next
@@ -135,7 +136,7 @@ export function openPrisma(panel,exit,work){
  }
  function advance(dir){
   if(page){
-   if(topic+dir<0||topic+dir>4)location.hash='projects/prisma'
+   if(topic+dir<0||topic+dir>4){visitPath('projects/prisma');route()}
    else {topic+=dir;guide()}
    return
   }
@@ -146,7 +147,7 @@ export function openPrisma(panel,exit,work){
   const k=e.target.closest('[data-px]')?.dataset.px
   if(!k)return
   if(k==='prev'||k==='next')return advance(k==='prev'?-1:1)
-  if(k==='lang'&&page){location.hash=guidePath(page,!es);return}
+  if(k==='lang'&&page){visitPath(guidePath(page,!es).slice(1));route();return}
   if(k==='lang')es=!es
   else if(k.startsWith('month'))month=+k.slice(5)
   else if(k.startsWith('cat'))budget[month].category=+k.slice(3)
@@ -157,5 +158,5 @@ export function openPrisma(panel,exit,work){
   if(!e.detail)root.querySelector('[data-px="'+k+'"]')?.focus({preventScroll:true})
  }
  route()
- return {advance,route,back(){if(!page)return false;location.hash='projects/prisma';return true},stop(){stop?.();panel.style.removeProperty('--intensity')}}
+ return {advance,route,back(){if(!page)return false;visitPath('projects/prisma');route();return true},stop(){stop?.();panel.style.removeProperty('--intensity')}}
 }
