@@ -50,12 +50,6 @@
 .bkPrint p{line-height:inherit;max-width:none}
 .bkPrint p+p{margin-top:.7em}
 .bkFin{display:grid;place-items:center;height:100%;font-size:2em}
-.bkBuy{text-align:center}
-.bkFormats{margin:4vh auto 2vh}
-.bkFormats a{padding:1em 1.6em;border:1px solid var(--hair);border-radius:4em;background:#ffffff28}
-.bkBuy p{margin:auto;max-width:50ch;font-size:.84em}
-.bkBeyond{margin:4vh auto 0;padding-top:3vh;border-top:1px solid var(--hair)}
-.bkBeyond .next{margin:1vh auto 0;font-size:.86em}
 @media(prefers-reduced-motion:no-preference){
  body:not(.static) :is(.bkHero,.bkMoment,.bkSheet,.bkBuy){animation:appear .6s var(--ease) both}
  body:not(.static) .bkSpread section:last-child{animation:bkTurn .5s var(--ease) both;transform-origin:left}
@@ -82,15 +76,13 @@
  .bkTabs b{display:none}
  .bkSheet{text-align:left;width:min(100%,54vh);padding:2.6vh 5vw}
  .bkSheet h3{font-size:1.8em}
- .bkFormats{gap:1.4vw;font-size:13px}
- .bkFormats a{padding:.9em 2.4vw}
  .bkPrint{font-size:clamp(17px,2.35vh,25px)}
  .bkSpread section{padding:2.6vh 6vw}
 }
 @media(max-height:710px) and (orientation:portrait){
  .bk{gap:.7vh;font-size:14px}
  .bkTop .crumb{min-height:30px}
- .bkHero .bound{--size:12vh}
+ .bkHero .bound{--size:10vh}
  .bk h2{font-size:5.2vh}
  .bkActions{font-size:12px;gap:2vw;margin-top:1vh}
  .bkHero p,.bkMoment p,.bkSheet p{line-height:1.28}
@@ -100,7 +92,6 @@
  .bkSheet ol{margin-top:1vh}
  .bkIndex{gap:1.5vh}
  .bkSheet li{padding:.18em 0}
- .bkFormats{font-size:12px}
 }
 @media(max-height:620px) and (orientation:landscape){
  .bk{height:72dvh;font-size:13px;gap:1vh}
@@ -113,14 +104,11 @@
  .bkTime button{padding:.45em 1em}
  .bkTabs button{padding:.28em}
  .bkSheet{padding:2vh}
- .bkSheet ol,.bkFormats,.bkBeyond{margin-top:1vh}
+ .bkSheet ol{margin-top:1vh}
  .bkSheet li{padding:.12em}
  .bkOpen{width:85vw}
  .bkPrint{font-size:15px}
  .bkReading .next{min-height:20px}
- .bkFormats a{padding:.6em}
- .bkBeyond{padding-top:1vh}
- .bkBeyond .next{min-height:24px}
 }
 .bkStack button{transition:translate .5s var(--ease),opacity .5s}
 .bkStack button[aria-pressed=false] span{visibility:hidden}
@@ -162,3 +150,40 @@
  .bkMoment .bkRecall{margin-top:1vh}
 }
 @media(prefers-reduced-motion:reduce){.bkStack button,.bkMoment .bkRecall{transition:none;animation:none}}
+.bkBuy{display:grid;width:100%;grid-template-columns:42% 52%;gap:6%;align-items:center}
+.bkBuy .bound{justify-self:center;--size:min(21vw,28vh,400px)}
+.bkBuy h2{font-size:min(5.6vw,8vh)}
+.bkFormats{display:block;border-top:1px solid var(--hair);margin:3vh 0}
+.bkFormats a{display:flex;align-items:center;gap:1em;padding:1.55vh .2em;border-bottom:1px solid var(--hair)}
+.bkFormats span{margin-right:auto;display:flex;align-items:baseline;gap:1em;font-size:1.3em}
+.bkFormats small{font-size:.64em;opacity:.76}
+.bkFormats svg{transition:transform .25s}
+.bkFormats a:hover svg{transform:translate(2px,-2px)}
+.bkBeyond p{max-width:48ch;font-size:.84em}
+.bkBeyond .next{margin-top:1vh;font-size:.81em}
+.bkMoment .bkRecall{margin:0;line-height:1.48;max-width:39ch;font-size:1em}
+.bkMoment .bkRestore{margin-top:2.5vh}
+@media(min-aspect-ratio:1001/1000){
+ .bkIdea{row-gap:7vh;grid-template-rows:minmax(36vh,auto) auto}
+ .bkStack{width:min(24vw,34vh);height:min(21vw,28vh)}
+}
+@media(max-aspect-ratio:1/1){
+ .bkBuy{display:flex;flex-direction:column;text-align:center;gap:3vh}
+ .bkBuy .bound{--size:10vh}
+ .bkBuy>div{width:min(100%,52vh)}
+ .bkBuy h2{font-size:min(10.3vw,6vh)}
+ .bkFormats{margin:2vh 0}
+ .bkFormats span{flex-direction:column;gap:.18em;font-size:1.16em}
+ .bkBeyond .next{margin-inline:auto}
+ .bkMoment .bkRecall{margin-inline:auto;border:none;padding:0}
+ .bkStack{margin-bottom:3.8vh}
+}
+@media(max-height:820px) and (orientation:portrait){.bkBuy .bound{display:none}}
+@media(max-height:620px) and (orientation:landscape){
+ .bkFormats{margin:1vh 0;font-size:12px}
+ .bkFormats a{padding:.95vh 0}
+ .bkBeyond p{display:none}
+ .bkBeyond .next{min-height:24px}
+ .bkIdea{row-gap:3vh}
+ .bkMoment .bkRestore{margin-top:1vh}
+}

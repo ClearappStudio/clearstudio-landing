@@ -11,7 +11,10 @@ const titles=['The book','The idea','Contents','Introduction','Editions']
 const num=n=>String(n).padStart(2,'0')
 const move=(n,copy,cls='next')=>'<button class="'+cls+'" data-to="'+n+'">'+copy+'</button>'
 const heading=(k,t)=>'<div class="bkLabel">'+k+'</div><h2 tabindex="-1">'+t+'</h2>'
-const ext=(url,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+'　↗</a>'
+const ext=(url,name,shop,detail='')=>`<a target="_blank" rel="noopener noreferrer" href="${url}">
+  <span>${name}${detail?'<small>'+detail+'</small>':''}</span>${shop}
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+</a>`
 const hero=()=>'<div class="bkHero">'+boundBook()+'<div>'+heading('An idea & a book　 /　 Francisco G. Olmedo','Context-first<br><em>Computing</em>')+'<p>What if software began with the situation you need to understand, rather than the information you need to organise?</p><div class="bkActions">'+move(1,'Explore the idea　→','primary')+move(3,'Read an excerpt')+move(4,'Editions')+'</div></div></div>'
 
 function idea(index){
@@ -19,14 +22,23 @@ function idea(index){
  const joined=index===events.length-1
  const stack=events.slice(0,3).map(([time,type,t],i)=>'<button data-event="'+i+'" aria-label="'+time+' · '+type+'" aria-pressed="'+(i===index)+'"><small>'+num(i+1)+'</small><span>'+type+'</span></button>').join('')
  const tabs=events.map(([time],i)=>'<button data-event="'+i+'" aria-pressed="'+(i===index)+'">'+time+'</button>').join('')
- return '<div class="bkIdea"><div class="bkStack" data-layer="'+index+'">'+stack+'</div><div class="bkMoment">'+heading('Fictional example　 /　 '+format,title)+'<p>'+line+'</p>'+(joined?'<button class="primary bkRestore" aria-expanded="false">Bring back the context　→</button><div class="bkRecall" hidden>The plan changed from 200 to five after capacity testing. Before inviting anyone, agree on a measure of success.</div>':'<button class="next" data-event="'+(index+1)+'">'+events[index+1][0]+'　→</button>')+'</div><nav class="bkTime" aria-label="Follow the decision">'+tabs+'</nav></div>'
+ return '<div class="bkIdea"><div class="bkStack" data-layer="'+index+'">'+stack+'</div><div class="bkMoment">'+heading('Fictional example　 /　 '+format,title)+'<p>'+line+'</p>'+(joined?'<div class="bkRecall" hidden>The plan changed from 200 to five after capacity testing. Before inviting anyone, agree on a measure of success.</div><button class="primary bkRestore" aria-expanded="false">Bring back the context　→</button>':'<button class="next" data-event="'+(index+1)+'">'+events[index+1][0]+'　→</button>')+'</div><nav class="bkTime" aria-label="Follow the decision">'+tabs+'</nav></div>'
 }
 function contents(index){
  const part=bookParts[index]
  const list=bookParts.map((p,i)=>'<button data-part="'+i+'" aria-pressed="'+(i===index)+'"><span>'+p.number+'</span><b>'+p.title+'</b></button>').join('')
  return '<div class="bkIndex"><div>'+heading('Five parts　 /　 Twenty chapters','Inside the <em>book.</em>')+'<div class="bkTabs">'+list+'</div></div><div class="bkSheet"><small>'+part.number+'</small><h3>'+part.title+'</h3><p>'+part.description+'</p><ol>'+part.chapters.map((c,i)=>'<li><span>'+num(i+part.start)+'</span>'+c+'</li>').join('')+'</ol></div></div>'
 }
-const editions=()=>'<div class="bkBuy">'+heading('English　 /　 Francisco G. Olmedo','Choose your <em>edition.</em>')+'<div class="bkFormats">'+ext('https://clearstudioapp.gumroad.com/l/context-first-computing','EPUB · Gumroad')+ext('https://www.amazon.es/dp/B0HQZXKW89?nodl=1','Kindle · Amazon')+'</div><p>Paperback　·　ISBN 978-84-09-93516-1</p><div class="bkBeyond"><p>The book closes with a design experiment. What would a notebook remember if it could keep the connections between your ideas?</p><a class="next" href="#journal/introducing-context-first-computing">Read the Journal essay　→</a></div></div>'
+const editions=()=>`<div class="bkBuy">${boundBook()}<div>
+  ${heading('English　 /　 Francisco G. Olmedo','Choose your <em>edition.</em>')}
+  <div class="bkFormats">
+    ${ext('https://www.amazon.es/dp/8409935163','Paperback','Amazon','ISBN 978-84-09-93516-1')}
+    ${ext('https://www.amazon.es/dp/B0HQZXKW89?nodl=1','Kindle','Amazon')}
+    ${ext('https://clearstudioapp.gumroad.com/l/context-first-computing','EPUB','Gumroad')}
+  </div>
+  <div class="bkBeyond"><p>What would a notebook remember if it could keep the connections between your ideas?</p><a class="next" href="#journal/introducing-context-first-computing">Read the Journal essay　→</a></div>
+</div></div>`
+
 
 export function openBook(panel,exit){
  let step=0,part=0,event=0,start=0,spreads=[]
@@ -89,11 +101,11 @@ export function openBook(panel,exit){
    const b=e.target.closest('button')
    if(!b||b.matches('.bound'))return
    if(b.matches('.bkRestore')){
-     const info=b.nextElementSibling
+     const info=b.parentElement.querySelector(".bkRecall")
      info.hidden=!info.hidden
      b.setAttribute('aria-expanded',!info.hidden)
-     b.textContent=info.hidden?'Bring back the context　→':'Show task alone　↶'
-     b.previousElementSibling.hidden=!info.hidden
+     b.textContent=info.hidden?'Bring back the context　→':'Show task alone'
+     b.parentElement.querySelector("p").hidden=!info.hidden
      root.querySelector('.bkStack').classList.toggle('connected',!info.hidden)
      return
    }
