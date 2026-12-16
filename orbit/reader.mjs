@@ -1,3 +1,4 @@
+import {bindMoments} from './moments.mjs'
 import {articles,rooms,galleryPath} from './catalogue.mjs'
 import {getScenes,html,shell,pad} from './reading-content.mjs'
 import {ring} from './music.mjs'
@@ -88,6 +89,7 @@ export function createReader(route,go){
       go(closest.path,true)
     })
   }
+  const syncAmounts=bindMoments(root,on)
   const last=()=>pages.length-1
   const idxForRoom=k=>pages.findIndex(p=>p.room===k)
   function status(index){
@@ -148,7 +150,12 @@ export function createReader(route,go){
       if(v>=.67){node.style.visibility='hidden';return}
       node.style.visibility='visible'
       const factor=smooth(clamp((.59-v)/.49))
-      node.style.opacity=factor
+      const bloom=pages[i].briefSeries==='bloom'&&[6,8].includes(pages[i].part)
+      if(pages[i].briefSeries==='book'&&pages[i].part===1){
+        const connect=motion()?smooth(clamp(-d*2)):0
+        node.style.setProperty('--join',connect)
+      }
+      node.style.opacity=bloom?smooth(clamp((.44-v)/.38)):factor
       node.style.transform='translate3d(0,'+d*(exhibition?27:16)+'%,0) scale('+(1-.07*d)+')'
     })
     if(exhibition){
@@ -232,6 +239,7 @@ export function createReader(route,go){
       holder.append(element)
       return element
     })
+    syncAmounts()
     strip.querySelectorAll('.stop').forEach(el=>el.remove())
     strip.style.height=unit*pages.length+'px'
     const stops=document.createDocumentFragment()

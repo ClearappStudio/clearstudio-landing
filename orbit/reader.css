@@ -557,3 +557,100 @@ body.reading #universe>header,body.reading main,body.reading footer{visibility:h
  .exEntrance button{max-width:72vh}
  .exWindows{height:42vh}
 }
+
+/* Interactive essay plates */
+.illustrated{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6vw}
+.illustrated>*{min-width:0}
+.illustrated h2{margin-bottom:var(--air);font-size:min(4vw,6.6vh)}
+.illustrated:is(.book6,.prisma5,.daylight5) .moment{order:2}
+.brief .illustrated h2{font-size:min(5.3vw,9vh)}
+.moment{text-align:center;font-size:clamp(15px,1.3vw,24px)}
+.moment small{display:block;font:400 clamp(12px,1vw,17px)/1.4 DM,sans-serif;opacity:.8}
+.moment .journal-art img{aspect-ratio:4/3;width:min(100%,56vh);border-radius:1%}
+.panes{display:grid;align-items:center}
+.panes>div{grid-area:1/1;min-width:0;transition:opacity .35s,transform .45s}
+.panes>[inert]{opacity:0;pointer-events:none;transform:translateY(7px)}
+.choices{display:flex;justify-content:center;gap:.22em;margin-top:1.6vh}
+.choices button,.proofPair small{font-size:clamp(13px,1vw,18px);padding:.55em .86em;border:1px solid transparent;border-radius:4em}
+.choices [aria-pressed=true]{border-color:currentColor}
+.paperNote,.fragments>div{text-align:left;color:#213043;background:#fffdf5;box-shadow:0 1.4vh 4vh #0b1c3215;padding:min(3vw,5vh);border-radius:5px}
+.paperNote{font:400 min(2.5vw,4.4vh)/1.2 var(--serif);letter-spacing:-.03em}
+.paperNote>*+*,.paperNote small:first-child{margin-bottom:1.6vh}
+.paperNote em{display:block;font-size:.86em;color:#446889;margin:2.6vh 0 0;transform:rotate(-3deg);font-family:'Bradley Hand','Segoe Print',cursive}
+.fragments{display:grid;gap:1.5vh}
+.fragments>div{padding:1.25em 1.5em;width:84%;font:400 min(2vw,4vh)/1.15 var(--serif)}
+.fragments>div:nth-child(2){justify-self:end;rotate:3deg}
+.fragments>div:first-child{rotate:-4deg}
+.fragments>div:last-child{justify-self:center;rotate:-2deg}
+.fragments small{margin-bottom:.55em}
+.yearBars{display:flex;align-items:end;height:min(17vw,26vh);margin-bottom:2vh}
+.yearBars button{width:8.33%;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:.65em;font-size:clamp(11px,1vw,18px)}
+.yearBars button:before{content:'';height:var(--h);width:60%;border-radius:3px;background:currentColor;opacity:.25}
+.yearBars button[aria-pressed=true]:before{opacity:1}
+.moment output{display:block;font-variant-numeric:tabular-nums;margin:.55em 0}
+.moment progress,.moment input,.ledger .trip{display:block;accent-color:currentColor;width:100%;height:34px;cursor:pointer;touch-action:none;color:inherit}
+.moment progress{height:8px;margin-bottom:3vh;cursor:default}
+.moment .fund{font:400 min(6vw,10vh)/1 var(--serif);margin:.3em 0;letter-spacing:-.055em}
+.proofPair{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+.proofPair small{margin-top:1.6vh}
+.proofPair .choices button{padding:.5em .35em}
+.bloom10{width:88vw;grid-template-columns:1.2fr 1fr;gap:4vw}
+.bloom10 h2,.studioEnd h2{font-size:min(3.4vw,6vh)}
+.studioEnd img{display:block;width:min(13vw,17vh);margin:0 auto 2vh}
+.ch-objects .motif img{cursor:pointer;transition:scale .45s,rotate .45s}
+.ch-objects .motif img:hover{scale:1.18;rotate:10deg}
+@media(prefers-reduced-motion:no-preference){
+ .leaf:not([inert]) .paperNote em{animation:scribble 1.5s .28s both}
+ @keyframes scribble{from{clip-path:inset(-20% 100% -30% -10%)}to{clip-path:inset(-20% -10% -30% -10%)}}
+ .leaf:not([inert]) :is(.fragments>div,.studioEnd img,.pilot dl>div){animation:resolveNote 1s var(--ease) both}
+ .leaf:not([inert]) :is(.fragments,.pilot dl)>div:nth-child(2){animation-delay:.14s}
+ .leaf:not([inert]) :is(.fragments,.pilot dl)>div:nth-child(3){animation-delay:.28s}
+ @keyframes resolveNote{from{opacity:0;translate:0 2vh;filter:blur(6px)}}
+}
+@media(max-aspect-ratio:1/1){
+ .illustrated{display:flex;flex-direction:column;align-items:stretch;gap:2.4vh;width:min(100%,660px)}
+ .illustrated .moment{order:0!important;margin:auto;width:min(100%,50vh)}
+ .leaf .illustrated h2,.passage.studioEnd h2{font-size:clamp(26px,min(8vw,5vh),52px)}
+ .moment .journal-art img{width:min(100%,29vh)}
+ .paperNote{font-size:clamp(21px,3.2vh,35px);padding:2.3vh}
+ .fragments>div{font-size:clamp(17px,2.4vh,30px);padding:.7em 1em}
+ .moment .fund{font-size:5vh}
+ .yearBars{height:14vh}
+ .choices{margin-top:1vh}
+ .proofPair{gap:2vw}
+ .proofPair .choices button{padding:.5em .38em}
+ .studioEnd img{width:11vh}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .illustrated{gap:4vw}
+ .illustrated .moment .journal-art img{width:min(100%,48vh)}
+ .choices button{padding:.28em .46em}
+ .paperNote,.fragments>div{font-size:17px;padding:.7em}
+ .leaf .illustrated h2{font-size:7vh}
+ .moment input,.ledger .trip{height:24px}
+ .proofPair .choices button{font-size:11px;padding:.25em}
+ .passage.studioEnd h2{font-size:5.6vh}
+}
+.pilot dl small{display:block;font-size:.81rem;opacity:.73;margin-bottom:.6em}
+.daylight4 .moment>small{margin-bottom:1vh}
+.studio1 .fragments>div{background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;border:1px solid color-mix(in srgb,currentColor 25%,transparent);box-shadow:none;border-radius:1em}
+.studio1 .fragments>div:nth-child(n){justify-self:center;rotate:none}
+.studio1 .fragments>div:first-child{--drift:-20%;--turn:-8deg}
+.studio1 .fragments>div:nth-child(2){--drift:18%;--turn:6deg}
+.studio1 .fragments>div:last-child{--drift:-10%;--turn:-3deg}
+@media(prefers-reduced-motion:no-preference){
+ .leaf:not([inert]) .studio1 .fragments>div{animation-name:gather;animation-duration:1.75s}
+ @keyframes gather{0%,30%{transform:translateX(var(--drift)) rotate(var(--turn));opacity:.45}}
+}
+@media(max-height:620px){
+ .pilot dl small{font-size:11px;margin:0}
+}
+@media(max-width:680px){
+ [data-series=bloom][data-part="4"] .journal-art{rotate:0deg}
+}
+@media(min-aspect-ratio:1001/1000){
+ .book1 .fragments>div{transform:translate(calc(var(--join,0)*var(--dx)),calc(var(--join,0)*var(--dy))) scale(calc(1 - var(--join,0)*.24))}
+ .book1 .fragments>div:first-child{--dx:-10%;--dy:110%}
+ .book1 .fragments>div:nth-child(2){--dx:60%;--dy:0%}
+ .book1 .fragments>div:last-child{--dx:166%;--dy:-110%}
+}

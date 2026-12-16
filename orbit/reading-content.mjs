@@ -1,3 +1,4 @@
+import {moment} from './moments.mjs'
 import {abridge} from './stories.mjs'
 import {articles,rooms,roomPath,galleryPath} from './catalogue.mjs'
 import {curation} from './curation.mjs'
@@ -51,13 +52,13 @@ function endlinks(s){
   return '<nav class="endlinks"><a class="primary" href="#'+s.related+'">'+s.action+'</a><a class="next" href="#journal">All essays</a></nav>'
 }
 function ledger(){
-  return '<div class="ledger"><dl>'+[['In the account','€2,400'],['Upcoming commitments','− €1,400'],['Already set aside','− €600'],['Room for the next decision','€400']].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl><p>Concept illustration · Fictional amounts</p></div>'
+  return '<div class="ledger"><dl><div><dt>In the account</dt><dd>€2,400</dd></div><div><dt>Upcoming commitments</dt><dd>− €1,400</dd></div><div><dt>Trip savings</dt><dd class="reserved">− €600</dd></div><input class="trip" aria-label="Trip savings in euros" type="range" min="0" max="1000" step="25" value="600"><div><dt>Available</dt><dd class="remaining" aria-live="polite">€400</dd></div></dl><p>Concept illustration · Fictional amounts</p></div>'
 }
 function pilot(s){
-  const labels=['Evidence','Decision','Still open']
+  const labels=['Evidence','Decision','Still open'],sources=['Email','Meeting note','Task']
   const rows=s.body.map((line,i)=>{
     const n=i+(s.offset||0)
-    return !line?'':n===0?text([line]):'<div><dt>'+labels[n-1]+'</dt><dd>'+line+'</dd></div>'
+    return !line?'':n===0?text([line]):'<div><small>'+sources[n-1]+'</small><dt>'+labels[n-1]+'</dt><dd>'+line+'</dd></div>'
   })
   const intro=s.offset?'':rows.shift()
   return '<div class="pilot">'+label('Design sketch · Fictional scenario')+title(italicLast(s.title))+intro+'<dl>'+rows.join('')+'</dl></div>'
@@ -98,6 +99,17 @@ function exhibitionEssay(s){
   if(s.part===7)return '<div class="exExit">'+heading+text(s.body)+'</div>'
 }
 export function html(s){
+  const example=moment(s)
+  if(example){
+    const tag=s.briefSeries||s.series
+    const name=tag==='book'?'Fictional pilot':s.topic
+    const visual='<div class="moment">'+example+'</div>'
+    const copy='<div class="momentCopy">'+label(name)+title(italicLast(s.title))+text(s.body)+'</div>'
+    return '<div class="featurePage illustrated '+tag+s.part+'">'+visual+copy+'</div>'
+  }
+  if(s.kind==='ledger'&&s.short)s={...s,body:['Move the slider to set money aside for a trip. What remains available today?']}
+  if(s.series==='studio'&&s.last&&!s.continued)return '<div class="passage studioEnd"><img src="art/4-close.webp" alt="">'+title(s.title)+text(s.body)+endlinks(s)+'</div>'
+
   if((s.series||s.briefSeries)==='arrival'&&!s.continued){
     const spread=exhibitionEssay(s)
     if(spread)return spread
@@ -172,6 +184,7 @@ function feature(s){
   }
   if(layout==='thread')return open+chapter+heading+text(s.body)+'</div>'
   if(layout==='continuation')return open+'<div class="chapterNo">'+s.title+'　 /　 '+number+'</div>'+text(s.body)+'</div>'
+  if(layout==='opening'&&s.series==='studio')return open+chapter+title(italicLast(s.body[0].split('. ')[0]+'.'))+text([s.body[0].split('. ').slice(1).join('. '),...s.body.slice(1)].filter(Boolean))+'</div>'
   if(layout==='opening'&&s.body[0].includes('. ')){
     const first=s.body[0],cut=first.indexOf('. ')+1
     return open+chapter+'<h2>'+italicLast(cut?first.slice(0,cut):first)+'</h2>'+text([cut?first.slice(cut).trim():'',...s.body.slice(1)].filter(Boolean))+'</div>'
