@@ -15,7 +15,19 @@ const messages=[
 const stamp='<span class="cmSeal" aria-hidden="true"></span>'
 const head=(tag,title,body)=>'<div class="cmText"><div class="cmTag">'+tag+'</div><h2 tabindex="-1">'+title+'</h2><p>'+body+'</p></div>'
 const envelope='<button class="cmEnvelope" data-move="1" aria-label="Open Clear Mail"><span class="cmLetter">Clear Mail<small>One message at a time.</small></span><i></i><b></b>'+stamp+'</button>'
-const labels=['Clear Mail','The problem','The system','The routine','Private beta']
+const purposes=[
+ 'You need to reply or do something.',
+ 'Save it for a quieter moment.',
+ 'You’re waiting for someone else to respond.',
+ 'Keep key records, like a contract.'
+]
+function setup(){
+  const files=folders.slice(0,4).map(([name,,path],i)=>
+    '<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><strong>'+name+'</strong><span>'+purposes[i]+'</span></li>'
+  ).join('')
+  return '<div class="cmSetup"><h2 tabindex="-1">Create four <em>folders.</em></h2><p>Set them up in the mail app you already use.</p><ul>'+files+'</ul><p>None of these fit? Just archive the message.</p><button class="primary" data-move="1">Try five sample emails　→</button></div>'
+}
+const labels=['Clear Mail','The problem','Four folders','Practice','The routine','Private beta']
 const mailto='mailto:hello@clearstudio.app?subject=Clear%20Mail%20private%20beta'
 export function openMail(panel,exit){
  let step=0,opening=false
@@ -30,15 +42,16 @@ export function openMail(panel,exit){
  function render(){
    const views=[
     ()=>'<div class="cmHero"><div>'+head('System 01　 /　 Private beta','Clear <em>Mail</em>','Email should end in a decision.')+'<p class="cmIntro">A simple way to handle email with four folders in the mail app you already use.</p><button class="primary" data-move="1">Open the envelope　→</button></div>'+envelope+'</div>',
-    ()=>'<div class="cmProblem"><div class="cmStack" aria-hidden="true">'+messages.slice(0,3).map(([from,sub])=>'<div><small>'+from+'</small>'+sub+'</div>').join('')+'</div><div>'+head('The problem','Still on <em>your mind.</em>','A proof to approve. An essay to read. A reply you’re waiting for. Every time you open your inbox, you make the same decisions all over again.')+'<button class="primary" data-move="1">Try five sample emails　→</button></div></div>',
+    ()=>'<div class="cmProblem"><div class="cmStack" aria-hidden="true">'+messages.slice(0,3).map(([from,sub])=>'<div><small>'+from+'</small>'+sub+'</div>').join('')+'</div><div>'+head('The problem','Still on <em>your mind.</em>','A proof to approve. An essay to read. A reply you’re waiting for. Every time you open your inbox, you make the same decisions all over again.')+'<button class="primary" data-move="1">Meet the four folders　→</button></div></div>',
+    setup,
     practice,
     ()=>'<div class="cmRoutine">'+head('Decide　 /　 Defer　 /　 Archive','Four places. <em>No limbo.</em>','An email should remain visible only while it needs your attention.')+'<ol>'+['Decide what each new message needs.','If it needs attention, choose one of the four folders.','Archive it straight away if there’s nothing to do.','Once the work is done, archive the conversation.'].map((s,i)=>'<li><span>0'+(i+1)+'</span>'+s+'</li>').join('')+'</ol></div>',
     ()=>'<div class="cmEnd">'+stamp+head('Private beta　 /　 Guide and practice','Your inbox should not<br>live in <em>your head.</em>','Try the four folders for seven days with your own mail app. We’re testing Clear Mail with a small group and would love to hear how it works for you.')+'<a class="primary" href="'+mailto+'">I want to try Clear Mail　↗</a><button class="cmPrivacy" aria-expanded="false" data-privacy>Your email remains yours　+</button><p hidden>We do not store the full content of your messages, read attachments or sell data. This demo uses fictional messages and never connects to your inbox.</p></div>'
    ]
    stage.innerHTML=views[step]()
-   root.querySelector('.cmNav span').textContent='0'+(step+1)+' / 05　·　'+labels[step]
-   root.querySelector('.cmNav button:last-child').textContent=step===4?'↩︎':'→'
-   root.querySelector('.cmNav button:last-child').setAttribute('aria-label',step===4?'Return to projects':'Next')
+   root.querySelector('.cmNav span').textContent='0'+(step+1)+' / 0'+labels.length+'　·　'+labels[step]
+   root.querySelector('.cmNav button:last-child').textContent=step===labels.length-1?'↩︎':'→'
+   root.querySelector('.cmNav button:last-child').setAttribute('aria-label',step===labels.length-1?'Return to projects':'Next')
  }
  function advance(dir){
    if(opening)return
