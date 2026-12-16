@@ -1,0 +1,136 @@
+#focus.mailProject{padding:0;justify-content:center}
+.cm{width:min(84vw,1480px);height:72dvh;display:grid;grid-template-rows:auto 1fr auto;--lineMail:color-mix(in srgb,currentColor 22%,transparent);font-size:clamp(16px,min(1.46vw,2.4vh),26px);letter-spacing:-.02em}
+.cmTop,.cmTop>span,.cmNav,.cmTools{display:flex;align-items:center;justify-content:space-between}
+.cmTop,.cmNav{font-size:clamp(14px,1.08vw,20px)}
+.cmTop .crumb{margin:0}
+.cmTop>span{gap:.65em}
+.cmSeal{width:1.55em;aspect-ratio:1;border-radius:100%;display:inline-grid;place-items:center;background:radial-gradient(circle,#fff5de 0 7%,transparent 8% 23%,#fff5de 24% 30%,transparent 31% 43%,#fff5de 44% 49%,transparent 50%),linear-gradient(140deg,#ffaa52,#da5417);box-shadow:inset 0 1px 2px #fff8,0 4px 12px #9d450b20}
+.cmNav{justify-content:center;gap:1em}
+.cmNav span{text-align:center;min-width:12em}
+.cmNav button{border-radius:50%;background:#ffffff45;width:2em;height:2em;font-size:1.45em}
+.cmNav button:hover{background:#ffffff70}
+.cmStage{min-height:0;display:grid;align-items:center}
+.cmStage>*{animation:cmAppear .55s var(--ease) both}
+@keyframes cmAppear{from{opacity:0;transform:translateY(16px)}}
+.cmHero,.cmProblem,.cmTry{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.cmTag,.cmMessage>small:first-child{font-size:.68em;text-transform:uppercase;letter-spacing:.14em;margin-bottom:1.4em}
+.cm h2,.cmStack>div{font:400 min(5.65vw,9.4vh)/1 var(--serif);letter-spacing:-.06em;text-wrap:balance;outline:none}
+.cmHero h2{font-size:min(8.65vw,14vh)}
+.cm p{line-height:1.48;text-wrap:pretty;max-width:39ch;margin-top:1.1em}
+.cmHero .cmText p{font:400 min(2.6vw,4.7vh)/1.15 var(--serif);letter-spacing:-.04em;margin-top:.7em}
+.cm .primary{font-size:.82em;margin-top:3.2vh;width:fit-content}
+.cmEnvelope{width:min(90%,57vh);aspect-ratio:1.48;background:linear-gradient(150deg,#c95b1d,#ffb146);position:relative;justify-self:center;transform:rotate(-8deg) translateY(11%);border-radius:2%;box-shadow:0 3vh 5vh #80431e32,0 1px 3px #88421066;isolation:isolate}
+.cmEnvelope:before{content:'';position:absolute;inset:-44% 0 0;background:linear-gradient(#ffbd65,#b04a16 55%);clip-path:polygon(0 31%,50% 0,100% 31%,100% 70%,0 70%)}
+.cmLetter{position:absolute;inset:-21% 6% 20%;background:linear-gradient(130deg,#fffef7,#f6e8cb);border-radius:2%;box-shadow:0 0 12px #8f441c66;color:#412b17;font:italic min(3.9vw,6.4vh)/1 var(--serif);letter-spacing:-.04em;padding-top:10%;transition:translate .5s var(--ease)}
+.cmLetter small{display:block;font:normal .3em DM,sans-serif;letter-spacing:0;margin-top:.85em}
+.cmEnvelope:hover .cmLetter{translate:0 -7%}
+.cmEnvelope i,.cmEnvelope b{position:absolute;inset:0;border-radius:2%;background:linear-gradient(110deg,#ffbc61,#ea752a 51%,#ffb04e);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.cmEnvelope b{background:linear-gradient(170deg,#ffca79,#f28a34);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.cmEnvelope .cmSeal{position:absolute;top:51%;left:50%;width:18%;transform:translate(-50%,-50%);box-shadow:inset 0 2px 3px #ffdd95,0 6px 12px #893c1077,0 2px 1px #b75a1d}
+.cmStack{display:grid;justify-items:center;gap:1.1vh}
+.cmStack>div,.cmMessage{background:linear-gradient(125deg,#fffdf7,#fff1da);color:#392913;box-shadow:0 2vh 6vh #4626141e;border-radius:14px}
+.cmStack>div{font-size:min(2.6vw,4.6vh);padding:.7em 1em;width:84%;rotate:-5deg}
+.cmStack>div:nth-child(2){translate:8%;rotate:3deg}
+.cmStack>div:last-child{rotate:-2deg}
+.cmStack small,.cmMessage small,.cmFolders small{display:block;font:400 clamp(13px,1.08vw,19px)/1.35 DM,sans-serif;letter-spacing:-.01em;opacity:.8}
+.cmStack small{margin-bottom:.55em}
+.cmMessage{padding:min(3.5vw,5.3vh);font-size:clamp(16px,min(1.46vw,2.4vh),26px);animation:cmAppear .45s var(--ease) both}
+.cmMessage h2{font:400 min(3.75vw,6vh)/1 var(--serif);letter-spacing:-.055em;margin-bottom:.3em}
+.cmTools{margin-top:3vh;font-size:.78em;border-top:1px solid #39291330;padding-top:1vh}
+.cmTools button{min-height:34px}
+.cmTools button:disabled{opacity:.35}
+.cmFolders button{width:100%;display:grid;align-items:center;text-align:left;grid-template-columns:1.3em 1fr auto;gap:1em;border-top:1px solid var(--lineMail);padding:1.35vh .35em;transition:background .3s}
+.cmFolders button:is(:hover,.suggested){background:#ffaf4940}
+.cmFolders svg{width:1.2em}
+.cmFolders b{font-weight:400}
+.cmDone,.cmRoutine,.cmEnd{text-align:center;justify-self:center}
+.cmDone>div{display:flex;justify-content:center;flex-wrap:wrap;gap:1.4em;font-size:.85em;margin:4vh auto}
+.cmDone .next,.cmEnd .primary,.cm :is(.cmDone,.cmEnd,.cmRoutine) p{margin-inline:auto}
+.cmDone>.cmSeal,.cmEnd>.cmSeal{width:min(7vh,5vw);margin-bottom:2vh}
+.cmRoutine ol{padding:0;margin:5vh auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;text-align:left;list-style:none}
+.cmRoutine li{border-top:1px solid var(--lineMail);padding-top:2vh}
+.cmRoutine li span{display:block;font:italic 1.8em var(--serif);margin-bottom:.35em}
+.cmRoutine p,.cmEnd p{max-width:56ch}
+.cmEnd h2{font-size:min(5.2vw,8vh)}
+.cmPrivacy{font-size:.78em;min-height:40px;margin-top:1vh}
+.cm .cmEnd>p{font-size:.75em;margin-top:.2em;max-width:68ch}
+@media(max-aspect-ratio:1/1){
+ .cm{height:74dvh;width:87vw;font-size:clamp(15px,2.2vw,21px)}
+ .cmHero,.cmProblem,.cmTry{display:flex;flex-direction:column;gap:3vh;text-align:center}
+ .cmEnvelope{order:-1;width:min(51vw,27vh);margin:4vh auto 1vh}
+ .cmLetter{font-size:min(6vw,3vh)}
+ .cm h2,.cmEnd h2{font-size:min(10vw,6vh)}
+ .cmHero h2{font-size:min(15vw,8vh)}
+ .cmHero .cmText p{font-size:min(6.6vw,3.8vh)}
+ .cm p,.cm .primary{margin:1.6vh auto 0}
+ .cmStack{width:min(80%,42vh);gap:.5vh}
+ .cmStack>div{font-size:min(5.5vw,3vh);padding:.5em 1em}
+ .cmStack small{margin-bottom:.15em;font-size:11px}
+ .cmMessage,.cmFolders{width:min(100%,560px);text-align:left}
+ .cmMessage{padding:2.4vh 5vw;font-size:15px}
+ .cm .cmMessage h2{font-size:min(7.7vw,4vh)}
+ .cmMessage p{margin:1vh 0 0;line-height:1.32}
+ .cmTag,.cmMessage>small:first-child{margin-bottom:1vh}
+ .cmTools{margin-top:1vh;padding:0}
+ .cmTry{gap:1.8vh}
+ .cmFolders button{padding:.65vh .25em;min-height:40px}
+ .cmFolders small{font-size:12px}
+ .cmRoutine ol{grid-template-columns:1fr 1fr;gap:2vh 5vw;margin-top:3vh}
+ .cmDone>.cmSeal,.cmEnd>.cmSeal{width:6vh}
+}
+@media(max-height:780px) and (orientation:portrait){
+ .cmFolders small,.cmHero .cmIntro,.cmStack small,.cmEnd>.cmSeal{display:none}
+ .cmMessage>small:first-child{display:none}
+ .cmFolders button{min-height:34px}
+ .cmMessage{padding:1.6vh 4vw}
+ .cmRoutine li{padding-top:.6vh}
+ .cmRoutine li span{font-size:1.35em}
+ .cm .primary{min-height:36px;padding:8px 17px}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .cm{height:71dvh;font-size:13px;width:86vw}
+ .cmTop .crumb,.cmNav button{min-height:26px;height:26px}
+ .cmHero .cmIntro,.cmEnd>.cmSeal,.cmFolders small,.cmStack small,.cmMessage>small:first-child{display:none}
+ .cm .primary,.cmTools button,.cmPrivacy{min-height:26px;padding:4px 12px;font-size:12px}
+ .cmMessage{padding:3vh;font-size:14px}
+ .cmMessage p,.cm p{margin-top:.6em;line-height:1.3}
+ .cmTry,.cmHero,.cmProblem{gap:4vw}
+ .cmTag{margin-bottom:1vh}
+ .cmEnd h2{font-size:7vh}
+ .cmEnd .cmText p{max-width:72ch}
+ .cmRoutine ol{margin-top:2vh}
+ .cmEnd .primary{margin-top:1vh}
+}
+.cmDone .primary{margin:2vh auto 0}
+.cmDone .next{font-size:.85em}
+.cmNav button:disabled{opacity:.5}
+.cm .cmEnd:has([aria-expanded=true])>.cmSeal{display:none}
+.cm .cmEnd:has([aria-expanded=true]) h2{font-size:min(8vw,6.6vh)}
+@media(max-aspect-ratio:1/1){
+ .cmEnvelope{margin-bottom:3.6vh}
+ .cmDone>div{max-width:70vw;margin:2vh auto;gap:.8em}
+}
+@media(max-height:710px) and (orientation:landscape){
+ .cmEnd>.cmSeal{display:none}
+ .cmEnd .cmTag{margin-bottom:1vh}
+ .cmEnd .cmText p,.cmEnd .primary{margin-top:1.5vh}
+}
+@media(max-height:610px) and (orientation:portrait){
+ .cmTop .crumb{min-height:29px}
+ .cmFolders button{min-height:31px}
+ .cmTry .cmTag{display:none}
+ .cmMessage p{font-size:14px}
+ .cmMessage .cmTools button{min-height:27px}
+ .cmMessage{padding:1.25vh 4vw}
+ .cmEnd .cmTag{display:none}
+ .cm .cmEnd p{margin-top:1vh}
+ .cm .cmEnd .primary{margin-top:1vh}
+ .cmPrivacy{margin-top:0;min-height:30px}
+}
+.static .cmStage>*,.static .cmMessage{animation:none}
+@media(max-height:610px) and (orientation:portrait){
+ .cmRoutine .cmTag{display:none}
+ .cmRoutine li{font-size:14px}
+ .cmDone>div{gap:.4em}
+ .cmDone>.cmSeal{display:none}
+}

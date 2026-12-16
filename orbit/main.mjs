@@ -1,3 +1,4 @@
+import {openMail} from './mail.mjs'
 import {openStudy} from './blue.mjs'
 let study=null
 import {startWorld,changeWorld,spin,onSculpture,rotateSculpture} from './world.mjs'
@@ -62,7 +63,9 @@ function render(){
   $('#about-link').hidden=n===3
   study=null
   panel.classList.toggle('blueStudy',n===1&&i>=0)
-  if(n===1&&i>=0)study=openStudy(panel,()=>go('studies'),work)
+  panel.classList.toggle('mailProject',work?.id==='clear-mail')
+  if(work?.id==='clear-mail')study=openMail(panel,()=>go('projects'))
+  else if(n===1&&i>=0)study=openStudy(panel,()=>go('studies'),work)
   else panel.innerHTML=reading?'':content(n,i)
   if((n===0||n===1)&&i<0)filterList(n,panel)
   panel.classList.toggle('changing',n!==current)
