@@ -44,11 +44,12 @@ export const stories={
     end(8,'The space between two images is part of the exhibition.')
   ],
   studio:[
-    {part:0,body:['How much of our attention goes into finding the work we were doing a moment ago?']},
-    text(1,'The cost of returning.','We remember the conversation that changed a project. Finding the note, the file and the next decision can still take half a morning.'),
-    plate(3,'Start with a question.','What happens to the thoughts in the margin of a schedule? That question became Daylight. Others have turned into a book and an exhibition.','day','A day in the Daylight planner, with room in the margin.'),
-    text(4,'What earns its place?','A colour can make the next action easier to find. A pause can give an image longer to stay with you. Both deserve space when they help.'),
-    end(6,'Clear Studio is small by design and wide in its curiosity.')
+    {part:0,body:['Clear Studio is an independent studio for software, design and ideas. We exist to reduce unnecessary complexity in digital life.']},
+    text(1,'What deserves your attention?','Some decisions deserve time. Finding the right file, copying a date between apps or piecing a conversation back together can take just as long. That’s the time we’d like to give back.'),
+    text(3,'One question, many forms.','What would make this clearer? For a household planning the year, we built PRISMA. For an exhibition, we gave each image a room of its own. Sometimes the answer takes the form of a book.'),
+    plate(4,'Clarity has character.','In Bloom, we let the walls disappear and kept the warmth. A quieter space can still be full of colour.','bloom-5','Bloom, a fold of coral against soft blue light.'),
+    text(5,'A place to think as well as build.','Why can software save every file and still leave us wondering why a decision was made? We wrote a book around that question. In the Journal, we share the questions we’re still working through.'),
+    {...end(6,'Clear Studio is small by design and wide in its curiosity.'),body:['Whatever form the work takes, we want to leave some part of digital life calmer, clearer or more humane than we found it.']}
   ]
 }
 

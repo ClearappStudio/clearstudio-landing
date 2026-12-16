@@ -99,6 +99,8 @@ function exhibitionEssay(s){
   if(s.part===7)return '<div class="exExit">'+heading+text(s.body)+'</div>'
 }
 export function html(s){
+  if(s.briefSeries==='studio'&&s.part===1)return '<div class="returnNote">'+title(italicLast(s.title))+text(s.body)+'</div>'
+  if(s.briefSeries==='studio'&&s.part===3)return '<div class="studioForms">'+title(italicLast(s.title))+'<div>'+photo('prisma','PRISMA')+photo('arrival','Rooms of Light')+photo('book','Context-first Computing')+'</div>'+text(s.body)+'</div>'
   const example=moment(s)
   if(example){
     const tag=s.briefSeries||s.series
