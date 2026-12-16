@@ -46,7 +46,6 @@ a:hover .plus{transform:rotate(90deg);background:white}
 .mark{display:grid;place-items:center;flex-shrink:0;height:clamp(32px,5vh,57px);width:auto;aspect-ratio:1;border-radius:23%}
 .mark>svg{width:78%;height:78%}
 .mark.book{object-fit:contain;filter:drop-shadow(1px 3px 4px #0001);border-radius:0}
-.board{color:white;background:linear-gradient(145deg,#7195bc,#194478)}
 .envelope{background:#fffc;color:#213353}
 .feature-art{position:absolute;left:5vw;width:42vw;height:67vh;display:grid;place-items:center;top:15vh;pointer-events:none;perspective:1500px;animation:arrive .78s var(--ease) both}
 @keyframes arrive{from{opacity:0;transform:scale(.62) rotate(-8deg)}to{opacity:1;transform:none}}

@@ -50,7 +50,6 @@ export const articles=[
 ]
 
 export const projects=[
-  {id:'clear-projects',name:'Clear Projects',type:'In development',note:'iPad & Mac · In development',body:'Move from a single task to the timeline of an entire project. We’re building a shared workspace where the team can see what needs attention and what comes next.',action:'See the project'},
   {id:'prisma',name:'PRISMA',type:'iPad',note:'Personal finance for iPad',image:'prisma',body:'Plan a year of income and expenses, see where the money went and decide how much to set aside. PRISMA keeps your budget on your iPad.',action:'Discover PRISMA',store:'https://apps.apple.com/es/app/prisma-by-clear-studio/id6832618491'},
   {id:'daylight',name:'Daylight',type:'iPad',note:'A planner for iPad',image:'daylight',body:'See the day’s appointments, fit tasks around them and leave space to write by hand. Turn the page for a wider view of your week.',action:'Discover Daylight',store:'https://apps.apple.com/app/id6831361678'},
   {id:'context-first-computing',name:'Context-first Computing',type:'Book',note:'A book by Francisco G. Olmedo',image:'book',body:'You saved the file. Can you remember what led to that decision? This book explores how software could help us return to a piece of work with its meaning intact.',action:'Explore the book'},
