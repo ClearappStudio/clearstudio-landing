@@ -103,3 +103,28 @@
 @media(max-height:620px) and (orientation:landscape){
  .pxCrystal{width:50vh}
 }
+.pxHelp .dhSpread{height:55dvh}
+.pxHelp .dhPage{height:auto;max-height:100%;min-width:0;background:linear-gradient(135deg,#252046,#10162c);color:#faf9ff;border-radius:1.55em;padding:clamp(18px,3vw,54px);box-shadow:0 2vh 6vh #24115126;gap:2.6vh}
+.pxHelp select{border:1px solid #ffffff50;border-radius:2em;font-size:.92em;min-width:0}
+.pxHelp h3{font:400 min(3.2vw,5.3vh)/1.07 var(--serif);letter-spacing:-.043em;text-wrap:balance}
+.pxHelp .dhRead p{margin:.85em 0 0;max-width:none;color:#eceafb}
+.pxHelp .dhRead a{color:#7ff3da}
+.pxHelp .dhRead{overflow-wrap:anywhere;scrollbar-width:thin}
+.pxHelp .pxLinks{justify-content:start;gap:1em}
+@media(max-aspect-ratio:1/1){
+ .pxHelp .dhSpread{height:58dvh;display:flex;flex-direction:column;align-items:stretch;gap:3vh}
+ .pxHelp .dhPage{gap:1.5vh}
+ .pxHelp h3{font-size:min(7vw,4vh)}
+ .pxHelp .pxLinks{font-size:.88em;margin-top:1.5vh}
+ .pxHelp .dhSpread h2{font-size:4.7vh;margin:0}
+ .pxHelp .dhSpread p{margin-top:.6em;max-width:none}
+ .pxHelp .dhSpread small{display:none}
+ .pxHelp select{font-size:16px}
+}
+@media(max-height:680px){
+ .pxHelp .dhSpread{height:51dvh;gap:2vh;font-size:13px}
+ .pxHelp .dhPage{padding:12px;gap:1vh}
+ .pxHelp .pxLinks{margin-top:1vh;gap:.65em}
+ .pxHelp .dhSpread small,.pxHelp .dhSpread>div:first-child>p{display:none}
+ .pxHelp select{padding:.35em}
+}
