@@ -147,3 +147,97 @@ body.visiting:is(.glDark,[data-sky=nocturne]){--gallery-ink:#fffcf4;--plaster:#1
  .glPause img{animation:glBreathe 32s ease-in-out infinite alternate}
  @keyframes glBreathe{to{transform:scale(1.12)}}
 }
+.glHint{font-size:.87rem;opacity:.76;margin-top:2vh;max-width:35vw}
+.glThreshold,.deIntro,.deWorks,.deTerms{position:absolute;inset:13% 8%;display:grid;align-content:center}
+.glThreshold,.deWorks{text-align:center}
+.glThreshold h2{font-size:min(7.7vw,12vh);line-height:.96;margin:5vh 0}
+.glThreshold h2 span{display:block;opacity:.6}
+.glThreshold p,.glEnd p,.deIntro p,.deWorks p,.deTerms dl{font-size:clamp(16px,min(1.38vw,2.2vh),24px);line-height:1.55;text-wrap:balance}
+.glThreshold p,.glEnd p{margin-inline:auto;max-width:51ch}
+.glEnd h2{font-size:min(6.6vw,10vh);margin-bottom:3vh}
+.glEnd nav{margin-top:5vh}
+.glNote{text-decoration:underline;text-underline-offset:.35em;font-size:.92rem;padding:5px 12px}
+.glCaption{gap:.5vh;bottom:10%}
+.glCaption h2{font-size:min(3.2vw,5vh)}
+.glControls{gap:clamp(15px,2.3vw,44px)}
+.glControls button{justify-content:center}
+.glPrev,.glNext{width:12em}
+.glControls .glNext{justify-content:start}
+.glControls .glPrev{justify-content:end}
+.glControls span{font-size:.87em}
+.glFrame{background:color-mix(in srgb,var(--plaster) 80%,transparent)}
+.glScene,.visiting footer,.glBar,.glControls{transition:color .7s}
+.deIntro{grid-template-columns:52% 42%;gap:6%;align-items:center}
+.deScreens{position:relative;aspect-ratio:1.38}
+.deScreens img{position:absolute;width:90%;border:clamp(3px,.5vw,9px) solid #151619;border-radius:4%;box-shadow:0 12px 24px #15131930;left:8%;top:3%}
+.deScreens img:nth-child(2){width:50%;left:0;top:auto;bottom:0;border-radius:6%}
+.deScreens img:last-child{width:17%;left:80%;bottom:-1%;top:auto;border-radius:16%/8%;border-width:clamp(2px,.3vw,6px)}
+.deIntro h2,.deWorks h2,.deTerms h2{font-size:min(5.5vw,8.5vh);line-height:1;margin:2.5vh 0}
+.deIntro p{margin-bottom:3vh}
+.deIntro a,.deIntro button{display:flex;width:100%;justify-content:space-between;border-top:1px solid var(--shade);padding:1.8vh 0;align-items:center;text-align:left;font-size:clamp(16px,1.3vw,24px)}
+.deIntro span small{letter-spacing:0;text-transform:none;font-size:.79em;opacity:.8;margin-top:.4em}
+.deIntro button:last-child{font-size:.9rem;text-decoration:underline;text-underline-offset:.3em}
+.deWorks>div{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4vh;gap:3vh 2vw}
+.deWorks img{display:block;width:100%;height:17vh;object-fit:contain;filter:drop-shadow(0 6px 6px #0002);margin-bottom:1vh}
+.deTerms{max-width:850px;margin:auto}
+.deTerms dl{display:grid;grid-template-columns:25% 1fr;gap:2vh 0}
+.deTerms dd{margin:0}
+.deTerms dt{font-weight:bold}
+@media(max-aspect-ratio:1/1){
+ .glHint{max-width:none;margin:1vh auto;font-size:12px}
+ .glCaption h2{font-size:4vh}
+ .deIntro{grid-template-columns:1fr;gap:4vh;inset-inline:11%}
+ .deScreens{width:min(35vh,65vw);margin:auto}
+ .deIntro h2,.deTerms h2,.deWorks h2{font-size:min(9vw,6vh);margin:1.5vh 0}
+ .deIntro a,.deIntro button{padding:1.2vh 0}
+ .deWorks>div{grid-template-columns:repeat(2,1fr);gap:1.3vh 3vw;margin-top:2vh}
+ .deWorks img{height:9vh}
+ .deWorks a{font-size:13px}
+ .deTerms dl{grid-template-columns:30% 1fr}
+ .glThreshold h2{font-size:11vw}
+ .glThreshold h2 span{margin-top:.25em}
+ .glEnd h2{font-size:9vw}
+ .glEnd nav{gap:1.3em}
+}
+@media(max-width:740px),(max-height:500px){
+ .glControls{font-size:12px;gap:10px}
+ .glPrev,.glNext{width:auto;max-width:8em;white-space:normal;text-align:left}
+ .glControls span{font-size:11px}
+ .glNote{font-size:13px}
+ .glHint{display:none}
+ .glThreshold p,.glEnd p,.deIntro p,.deWorks p,.deTerms dl{font-size:14px}
+ .deWorks p{display:none}
+ .deWorks img{height:10vh}
+ .deIntro p{margin-bottom:1.6vh}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .deScreens{width:23vh}
+ .deWorks img{height:8vh}
+ .glEnd nav{gap:.8em}
+ .glCaption{bottom:12%}
+ .gl-wall .glCaption p{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .gl-wall .glArt img{max-height:39vh}
+ .gl-wall .glArt{bottom:32%}
+ .gl-wall .glWall{bottom:40%}
+ .gl-wall .glFloor{top:60%}
+ .glCaption{top:60%;bottom:14%;gap:0}
+ .glCaption p{max-width:90vw}
+ .deIntro{inset:14% 6%;grid-template-columns:43% 51%}
+ .deIntro a,.deIntro button{font-size:14px;padding:1vh 0}
+ .deWorks img{height:14vh}
+ .deWorks>div{margin-top:1vh}
+ .deWorks a{font-size:12px}
+ .deTerms dl{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.glScene,.glBar,.glControls{transition:none}}
+@media(max-height:540px) and (orientation:landscape){
+ .gl-wall .glArt{bottom:38%}
+ .gl-wall .glArt img{max-height:34vh}
+ .gl-wall .glArt:after{font-size:12px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .glHint{display:block;font-size:11px;margin:1vh 4vw}
+}
+@media(max-height:710px) and (orientation:portrait){.glHint{display:none}}

@@ -91,7 +91,7 @@ export function resolve(hash) {
   let reading=null
   if(exhibit && child==='rooms-of-light') {
     const index=rooms.findIndex(p=>p.id===room)
-    reading={id:'exhibition',index:Math.max(0,index),phase:phase||''}
+    reading={id:'exhibition',index:Math.max(0,index),phase:room==='digital-edition'?(phase||'edition'):phase||''}
   } else if(journal) {
     reading={id,index:item,phase:child||''}
   }

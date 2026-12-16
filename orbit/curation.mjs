@@ -77,7 +77,7 @@ export const curation = [
       "The result is neither empty nor decorative. It is reflective in the literal sense, but also in the emotional one. The work opens a calm interior space where attention can slow down.",
       "Placed after Blue Hour, this room marks the deepest point of the exhibition’s descent into stillness, just before the final openness of North."
     ],
-    "movement": "III · Release",
+    "movement": "III · Leaving space",
     "pause": {
       "title": "Nothing moves. Everything reflects.",
       "body": [
@@ -93,6 +93,6 @@ export const curation = [
       "The work is built from restraint: pale air, broad reflection and a concentration of light that never hardens into a fixed destination.",
       "As the last room in the exhibition, North offers confidence without insistence. The journey ends, but the sense of movement remains."
     ],
-    "movement": "III · Release"
+    "movement": "III · Leaving space"
   }
 ]
