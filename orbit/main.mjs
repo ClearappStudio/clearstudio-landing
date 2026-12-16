@@ -1,3 +1,4 @@
+import {openPrisma} from "./prisma.mjs"
 import {openDaylight} from "./daylight.mjs"
 import {visit} from './gallery.mjs'
 import {openBook} from './book.mjs'
@@ -71,6 +72,9 @@ function render(){
   panel.classList.toggle('mailProject',work?.id==='clear-mail')
   panel.classList.toggle('bookProject',work?.id==='context-first-computing')
   panel.classList.toggle('dayProject',work?.id==='daylight')
+  panel.classList.toggle('prismaProject',work?.id==='prisma')
+  if(work?.id==='prisma')study=openPrisma(panel,()=>go('projects'),work)
+  else
   if(work?.id==='daylight')study=openDaylight(panel,()=>go('projects'),work)
   else
   if(work?.id==='context-first-computing')study=openBook(panel,()=>go('projects'))
@@ -207,7 +211,7 @@ window.addEventListener('wheel',e=>{
 let swipe
 window.addEventListener('pointerdown',e=>{
   fromKey=false
-  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace,.glScroll,.dhRead,select')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art,.glArt)'))){swipe=null;rotateSculpture();return}
+  if(!e.isPrimary||dir.open||backdrops.open||e.target.closest('#sky-picker,input,label,.workspace,.glScroll,.dhRead,select,.pxCrystal')||e.button!==0||full.open||(reader&&e.target.closest('input,a,button:not(.painting,.journal-art,.glArt)'))){swipe=null;rotateSculpture();return}
   swipe={x:e.clientX,y:e.clientY,id:e.pointerId,canRotate:!reader&&onSculpture(e.clientX,e.clientY)&&!e.target.closest('a,button')}
   if(swipe.canRotate)e.target.setPointerCapture(e.pointerId)
 })
