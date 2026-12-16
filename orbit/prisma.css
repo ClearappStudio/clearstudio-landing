@@ -128,3 +128,12 @@
  .pxHelp .dhSpread small,.pxHelp .dhSpread>div:first-child>p{display:none}
  .pxHelp select{padding:.35em}
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+ .px .px0 {gap:1.6dvh}
+ .px0 .pxCrystal {width:min(65vw,25dvh)}
+ .px0 .pxGlass:after {height:14dvh}
+ .px .px0 h2 {font-size:min(16vw,7.8dvh);margin-top:.8dvh}
+ .px0 .pxCopy p {margin-top:1.2dvh;line-height:1.4;margin-inline:auto}
+ .px0 .pxLinks {margin-top:2.2dvh}
+}
